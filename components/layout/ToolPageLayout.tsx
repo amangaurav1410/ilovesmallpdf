@@ -67,6 +67,37 @@ const DEFAULT_LIMITATIONS: Record<string, string[]> = {
   ],
 };
 
+const DEFAULT_GUIDE_LINKS: Record<string, { href: string; label: string }[]> = {
+  "pdf-editor": [
+    { href: "/guides/compress-pdf-for-upload", label: "Compress a PDF for an upload limit without ruining readability" },
+    { href: "/guides/merge-pdf-files", label: "How to merge PDF files in the right order for forms and email" },
+  ],
+  "video-compressor": [
+    { href: "/guides/compress-video-for-whatsapp", label: "How to compress a video for WhatsApp without making it unwatchable" },
+  ],
+  "merge-split-compress-pdf": [
+    { href: "/guides/merge-pdf-files", label: "How to merge PDF files in the right order for forms and email" },
+    { href: "/guides/compress-pdf-for-upload", label: "Compress a PDF for an upload limit without ruining readability" },
+  ],
+  "pdf-image-converter": [
+    { href: "/guides/pdf-to-jpg", label: "PDF to JPG: choose pages, format, and resolution for clear images" },
+  ],
+  "qr-code-generator": [
+    { href: "/guides/upi-qr-safety", label: "UPI QR codes: create, test, and share them safely" },
+  ],
+  "background-remover": [
+    { href: "/guides/exam-photo-mistakes", label: "7 exam photo mistakes that cause upload problems" },
+  ],
+  "image-optimizer": [
+    { href: "/guides/ssc-photo-signature-size", label: "SSC photo and signature: prepare files that upload cleanly" },
+    { href: "/guides/upsc-photo-size", label: "UPSC photo preparation: avoid rejection for size or clarity" },
+    { href: "/guides/resize-signature-under-kb", label: "How to resize a signature under a KB limit" },
+  ],
+  "invoice-generator": [
+    { href: "/guides/gst-invoice-basics", label: "GST invoice basics for freelancers and small businesses in India" },
+  ],
+};
+
 export function ToolPageLayout({
   tool,
   heading,
@@ -207,14 +238,29 @@ export function ToolPageLayout({
               <li key={item}>{item}</li>
             ))}
           </ul>
-          {content?.guideHref && (
+          {content?.guideHref ? (
             <p className="mt-4 text-sm text-[#475569]">
               Read the related guide:{" "}
               <Link href={content.guideHref} className="font-semibold text-[#2563EB] underline">
-                {content.guideLabel ?? "Open guide"}
+                {content.guideLabel ?? "Open the related guide"}
               </Link>
               .
             </p>
+          ) : (
+            (DEFAULT_GUIDE_LINKS[tool.id]?.length ?? 0) > 0 && (
+              <div className="mt-4 text-sm text-[#475569]">
+                <p className="font-semibold text-[#0F172A]">Related guides</p>
+                <ul className="mt-1.5 list-disc space-y-1 pl-5">
+                  {DEFAULT_GUIDE_LINKS[tool.id].map((guide) => (
+                    <li key={guide.href}>
+                      <Link href={guide.href} className="font-semibold text-[#2563EB] underline">
+                        {guide.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
           )}
         </section>
 

@@ -7,9 +7,9 @@ import { PdfImageLoader } from "@/components/tools/pdf-image/PdfImageLoader";
 const tool = getToolById("pdf-image-converter")!;
 
 export const metadata = buildPageMetadata({
-  title: "Images to PDF Converter Free — JPG, PNG & WebP to PDF | iLoveSmallPDF",
+  title: "JPG, PNG & WebP to PDF Converter Free | iLoveSmallPDF",
   description:
-    "Combine JPG, PNG, and WebP images into a single A4, Letter, or Fit-Image PDF with custom margins directly in your browser. Files processed in your browser.",
+    "Combine JPG, PNG and WebP images into a single A4, Letter or Fit-Image PDF with custom margins, directly in your browser.",
   path: "/images-to-pdf",
   keywords: ["images to pdf", "jpg to pdf free", "png to pdf converter"],
 });

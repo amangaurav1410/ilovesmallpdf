@@ -12,6 +12,7 @@ export const metadata = buildPageMetadata({
 export default function TermsPage() {
   return (
     <LegalPage
+      path="/terms"
       eyebrow="Effective: 25 December 2026"
       title="Terms of Service"
       intro="By using iLoveSmallPDF (ilovesmallpdf.in), you agree to these terms. If you do not agree, please do not use the website."

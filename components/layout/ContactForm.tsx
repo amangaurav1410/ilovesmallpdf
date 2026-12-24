@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Mail } from "lucide-react";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -12,7 +13,7 @@ export function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailto = `mailto:support@ilovesmallpdf.in?subject=${encodeURIComponent(
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
       `[iLoveSmallPDF] ${subject} — ${name}`
     )}&body=${encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`)}`;
     window.location.href = mailto;
@@ -26,7 +27,7 @@ export function ContactForm() {
         <h3 className="text-lg font-semibold text-[#0F172A]">Email client opened</h3>
         <p className="text-sm text-[#475569]">
           Because iLoveSmallPDF runs with no file-processing backend, your message opens directly in
-          your email app addressed to <strong>support@ilovesmallpdf.in</strong>.
+          your email app addressed to <strong>{CONTACT_EMAIL}</strong>.
         </p>
         <button
           type="button"

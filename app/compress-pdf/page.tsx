@@ -7,9 +7,9 @@ import { PdfSuiteLoader } from "@/components/tools/pdf-suite/PdfSuiteLoader";
 const tool = getToolById("merge-split-compress-pdf")!;
 
 export const metadata = buildPageMetadata({
-  title: "Compress PDF Online Free — Reduce PDF File Size Privately | iLoveSmallPDF",
+  title: "Compress PDF Online Free — Reduce File Size | iLoveSmallPDF",
   description:
-    "Shrink large PDF files right in your browser with Light, Recommended, or Extreme compression. Compare before and after file sizes in your browser.",
+    "Shrink large PDF files in your browser with Light, Recommended or Extreme compression, and compare before-and-after sizes before downloading.",
   path: "/compress-pdf",
   keywords: ["compress pdf", "reduce pdf size online", "shrink pdf free"],
 });
@@ -23,7 +23,7 @@ export default function CompressPdfAliasPage() {
       overridePath="/compress-pdf"
       overrideMetaName="Compress PDF — iLoveSmallPDF"
       content={ALIAS_CONTENT["compress-pdf"]}
-      overrideMetaDescription="Compress PDF files securely inside your browser in your browser."
+      overrideMetaDescription="Compress PDF files inside your browser and compare before-and-after sizes."
     >
       <PdfSuiteLoader defaultTab="compress" />
     </ToolPageLayout>

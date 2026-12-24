@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { GUIDES, guideWordCount } from "@/lib/guides";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "Guides — Exam Photos, PDF, Video, GST Invoices & UPI QR | iLoveSmallPDF",
+  title: "Guides: Exam Photos, PDF, GST & UPI QR | iLoveSmallPDF",
   description:
     "Practical, dated guides for SSC/UPSC/bank exam photos, PDF merging and compression, WhatsApp video, GST invoices, and UPI QR safety.",
   path: "/guides",
@@ -12,8 +13,27 @@ export const metadata = buildPageMetadata({
 });
 
 export default function GuidesPage() {
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "iLoveSmallPDF Guides",
+    itemListElement: GUIDES.map((guide, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: guide.title,
+      url: `${SITE_URL}/guides/${guide.slug}`,
+      description: guide.description,
+    })),
+  };
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]} />
+      <nav aria-label="Breadcrumb" className="mb-5 text-sm text-[#64748B]">
+        <Link href="/" className="hover:text-[#2563EB]">Home</Link>
+        <span aria-hidden="true"> / </span>
+        <span className="font-medium text-[#0F172A]">Guides</span>
+      </nav>
       <header className="max-w-3xl">
         <span className="inline-flex items-center gap-2 rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#2563EB]">
           <BookOpen className="h-4 w-4" aria-hidden="true" /> Practical guides
@@ -52,7 +72,7 @@ export default function GuidesPage() {
                 Updated {guide.updated} • {Math.max(3, Math.round(guideWordCount(guide) / 200))} min read
               </span>
               <span className="inline-flex items-center gap-1 text-[#2563EB]">
-                Read <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                Read guide <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </div>
           </Link>

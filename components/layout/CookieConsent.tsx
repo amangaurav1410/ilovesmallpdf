@@ -2,34 +2,39 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-
-const STORAGE_KEY = "ilovesmallpdf-cookie-choice-v1";
+import {
+  COOKIE_CHOICE_EVENT,
+  COOKIE_CHOICE_KEY,
+  getCookieChoice,
+  type CookieChoice,
+} from "@/lib/site-config";
 
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
-  return () => window.removeEventListener("storage", callback);
-}
-
-function getChoice() {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
+  window.addEventListener(COOKIE_CHOICE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(COOKIE_CHOICE_EVENT, callback);
+  };
 }
 
 export function CookieConsent() {
-  const choice = useSyncExternalStore(subscribe, getChoice, () => "pending");
+  const choice = useSyncExternalStore(subscribe, getCookieChoice, () => "pending");
   const [dismissed, setDismissed] = useState(false);
 
   if (dismissed || choice) return null;
 
-  const choose = (choice: "accepted" | "rejected") => {
+  const choose = (choice: CookieChoice) => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, choice);
+      window.localStorage.setItem(COOKIE_CHOICE_KEY, choice);
     } catch {
       // The banner can still be dismissed for this page view.
     }
+    // Notify same-tab listeners (e.g. consent-gated analytics) immediately;
+    // the `storage` event only fires in other tabs.
+    window.dispatchEvent(
+      new CustomEvent<CookieChoice>(COOKIE_CHOICE_EVENT, { detail: choice }),
+    );
     setDismissed(true);
   };
 
@@ -41,8 +46,9 @@ export function CookieConsent() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <p className="flex-1 text-sm leading-relaxed text-[#334155]">
           We use essential browser storage for choices such as this notice and invoice
-          drafts. If advertising is enabled later, Google and its partners may use cookies
-          as described in our{" "}
+          drafts. Optional cookies are used only if you accept: Google Analytics to
+          measure visits, and, if advertising is enabled later, Google and its partners
+          for ads, as described in our{" "}
           <Link href="/cookie-policy" className="font-semibold text-[#2563EB] underline">
             Cookie Policy
           </Link>

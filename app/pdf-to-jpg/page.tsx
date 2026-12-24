@@ -7,9 +7,9 @@ import { PdfImageLoader } from "@/components/tools/pdf-image/PdfImageLoader";
 const tool = getToolById("pdf-image-converter")!;
 
 export const metadata = buildPageMetadata({
-  title: "PDF to JPG & PNG Converter Free — High-Res ZIP Export | iLoveSmallPDF",
+  title: "PDF to JPG & PNG Converter Free | iLoveSmallPDF",
   description:
-    "Turn every page of a PDF into sharp JPG or PNG images and download individually or as a ZIP file directly in your browser. privacy-focused.",
+    "Turn PDF pages into sharp JPG or PNG images and download them individually or as a ZIP file, directly in your browser.",
   path: "/pdf-to-jpg",
   keywords: ["pdf to jpg", "pdf to png online free", "convert pdf to image zip"],
 });

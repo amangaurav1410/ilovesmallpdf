@@ -34,7 +34,7 @@ Implemented in the `adsense-mobile-fixes` work:
 Before applying for AdSense, the owner must still:
 
 1. Replace the operator placeholders in About/Terms with the legal operator name, city/country, monitored contact details, and governing-law jurisdiction after local advice.
-2. Confirm `support@ilovesmallpdf.in` actually receives mail and that the contact form mailto flow works on real devices.
+2. Confirm the contact form mailto flow (to ilovesmallpdfs@gmail.com) works on real devices.
 3. Add the site to Google Search Console, submit `https://ilovesmallpdf.in/sitemap.xml`, confirm indexing, and build genuine organic traffic. Do not buy invalid traffic or click your own ads.
 4. Test every tool end to end on real Android and iPhone devices with synthetic files, including large/corrupt/password-protected files, downloads, background-remover model download, and video codec support.
 5. Confirm DNS and hosting: apex domain over HTTPS, `www` resolving to the host so the Next.js host redirect can send it to the apex, and no duplicate deployment serving stale content.
@@ -49,3 +49,7 @@ NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR=REAL_SLOT_ID
 ```
 
 Do not commit a fake `ads.txt`, fake publisher ID, or placeholder slot IDs. Earnings depend on traffic, geography, advertiser demand, and policy compliance; no revenue is guaranteed.
+
+## Search Console & Analytics
+
+Search Console (URL-prefix property `https://ilovesmallpdf.in/`) and Google Analytics 4 (property `ilovesmallpdf.in`, Asia/Kolkata, INR, Measurement ID `G-1G8DJBBE2T`) were created under ilovesmallpdfs@gmail.com on 25 December 2026. The public IDs are defaults in `lib/site-config.ts`, so no Vercel environment step is needed; `NEXT_PUBLIC_GA_MEASUREMENT_ID` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` can override them. Google Analytics 4 loads only after a visitor accepts optional cookies. After deploying, verify ownership in Search Console (HTML-tag method) and submit `https://ilovesmallpdf.in/sitemap.xml`.

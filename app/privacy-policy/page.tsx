@@ -5,13 +5,14 @@ import { LegalPage, LegalSection } from "@/components/layout/LegalPage";
 export const metadata = buildPageMetadata({
   title: "Privacy Policy — iLoveSmallPDF",
   description:
-    "How iLoveSmallPDF handles files, browser storage, AI model downloads, cookies, analytics, and future Google advertising.",
+    "How iLoveSmallPDF handles files, browser storage, AI model downloads, consent-gated Google Analytics, cookies, and future advertising.",
   path: "/privacy-policy",
 });
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
+      path="/privacy-policy"
       eyebrow="Last updated: 25 December 2026"
       title="Privacy Policy"
       intro="iLoveSmallPDF is designed so the files you open in its tools are processed in your browser rather than uploaded to our server. This policy explains that design and the network requests and storage that can still occur."
@@ -63,9 +64,18 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection title="5. Analytics">
         <p>
-          At the time of this update, the site code does not include a third-party
-          analytics service. If analytics is introduced, this policy will be updated to
-          name the provider and explain the data involved.
+          We use Google Analytics 4 to understand which tools and guides are visited so
+          we can improve them. Analytics is consent-gated: the Google Analytics script
+          and its cookies load only after you accept optional cookies in the cookie
+          notice. If you reject optional cookies, analytics does not load.
+        </p>
+        <p>
+          When enabled, Google Analytics may collect information such as pages visited,
+          approximate location derived from IP address, device and browser type, and
+          referral source. It does not receive the files you process in the tools, which
+          are designed to stay in your browser. Google processes this data under its own
+          privacy policy; you can also use Google&apos;s Analytics opt-out browser
+          add-on or clear cookies/site data in your browser to withdraw consent.
         </p>
       </LegalSection>
 
@@ -97,7 +107,7 @@ export default function PrivacyPolicyPage() {
       <LegalSection title="7. Contact messages">
         <p>
           The contact form opens your own email app addressed to
-          support@ilovesmallpdf.in; it does not upload a message to a form database. If
+          ilovesmallpdfs@gmail.com; it does not upload a message to a form database. If
           you send an email, we receive the address and contents you choose to include.
           Do not attach sensitive identity, financial, or password information to a bug
           report.

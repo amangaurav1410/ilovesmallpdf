@@ -28,10 +28,10 @@ export default function ContactPage() {
               <div>
                 <p className="text-sm font-semibold text-[#0F172A]">Email</p>
                 <a
-                  href="mailto:support@ilovesmallpdf.in"
+                  href="mailto:ilovesmallpdfs@gmail.com"
                   className="text-sm text-[#2563EB] hover:underline"
                 >
-                  support@ilovesmallpdf.in
+                  ilovesmallpdfs@gmail.com
                 </a>
               </div>
             </div>

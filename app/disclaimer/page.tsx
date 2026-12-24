@@ -11,6 +11,7 @@ export const metadata = buildPageMetadata({
 export default function DisclaimerPage() {
   return (
     <LegalPage
+      path="/disclaimer"
       eyebrow="Last updated: 25 December 2026"
       title="Disclaimer"
       intro="The tools and guides on iLoveSmallPDF are provided for general information and everyday document tasks. They are not a substitute for official instructions, professional advice, or your own review of the final file."

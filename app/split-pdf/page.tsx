@@ -9,7 +9,7 @@ const tool = getToolById("merge-split-compress-pdf")!;
 export const metadata = buildPageMetadata({
   title: "Split PDF Online Free — Extract Pages or Export ZIP | iLoveSmallPDF",
   description:
-    "Split PDFs by custom page range (e.g. 1-3, 5) or burst every page into individual PDFs as a ZIP archive directly in your browser. privacy-focused.",
+    "Split PDFs by page range such as 1-3, 5, or burst every page into individual PDFs in a ZIP archive — directly in your browser.",
   path: "/split-pdf",
   keywords: ["split pdf", "extract pdf pages", "pdf splitter zip online"],
 });
