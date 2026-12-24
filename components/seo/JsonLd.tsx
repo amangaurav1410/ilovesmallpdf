@@ -1,16 +1,24 @@
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
-import { TOOLS, type ToolDefinition, type ToolFaq } from "@/lib/tools";
+import { TOOLS, type ToolDefinition, type ToolFaq, type ToolStep } from "@/lib/tools";
 
 export function ToolJsonLd({
   tool,
   overridePath,
   overrideName,
   overrideDescription,
+  overrideFaqs,
+  overrideSteps,
+  overrideHighlights,
+  overrideHowToTitle,
 }: {
   tool: ToolDefinition;
   overridePath?: string;
   overrideName?: string;
   overrideDescription?: string;
+  overrideFaqs?: ToolFaq[];
+  overrideSteps?: ToolStep[];
+  overrideHighlights?: string[];
+  overrideHowToTitle?: string;
 }) {
   const path = overridePath ?? tool.href;
   const url = `${SITE_URL}${path}`;
@@ -26,7 +34,7 @@ export function ToolJsonLd({
     operatingSystem: "Any (Web Browser)",
     browserRequirements: "Requires JavaScript and modern HTML5 APIs.",
     isAccessibleForFree: true,
-    featureList: tool.highlights,
+    featureList: overrideHighlights ?? tool.highlights,
     offers: {
       "@type": "Offer",
       price: "0",
@@ -42,7 +50,7 @@ export function ToolJsonLd({
   const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: tool.howToTitle,
+    name: overrideHowToTitle ?? tool.howToTitle,
     description: overrideDescription ?? tool.metaDescription,
     totalTime: "PT1M",
     tool: [
@@ -51,7 +59,7 @@ export function ToolJsonLd({
         name: "Modern Web Browser (Chrome, Safari, Edge, or Firefox)",
       },
     ],
-    step: tool.howToSteps.map((step, i) => ({
+    step: (overrideSteps ?? tool.howToSteps).map((step, i) => ({
       "@type": "HowToStep",
       position: i + 1,
       name: step.title,
@@ -63,7 +71,7 @@ export function ToolJsonLd({
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: tool.faqs.map((faq) => ({
+    mainEntity: (overrideFaqs ?? tool.faqs).map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
@@ -134,7 +142,7 @@ export function HomeFaqJsonLd({ faqs }: { faqs: ToolFaq[] }) {
     name: SITE_NAME,
     url: SITE_URL,
     description:
-      "Free, fast, and 100% private client-side PDF editor, video compressor, image optimizer, AI background remover, QR code generator, exam photo resizer, and GST invoice generator.",
+      "Free browser-based PDF editor, video compressor, image optimizer, AI background remover, QR code generator, exam photo resizer, and GST invoice generator.",
   };
 
   const organizationSchema = {

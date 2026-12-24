@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://ilovesmallpdf.in";
 export const SITE_NAME = "iLoveSmallPDF";
-export const SITE_TAGLINE = "Free & 100% Private Browser-Based PDF, Image & Invoice Tools";
+export const SITE_TAGLINE = "Free Browser-Based PDF, Image & Invoice Tools";
 
 export interface PageMetaInput {
   title: string;
@@ -32,7 +32,7 @@ export function buildPageMetadata({
       description,
       url: canonicalUrl,
       siteName: SITE_NAME,
-      locale: "en_US",
+      locale: "en_IN",
       type: "website",
     },
     twitter: {

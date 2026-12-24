@@ -979,7 +979,7 @@ export function MergeSplitCompressTool({
                     <p className="text-xs text-[#065F46]">
                       {compressedResult.size >= compressFile.size
                         ? "This PDF was already tightly compressed. Try Extreme mode for further reduction."
-                        : "Ready to download — processed 100% locally in your browser."}
+                        : "Ready to download — processed locally in your browser."}
                     </p>
                     <button
                       type="button"

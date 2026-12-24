@@ -422,7 +422,7 @@ export function VideoCompressorTool() {
         <Dropzone
           accept="video/mp4,video/webm,video/quicktime,video/*,.mp4,.webm,.mov,.m4v"
           title="Drop your MP4, MOV, or WebM video here"
-          subtitle="Shrink videos for WhatsApp, Discord, email & websites directly in your browser. Zero upload wait, optional clip trimming."
+          subtitle="Shrink videos for WhatsApp, Discord, email & websites directly in your browser. No upload queue, optional clip trimming."
           buttonLabel="Select Video"
           onFiles={handleSelectFile}
         />

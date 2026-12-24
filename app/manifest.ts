@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "iLoveSmallPDF — Free & Private PDF, Video, Image & Invoice Tools",
     short_name: "iLoveSmallPDF",
     description:
-      "Edit existing PDF text in the same font, compress MP4/WebM videos, merge/split/compress PDFs, remove backgrounds with browser AI, resize exam photos, generate QR codes & create GST invoices — 100% private with zero uploads.",
+      "Edit existing PDF text with a close font match, compress MP4, MOV, or WebM videos, merge/split/compress PDFs, remove backgrounds with browser AI, resize exam photos, generate QR codes & create GST invoices — privacy-focused in your browser.",
     start_url: "/",
     display: "standalone",
     background_color: "#F4F7FB",

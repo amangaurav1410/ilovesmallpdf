@@ -116,12 +116,12 @@ export const TOOLS: ToolDefinition[] = [
       "Page rotation, highlights (4 colors), undo/redo & keyboard shortcuts",
     ],
     metaTitle:
-      "Free PDF Editor Online — Edit Existing Text in Same Font | iLoveSmallPDF",
+      "Free PDF Editor Online — Edit Existing Text in Matched Font | iLoveSmallPDF",
     metaDescription:
-      "Upload any PDF and edit existing text inline with matched font style, bold/italic weight, size, and colors. Sign, highlight, redact, rotate & stamp images — 100% private in browser.",
+      "Upload any PDF and edit existing text inline with matched font style, bold/italic weight, size, and colors. Sign, highlight, redact, rotate & stamp images — designed to keep file processing in your browser.",
     keywords: [
       "edit text in pdf online free",
-      "edit pdf same font",
+      "edit pdf matched font",
       "free pdf editor no upload",
       "modify existing pdf text",
       "sign pdf online free",
@@ -133,7 +133,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         title: "Upload your PDF locally",
         description:
-          "Drop any PDF into the editor. PDF.js renders each page and detects existing text lines, font styles, and colors strictly inside your browser.",
+          "Drop any PDF into the editor. PDF.js renders each page and detects existing text lines, font styles, and colors inside your browser.",
       },
       {
         title: "Click any text to edit in place",
@@ -153,14 +153,14 @@ export const TOOLS: ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: "Can I edit existing text in my PDF using the same font?",
+        question: "Can I edit existing text in my PDF using the matched font?",
         answer:
           "Yes. Our Edit Text mode reads PDF.js font metadata (Sans/Helvetica, Serif/Times, Monospace/Courier, Bold/Italic weight, and font size) and samples both text and background colors from the canvas so replacements blend cleanly into your document. Proprietary custom embedded fonts automatically fall back to the closest standard PDF font family.",
       },
       {
         question: "Are my confidential PDFs uploaded to any server?",
         answer:
-          "Never. All PDF rendering, text detection, color sampling, and export run 100% client-side in your browser using PDF.js and pdf-lib. Your contracts, invoices, bank statements, and IDs stay on your device.",
+          "The editor is designed to run PDF rendering, text detection, color sampling, and export run client-side in your browser using PDF.js and pdf-lib. Your contracts, invoices, bank statements, and IDs are processed on your device.",
       },
       {
         question: "Can I change the color, font size, or boldness of edited text?",
@@ -175,7 +175,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Are exported PDFs watermark-free?",
         answer:
-          "Always. You get clean, watermark-free PDFs with zero account signups or daily caps.",
+          "Exports do not add a watermark and no account is required. Very large PDFs still depend on device memory.",
       },
     ],
     relatedIds: ["merge-split-compress-pdf", "pdf-image-converter", "invoice-generator"],
@@ -189,19 +189,19 @@ export const TOOLS: ToolDefinition[] = [
     categoryLabel: "Video Tools",
     icon: "video",
     tagline:
-      "Shrink MP4, MOV & WebM videos for WhatsApp, email & web — trim clips with zero uploads.",
+      "Shrink MP4, MOV & WebM videos for WhatsApp, email & web — trim clips in your browser.",
     seoIntro:
-      "Compress large phone videos, screen recordings, and camera clips directly inside your browser with zero server uploads. Choose WhatsApp (480p), Balanced (720p), HD (1080p), or custom bitrate/FPS, optionally trim start and end times, keep or mute audio, and compare original vs. compressed size before downloading.",
+      "Compress large phone videos, screen recordings, and camera clips directly inside your browser in your browser. Choose WhatsApp (480p), Balanced (720p), HD (1080p), or custom bitrate/FPS, optionally trim start and end times, keep or mute audio, and compare original vs. compressed size before downloading.",
     highlights: [
-      "100% browser-side hardware-accelerated compression — no upload wait",
+      "browser-side hardware-accelerated compression — no upload wait",
       "WhatsApp (480p), Balanced (720p), HD (1080p) & custom bitrate presets",
       "Built-in video trimmer and mute-audio toggle for extra savings",
-      "Side-by-side before/after player with exact size & % saved",
+      "Side-by-side before/after player with size and percentage saved",
     ],
     metaTitle:
       "Free Video Compressor Online — Shrink MP4, WebM & MOV Privately | iLoveSmallPDF",
     metaDescription:
-      "Compress large MP4, MOV, and WebM videos directly in your browser with zero server uploads. Presets for WhatsApp, Discord & email, custom bitrate, audio toggle & clip trimming.",
+      "Compress large MP4, MOV, and WebM videos directly in your browser in your browser. Presets for WhatsApp, Discord & email, custom bitrate, audio toggle & clip trimming.",
     keywords: [
       "video compressor online free",
       "compress mp4 no upload",
@@ -231,19 +231,19 @@ export const TOOLS: ToolDefinition[] = [
       {
         title: "Compress & download",
         description:
-          "Click Compress Video. Your browser encodes the smaller video locally while showing live progress, then lets you preview and save it instantly.",
+          "Click Compress Video. Your browser encodes the smaller video locally while showing live progress, then lets you preview and save it right away.",
       },
     ],
     faqs: [
       {
         question: "How can this compress videos without uploading them to a server?",
         answer:
-          "It uses your browser's native HTML5 Canvas, Web Audio, and hardware-accelerated MediaRecorder engine to re-encode frames at a lower resolution, frame rate, and bitrate strictly on your device.",
+          "It uses your browser's native HTML5 Canvas, Web Audio, and hardware-accelerated MediaRecorder engine to re-encode frames at a lower resolution, frame rate, and bitrate on your device.",
       },
       {
         question: "Which output video format will I get?",
         answer:
-          "It automatically selects MP4 (H.264) when your browser supports native MP4 recording (such as modern Safari and Chromium builds), and otherwise uses compact WebM (VP9/VP8), which plays cleanly in all modern browsers and messaging apps.",
+          "It automatically selects MP4 (H.264) when your browser supports native MP4 recording (such as modern Safari and Chromium builds), and otherwise uses compact WebM (VP9/VP8), which is supported by many modern browsers and messaging apps; check playback on the recipient device.",
       },
       {
         question: "Is audio preserved during compression?",
@@ -253,12 +253,12 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Why does compression play through in roughly real time?",
         answer:
-          "Because we use zero-download native browser MediaRecorder instead of shipping a massive 30MB+ WASM binary, encoding runs smoothly alongside video playback with no server queue. Keep the browser tab open while it finishes.",
+          "Encoding uses the browser MediaRecorder engine alongside playback, with no server queue. Keep the browser tab open while it finishes.",
       },
       {
         question: "Is there a file size limit for video compression?",
         answer:
-          "There is no server limit because nothing is uploaded. Very large 4K videos work best on desktop browsers with enough free memory.",
+          "There is no account-based server limit because files are processed in your browser. Very large 4K videos work best on desktop browsers with enough free memory.",
       },
     ],
     relatedIds: ["image-optimizer", "background-remover", "merge-split-compress-pdf"],
@@ -277,14 +277,14 @@ export const TOOLS: ToolDefinition[] = [
       "Manage multi-page PDF documents quickly and privately. Preview and reorder PDFs visually before merging, extract custom page ranges or split every page into a ZIP archive, and shrink heavy scans using custom scale, JPEG quality, and optional grayscale compression.",
     highlights: [
       "Visual first-page thumbnails on Merge queue with drag & arrow reorder",
-      "Extract exact page ranges (1-3, 5) or burst all pages into a ZIP",
+      "Extract chosen page ranges (1-3, 5) or burst all pages into a ZIP",
       "Light, Recommended, Extreme & Custom compression sliders",
       "Optional Grayscale mode for extra 25–40% savings on scanned PDFs",
     ],
     metaTitle:
-      "Merge, Split & Compress PDF Online Free — 100% Private | iLoveSmallPDF",
+      "Merge, Split & Compress PDF Online Free — Privacy-focused | iLoveSmallPDF",
     metaDescription:
-      "Combine multiple PDFs with thumbnail previews, split pages or extract ranges to ZIP, and compress PDFs with custom quality & grayscale mode. Zero uploads, no watermarks.",
+      "Combine multiple PDFs with thumbnail previews, split pages or extract ranges to ZIP, and compress PDFs with custom quality & grayscale mode. Files processed in your browser, no watermarks.",
     keywords: [
       "merge pdf online free",
       "split pdf pages",
@@ -303,7 +303,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         title: "Upload your PDF file(s)",
         description:
-          "Merge displays live page counts and first-page thumbnails so you never mix up documents. Drag or tap arrows to set exact order.",
+          "Merge displays live page counts and first-page thumbnails so you can check documents before merging. Drag or tap arrows to set chosen order.",
       },
       {
         title: "Fine-tune ranges or compression",
@@ -320,12 +320,12 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "How much smaller does Grayscale mode make a PDF?",
         answer:
-          "For scanned contracts, forms, and study notes, enabling Grayscale removes unnecessary color channels and commonly trims an extra 20–40% off file size while keeping text crisp and readable.",
+          "For scanned contracts, forms, and study notes, enabling Grayscale removes unnecessary color channels and can reduce file size further, although the saving varies and readability should be checked.",
       },
       {
         question: "Is there a limit on how many PDFs I can merge?",
         answer:
-          "No artificial server limit exists because everything runs in your browser memory. Most modern devices merge dozens of PDFs effortlessly.",
+          "There is no account-based cap, but browser memory is the practical limit. Large scans may need smaller batches, especially on phones.",
       },
       {
         question: "When I split every page into separate PDFs, can I download them all at once?",
@@ -335,7 +335,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Will merging preserve original fonts and page dimensions?",
         answer:
-          "Yes. Merge copies native PDF page objects directly with pdf-lib, preserving exact vector text, bookmarks/layout dimensions, and orientations.",
+          "Yes. Merge copies native PDF page objects directly with pdf-lib, preserving page content and dimensions in most cases; bookmarks, form fields, and signatures should be checked.",
       },
       {
         question: "What page range syntax is supported?",
@@ -356,7 +356,7 @@ export const TOOLS: ToolDefinition[] = [
     tagline:
       "Turn JPG/PNG/WebP photos into A4/Letter PDFs, or export selected PDF page ranges to JPG/PNG.",
     seoIntro:
-      "Convert seamlessly between image sets and PDF documents right inside your browser. Combine photos, receipts, and scans into crisp printable PDFs with grayscale/margin options, or render exact page ranges from a PDF as high-resolution JPG or PNG images ready for slides and ZIP downloads.",
+      "Convert between image sets and PDF documents right inside your browser. Combine photos, receipts, and scans into crisp printable PDFs with grayscale/margin options, or render chosen page ranges from a PDF as high-resolution JPG or PNG images ready for slides and ZIP downloads.",
     highlights: [
       "JPG, PNG & WebP mixed batch upload with drag-and-drop thumbnail reorder",
       "A4, Letter, or Fit-Image pages with Portrait/Landscape & custom margins",
@@ -366,7 +366,7 @@ export const TOOLS: ToolDefinition[] = [
     metaTitle:
       "Images to PDF & PDF to JPG/PNG Converter Free | iLoveSmallPDF",
     metaDescription:
-      "Convert JPG, PNG & WebP images into A4/Letter PDFs, or export selected PDF pages to sharp JPG/PNG images and ZIP archives. 100% browser-based with zero uploads.",
+      "Convert JPG, PNG & WebP images into A4/Letter PDFs, or export selected PDF pages to sharp JPG/PNG images and ZIP archives. in your browser.",
     keywords: [
       "images to pdf",
       "jpg to pdf converter",
@@ -402,7 +402,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Can I convert only specific pages of a large PDF to JPG?",
         answer:
-          "Yes. Leave the Page Range field blank to convert every page, or type a range such as 1-3, 6 to render only the exact pages you need.",
+          "Yes. Leave the Page Range field blank to convert every page, or type a range such as 1-3, 6 to render only the pages you need.",
       },
       {
         question: "Which image formats are supported when creating a PDF?",
@@ -412,17 +412,17 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "What does Fit Image mode do?",
         answer:
-          "Fit Image sizes each PDF page to match the exact dimensions and aspect ratio of the photo, eliminating white borders on screenshots and wide graphics.",
+          "Fit Image sizes each PDF page to match the dimensions and aspect ratio of the photo, eliminating white borders on screenshots and wide graphics.",
       },
       {
         question: "Are the exported JPG/PNG images sharp enough for printing?",
         answer:
-          "Yes. Set Render Scale to 2× or 3× for crisp, high-DPI output suitable for presentations, flyers, and printouts.",
+          "Often. Set Render Scale to 2× or 3× for sharper output, then check the downloaded image at the size you will use it.",
       },
       {
         question: "Do my scanned documents stay private?",
         answer:
-          "100%. All rendering and PDF packaging happen strictly inside your browser with zero server uploads.",
+          "All rendering and PDF packaging happen inside your browser in your browser.",
       },
     ],
     relatedIds: ["merge-split-compress-pdf", "pdf-editor", "image-optimizer"],
@@ -438,7 +438,7 @@ export const TOOLS: ToolDefinition[] = [
     tagline:
       "Create static QR codes for URLs, Wi-Fi, vCard, UPI, WhatsApp & Email with frames & logos.",
     seoIntro:
-      "Generate permanent, non-expiring static QR codes for websites, Wi-Fi login, vCard contacts, Indian UPI payments, WhatsApp direct chats, and pre-filled emails. Apply curated brand color themes, add a custom center logo, include a 'SCAN ME' frame banner, and export high-resolution 1024px PNG or print-ready SVG vectors.",
+      "Generate static QR codes without a redirect expiry date for websites, Wi-Fi login, vCard contacts, Indian UPI payments, WhatsApp direct chats, and pre-filled emails. Apply curated brand color themes, add a custom center logo, include a 'SCAN ME' frame banner, and export high-resolution 1024px PNG or print-ready SVG vectors.",
     highlights: [
       "6 QR types: URL/Text, Wi-Fi, vCard, UPI Pay, WhatsApp & Email",
       "Curated color palettes + custom foreground/background pickers",
@@ -448,7 +448,7 @@ export const TOOLS: ToolDefinition[] = [
     metaTitle:
       "Free QR Code Generator — URL, Wi-Fi, UPI, WhatsApp & vCard | iLoveSmallPDF",
     metaDescription:
-      "Generate static, non-expiring QR codes for URLs, Wi-Fi, vCard contacts, Indian UPI payments, WhatsApp & Email. Add logos, frames & colors — download crisp PNG or SVG.",
+      "Generate static QR codes for URLs, Wi-Fi, vCard contacts, Indian UPI payments, WhatsApp & Email. Add logos, frames & colors — download crisp PNG or SVG.",
     keywords: [
       "free qr code generator",
       "upi qr code generator with logo",
@@ -467,7 +467,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         title: "Enter your content",
         description:
-          "Type your link, UPI ID, phone number, or Wi-Fi credentials. Your live QR preview updates instantly with zero lag.",
+          "Type your link, UPI ID, phone number, or Wi-Fi credentials. Your live QR preview updates right away with a live preview.",
       },
       {
         title: "Style with themes, logo & frame",
@@ -484,12 +484,12 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Do these QR codes expire or show ads when scanned?",
         answer:
-          "Never. Every QR code encodes your exact data directly (no shortener redirects), so it works permanently with zero expiration or scan caps.",
+          "Static QR codes encode the data you enter directly, without a shortener redirect or expiry date set by us. They stop being useful if the destination or payment details change.",
       },
       {
         question: "Do UPI QR codes work on Google Pay, PhonePe, Paytm & BHIM?",
         answer:
-          "Yes. Our UPI tab creates standard NPCI upi://pay URIs compatible with every major UPI payment app in India.",
+          "Yes. Our UPI tab creates standard NPCI upi://pay URIs in the standard upi://pay format used by major UPI apps in India; test the exported code before sharing.",
       },
       {
         question: "How does the WhatsApp QR code work?",
@@ -504,7 +504,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Are my passwords, contacts, or UPI IDs stored?",
         answer:
-          "No. Everything is generated purely inside your browser memory with zero network transmission.",
+          "No. Everything is generated purely inside your browser memory with no need to send the QR contents to our server.",
       },
     ],
     relatedIds: ["invoice-generator", "image-optimizer", "pdf-editor"],
@@ -520,9 +520,9 @@ export const TOOLS: ToolDefinition[] = [
     tagline:
       "Remove backgrounds via browser WASM AI — swap solid colors, studio gradients & crop ratios.",
     seoIntro:
-      "Remove backgrounds from portraits, sneakers, ecommerce products, and logos 100% privately using WebAssembly ONNX AI directly inside your browser. Compare results with an interactive slider, apply solid colors or designer gradients, crop to Square or Passport ratios, copy straight to clipboard, or download full-resolution PNGs.",
+      "Remove backgrounds from portraits, sneakers, ecommerce products, and logos using WebAssembly ONNX AI directly inside your browser. Compare results with an interactive slider, apply solid colors or designer gradients, crop to Square or Passport ratios, copy straight to clipboard, or download full-resolution PNGs.",
     highlights: [
-      "Zero API uploads — runs @imgly/background-removal via local WASM/ONNX",
+      "No file is sent to an AI API — runs @imgly/background-removal via local WASM/ONNX",
       "Solid colors, studio presets & designer gradient backgrounds",
       "Export aspect ratios: Original, Square (1:1) & Passport (3.5×4.5)",
       "One-click Copy PNG to Clipboard & full-resolution download",
@@ -544,7 +544,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         title: "Upload any portrait or product photo",
         description:
-          "Drop a JPG, PNG, or WebP image. Nothing is sent to a remote AI server — it stays on your device.",
+          "Drop a JPG, PNG, or WebP image. Your image is processed on your device; only the AI model files may be downloaded first.",
       },
       {
         title: "Run Fast or Balanced HD model",
@@ -559,14 +559,14 @@ export const TOOLS: ToolDefinition[] = [
       {
         title: "Copy or download PNG",
         description:
-          "Copy the finished cutout directly to your clipboard or save a crisp full-resolution PNG instantly.",
+          "Copy the finished cutout directly to your clipboard or save a crisp full-resolution PNG right away.",
       },
     ],
     faqs: [
       {
         question: "Are my photos sent to an external AI API?",
         answer:
-          "No. Inference runs entirely inside your browser via WebAssembly/ONNX. Your portraits and product shots never leave your device.",
+          "No. Inference runs entirely inside your browser via WebAssembly/ONNX. Your portraits and product shots are designed to are processed on your device.",
       },
       {
         question: "Can I add a gradient or solid white background for e-commerce and IDs?",
@@ -576,17 +576,17 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Why does the first run download a model file?",
         answer:
-          "To keep processing 100% private and free forever, your browser downloads the open-source segmentation weights once and caches them locally for subsequent photos.",
+          "Your browser downloads segmentation model files on first use and may cache them locally for later photos. The selected image is processed on your device.",
       },
       {
         question: "Can I resize the finished passport photo under 50KB right after?",
         answer:
-          "Yes! Save your white-background PNG, then open our Exam Photo & Signature Resizer to compress it strictly under 20KB, 50KB, or 100KB.",
+          "Yes! Save your white-background PNG, then open our Exam Photo & Signature Resizer to compress it under 20KB, 50KB, or 100KB.",
       },
       {
         question: "Are downloads full resolution without watermarks?",
         answer:
-          "Always. Unlimited free exports with no login or low-resolution paywalls.",
+          "Exports do not add a watermark and no login is required. Result quality depends on the source image and device.",
       },
     ],
     relatedIds: ["image-optimizer", "video-compressor", "pdf-image-converter"],
@@ -602,24 +602,24 @@ export const TOOLS: ToolDefinition[] = [
     tagline:
       "Batch resize/convert images to WebP ZIP, or compress SSC/UPSC photos under 20KB/50KB with name & date.",
     seoIntro:
-      "Optimize single or batch images for fast websites and social media with WebP/JPEG/PNG export and ZIP downloads — or switch to Exam Photo & Signature Mode to compress passport photos and signatures strictly under 20KB, 50KB, or 100KB with optional Name & Date of Photo (DOP) footer stamping required on SSC and Indian government forms.",
+      "Optimize single or batch images for fast websites and social media with WebP/JPEG/PNG export and ZIP downloads — or switch to Exam Photo & Signature Mode to compress passport photos and signatures under 20KB, 50KB, or 100KB with optional Name & Date of Photo (DOP) footer stamping required on SSC and Indian government forms.",
     highlights: [
       "Batch optimize multiple images & Download All as ZIP in Standard Mode",
       "Social presets (Instagram, YouTube, LinkedIn, Blog) & aspect ratio lock",
-      "Binary-search exact KB cap compressor (20KB, 50KB, 100KB, custom KB)",
+      "Binary-search target KB cap compressor (20KB, 50KB, 100KB, custom KB)",
       "Built-in Name & Date of Photo (DOP) stamp strip for SSC/exam photos",
     ],
     metaTitle:
       "Batch Image Optimizer & Exam Photo Resizer (20KB/50KB + Name/Date) | iLoveSmallPDF",
     metaDescription:
-      "Batch compress & resize PNG/JPG/WebP images to ZIP, or resize SSC/UPSC passport photos & signatures strictly under 20KB/50KB with optional Name & Date stamp. 100% private.",
+      "Batch compress & resize PNG/JPG/WebP images to ZIP, or resize SSC/UPSC passport photos & signatures under 20KB/50KB with optional Name & Date stamp. privacy-focused.",
     keywords: [
       "image optimizer batch webp",
       "resize photo to 20kb",
       "ssc photo with name and date maker",
       "upsc photo resize 50kb",
       "passport photo resizer 3.5x4.5 cm",
-      "compress image exact kb",
+      "compress image to target kb",
     ],
     badge: "Upgraded",
     howToTitle: "How to Batch Optimize or Resize Exam Photos",
@@ -642,14 +642,14 @@ export const TOOLS: ToolDefinition[] = [
       {
         title: "Download optimized files or ZIP",
         description:
-          "Review exact KB savings and quality level, then save individual images or download your entire batch as one ZIP file.",
+          "Review file-size savings and quality level, then save individual images or download your entire batch as one ZIP file.",
       },
     ],
     faqs: [
       {
         question: "Can I add my Name and Date of Photo (DOP) for SSC forms?",
         answer:
-          "Yes! In Exam Photo & Signature Mode, enable the Name & Date Stamp option, type your name and photo date, and our tool renders a clean white footer bar automatically while still keeping the JPEG strictly under your chosen KB cap.",
+          "Yes! In Exam Photo & Signature Mode, enable the Name & Date Stamp option, type your name and photo date, and our tool renders a clean white footer bar automatically while still keeping the JPEG under your chosen KB cap.",
       },
       {
         question: "Can I optimize multiple images at once and download a ZIP?",
@@ -657,19 +657,19 @@ export const TOOLS: ToolDefinition[] = [
           "Yes. Standard Mode supports multi-image batch uploads with individual size savings and a single Download All as ZIP button.",
       },
       {
-        question: "How does the compressor guarantee the photo stays strictly under 20KB or 50KB?",
+        question: "How does the compressor help the photo stay under 20KB or 50KB?",
         answer:
-          "It runs a binary search across JPEG quality settings (plus a gentle dimension fallback for extremely tight limits) so the final file never exceeds your requested KB target.",
+          "It runs a binary search across JPEG quality settings (plus a gentle dimension fallback for extremely tight limits) to aim for a final file at or below your requested KB target; verify the downloaded size before uploading.",
       },
       {
         question: "Should I convert website images to WebP?",
         answer:
-          "Yes. WebP is typically 25–35% smaller than JPEG at equivalent visual sharpness, improving Core Web Vitals and page speed.",
+          "Often. WebP can be smaller than JPEG at similar visual quality, which may help page loading; compare the actual output for your images.",
       },
       {
         question: "Are my passport photos or signatures ever uploaded?",
         answer:
-          "Never. All resizing, stamping, and compression run strictly inside your browser canvas.",
+          "Resizing, stamping, and compression are designed to run inside your browser canvas rather than uploading the image to our server.",
       },
     ],
     relatedIds: ["background-remover", "video-compressor", "pdf-image-converter"],
@@ -685,7 +685,7 @@ export const TOOLS: ToolDefinition[] = [
     tagline:
       "GST invoices with theme colors, HSN/SAC column, signature stamp, Paid ribbon & PDF export.",
     seoIntro:
-      "Create crisp, client-ready A4 invoices directly in your browser with automatic draft saving. Add your company logo and authorized signature, choose a brand accent color, toggle HSN/SAC codes and CGST/SGST split for Indian GST billing, mark invoices Paid/Pending/Draft, and download clean A4 PDFs immediately.",
+      "Create crisp, client-ready A4 invoices directly in your browser with automatic draft saving. Add your company logo and authorized signature, choose a brand accent color, toggle HSN/SAC codes and CGST/SGST split for Indian GST billing, mark invoices Paid/Pending/Draft, and download A4 PDFs.",
     highlights: [
       "5 accent color themes (Cobalt, Indigo, Emerald, Rose, Slate)",
       "Status ribbon (Unpaid / Paid / Draft / Overdue) & signature image upload",
@@ -695,7 +695,7 @@ export const TOOLS: ToolDefinition[] = [
     metaTitle:
       "Free GST Invoice Generator — HSN/SAC, Signature, Colors & PDF | iLoveSmallPDF",
     metaDescription:
-      "Build professional A4 invoices with logo, authorized signature, accent colors, HSN/SAC codes, CGST/SGST split, multi-currency & instant PDF export. Auto-saves locally.",
+      "Build professional A4 invoices with logo, authorized signature, accent colors, HSN/SAC codes, CGST/SGST split, multi-currency & PDF export. Auto-saves locally.",
     keywords: [
       "free invoice generator",
       "gst invoice generator with hsn code",
@@ -740,7 +740,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Are my invoice drafts stored on a server?",
         answer:
-          "No. Drafts auto-save strictly inside your browser's localStorage. Use Clear Draft anytime to wipe it.",
+          "No. Drafts auto-save inside your browser's localStorage. Use Clear Draft anytime to wipe it.",
       },
       {
         question: "Which currencies are supported?",
@@ -787,4 +787,6 @@ export const ALL_SITEMAP_ROUTES: string[] = [
   "/privacy-policy",
   "/terms",
   "/contact",
+  "/disclaimer",
+  "/cookie-policy",
 ];

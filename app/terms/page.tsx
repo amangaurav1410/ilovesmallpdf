@@ -1,88 +1,98 @@
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
+import { LegalPage, LegalSection } from "@/components/layout/LegalPage";
 
 export const metadata = buildPageMetadata({
   title: "Terms of Service — iLoveSmallPDF",
   description:
-    "Review the terms and conditions for using iLoveSmallPDF free browser-based PDF, image, QR code, and invoice tools.",
+    "Terms for using iLoveSmallPDF independent browser-based PDF, image, video, QR code, exam photo, and invoice tools.",
   path: "/terms",
 });
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
-      <article className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-10 shadow-sm shadow-slate-200/40 space-y-6">
-        <span className="inline-block rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#2563EB]">
-          Effective Date: December 2026
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
-          Terms of Service
-        </h1>
-        <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
-          By accessing or using <strong className="text-[#0F172A]">iLoveSmallPDF</strong> (
-          <code>https://ilovesmallpdf.in</code>), you agree to these Terms of Service. If you do
-          not agree, please discontinue use of the website.
+    <LegalPage
+      eyebrow="Effective: 25 December 2026"
+      title="Terms of Service"
+      intro="By using iLoveSmallPDF (ilovesmallpdf.in), you agree to these terms. If you do not agree, please do not use the website."
+    >
+      <LegalSection title="1. Operator">
+        <p>
+          {/* TODO(owner): insert legal operator name, address/city, country, and
+              governing-law jurisdiction after taking local advice. */}
+          iLoveSmallPDF is operated as an independent project. The operator&apos;s full
+          legal identity and jurisdiction are being added here; until then, contact is
+          available through the{" "}
+          <Link href="/contact" className="font-semibold text-[#2563EB] underline">
+            Contact page
+          </Link>
+          . Nothing in these terms limits rights that cannot lawfully be limited.
         </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">1. Permitted Use</h2>
-          <p>
-            You may use our tools freely for personal, educational, and commercial workflows,
-            provided you own or have permission to process the files you open and comply with all
-            applicable laws.
-          </p>
-        </section>
+      <LegalSection title="2. Permitted use">
+        <p>
+          You may use the tools for personal, educational, and commercial work when you
+          own the files or have permission to process them. You must not use the site to
+          break the law, infringe another person&apos;s rights, create fraudulent
+          documents, impersonate another person or organisation, distribute malware, or
+          interfere with the site&apos;s operation or security.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">2. Client-Side Processing &amp; Backups</h2>
-          <p>
-            Because all tools run locally in your browser without storing copies on our servers,
-            you remain solely responsible for keeping backups of your original files and verifying
-            the accuracy of exported PDFs, redacted content, resized exam photos, QR codes, and
-            generated invoices before submitting or sharing them.
-          </p>
-        </section>
+      <LegalSection title="3. Your files and backups">
+        <p>
+          Tools are designed to process files in your browser. You remain responsible for
+          backups, for checking exported files, and for confirming that redactions,
+          signatures, exam photos, QR codes, invoices, and converted documents are correct
+          before relying on or sharing them.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">3. No Legal, Tax, or Financial Advice</h2>
-          <p>
-            The Invoice Generator and GST calculation helpers are provided solely as formatting
-            utilities. Please consult a qualified accountant or tax advisor to confirm compliance
-            with your local tax regulations.
-          </p>
-        </section>
+      <LegalSection title="4. No professional advice">
+        <p>
+          Guides and calculators are general information. GST and invoice features are
+          formatting utilities, not tax, accounting, legal, or financial advice. Follow
+          official exam, government, and tax instructions for your exact situation.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">4. Disclaimer of Warranties</h2>
-          <p>
-            iLoveSmallPDF is provided on an &quot;as is&quot; and &quot;as available&quot; basis
-            without warranties of any kind, whether express or implied. While we strive for high
-            reliability and accuracy across all browsers, we cannot guarantee uninterrupted service
-            or error-free output for every possible file format edge case.
-          </p>
-        </section>
+      <LegalSection title="5. Intellectual property and trademarks">
+        <p>
+          The site design, text, and original code are protected by applicable
+          intellectual-property laws, subject to licences for open-source components.
+          iLoveSmallPDF is independent and is not affiliated with, sponsored by, or
+          endorsed by iLovePDF or Smallpdf. Third-party names and marks belong to their
+          respective owners and are mentioned only descriptively where necessary.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">5. Limitation of Liability</h2>
-          <p>
-            To the fullest extent permitted by law, iLoveSmallPDF shall not be liable for any
-            indirect, incidental, or consequential damages resulting from the use or inability to
-            use our website or its tools.
-          </p>
-        </section>
+      <LegalSection title="6. Availability and changes">
+        <p>
+          Tools may change, move, or be withdrawn. Browser support and file limits can
+          vary by device. We may update these terms and will revise the effective date
+          when we do.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">6. Contact</h2>
-          <p>
-            Questions about these terms? Visit our{" "}
-            <Link href="/contact" className="font-medium text-[#2563EB] hover:underline">
-              Contact page
-            </Link>
-            .
-          </p>
-        </section>
-      </article>
-    </div>
+      <LegalSection title="7. Disclaimer and liability">
+        <p>
+          The site is provided on an &quot;as is&quot; and &quot;as available&quot; basis
+          without warranties of uninterrupted service, fitness for a particular purpose,
+          or acceptance of output by any authority. To the fullest extent permitted by
+          law, the operator is not liable for indirect or consequential loss arising from
+          use of the site. This does not exclude liability that cannot lawfully be
+          excluded.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="8. Governing law">
+        <p>
+          The governing law and courts will be specified once the operator identity is
+          completed above. Until then, mandatory consumer and data-protection rights in
+          your place of residence are not intended to be reduced by these terms.
+        </p>
+      </LegalSection>
+    </LegalPage>
   );
 }
-

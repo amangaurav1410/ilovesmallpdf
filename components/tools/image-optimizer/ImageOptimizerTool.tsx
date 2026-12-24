@@ -738,7 +738,7 @@ export function ImageOptimizerTool({
             <Dropzone
               accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
               title="Drop your passport photo or signature here"
-              subtitle="Auto-compress strictly under 20KB, 50KB, or 100KB — optional Name & Date of Photo (DOP) stamp for SSC/government exams."
+              subtitle="Auto-compress under 20KB, 50KB, or 100KB — optional Name & Date of Photo (DOP) stamp for SSC/government exams."
               buttonLabel="Upload Photo / Signature"
               onFiles={handleExamFile}
             />
@@ -911,7 +911,7 @@ export function ImageOptimizerTool({
                   >
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     {underExamLimit
-                      ? `Ready! ${formatBytes(outBlob.size)} — strictly under your ${examTargetKb} KB cap (quality ${
+                      ? `Ready! ${formatBytes(outBlob.size)} — under your ${examTargetKb} KB cap (quality ${
                           outMeta?.qualityUsed ?? 0
                         }%).`
                       : `Output is ${formatBytes(outBlob.size)}. Try smaller dimensions.`}
