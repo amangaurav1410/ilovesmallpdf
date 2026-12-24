@@ -1,4 +1,5 @@
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 import { TOOLS, type ToolDefinition, type ToolFaq, type ToolStep } from "@/lib/tools";
 
 export function ToolJsonLd({
@@ -34,16 +35,19 @@ export function ToolJsonLd({
     operatingSystem: "Any (Web Browser)",
     browserRequirements: "Requires JavaScript and modern HTML5 APIs.",
     isAccessibleForFree: true,
+    inLanguage: "en-IN",
+    image: `${SITE_URL}/opengraph-image`,
     featureList: overrideHighlights ?? tool.highlights,
     offers: {
       "@type": "Offer",
       price: "0",
-      priceCurrency: "USD",
+      priceCurrency: "INR",
     },
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
+      logo: `${SITE_URL}/icon.svg`,
     },
   };
 
@@ -143,6 +147,8 @@ export function HomeFaqJsonLd({ faqs }: { faqs: ToolFaq[] }) {
     url: SITE_URL,
     description:
       "Free browser-based PDF editor, video compressor, image optimizer, AI background remover, QR code generator, exam photo resizer, and GST invoice generator.",
+    inLanguage: "en-IN",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
 
   const organizationSchema = {
@@ -150,7 +156,14 @@ export function HomeFaqJsonLd({ faqs }: { faqs: ToolFaq[] }) {
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
-    email: "support@ilovesmallpdf.in",
+    email: CONTACT_EMAIL,
+    logo: `${SITE_URL}/icon.svg`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: CONTACT_EMAIL,
+      contactType: "customer support",
+      availableLanguage: ["en"],
+    },
   };
 
   const itemListSchema = {
@@ -185,5 +198,28 @@ export function HomeFaqJsonLd({ faqs }: { faqs: ToolFaq[] }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
     </>
+  );
+}
+
+export function BreadcrumbJsonLd({
+  items,
+}: {
+  items: { name: string; path: string }[];
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path === "/" ? "" : item.path}`,
+    })),
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
   );
 }

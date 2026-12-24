@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { GUIDES, getGuideBySlug, guideWordCount } from "@/lib/guides";
 import { buildPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { FaqSection } from "@/components/seo/SeoContent";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export function generateStaticParams() {
   return GUIDES.map((guide) => ({ slug: guide.slug }));
@@ -18,23 +19,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
   if (!guide) return {};
-  return {
-    ...buildPageMetadata({
-      title: `${guide.title} | iLoveSmallPDF`,
-      description: guide.description,
-      path: `/guides/${guide.slug}`,
-    }),
-    openGraph: {
-      title: guide.title,
-      description: guide.description,
-      url: `${SITE_URL}/guides/${guide.slug}`,
-      siteName: SITE_NAME,
-      locale: "en_IN",
-      type: "article",
-      publishedTime: guide.published,
-      modifiedTime: guide.updated,
-    },
-  };
+  return buildPageMetadata({
+    title: guide.title,
+    description: guide.description,
+    path: `/guides/${guide.slug}`,
+    type: "article",
+    category: guide.category,
+    publishedTime: guide.published,
+    modifiedTime: guide.updated,
+    authors: [SITE_NAME],
+    keywords: [guide.category.toLowerCase(), guide.toolLabel.toLowerCase()],
+  });
 }
 
 export default async function GuidePage({
@@ -58,7 +53,15 @@ export default async function GuidePage({
     datePublished: guide.published,
     dateModified: guide.updated,
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.svg` },
+    },
+    image: `${SITE_URL}/opengraph-image`,
+    inLanguage: "en-IN",
+    articleSection: guide.category,
     mainEntityOfPage: `${SITE_URL}/guides/${guide.slug}`,
     wordCount: guideWordCount(guide),
   };
@@ -76,13 +79,20 @@ export default async function GuidePage({
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Guides", path: "/guides" },
+          { name: guide.title, path: `/guides/${guide.slug}` },
+        ]}
+      />
 
       <nav aria-label="Breadcrumb" className="mb-5 text-sm text-[#64748B]">
         <Link href="/" className="hover:text-[#2563EB]">Home</Link>
         <span aria-hidden="true"> / </span>
         <Link href="/guides" className="hover:text-[#2563EB]">Guides</Link>
         <span aria-hidden="true"> / </span>
-        <span className="font-medium text-[#0F172A]">{guide.category}</span>
+        <span className="font-medium text-[#0F172A]">{guide.title}</span>
       </nav>
 
       <article className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm shadow-slate-200/40 sm:p-10">

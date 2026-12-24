@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "iLoveSmallPDF — Free & Private PDF, Video, Image & Invoice Tools",
+    name: "iLoveSmallPDF — Free PDF, Video, Image & Invoice Tools",
     short_name: "iLoveSmallPDF",
     description:
       "Edit existing PDF text with a close font match, compress MP4, MOV, or WebM videos, merge/split/compress PDFs, remove backgrounds with browser AI, resize exam photos, generate QR codes & create GST invoices — privacy-focused in your browser.",
@@ -16,6 +16,25 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/icon.svg",
         sizes: "any",
         type: "image/svg+xml",
+        purpose: "any",
+      },
+      {
+        src: "/icons/192",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icons/512",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icons/maskable-512",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
       },
     ],
   };

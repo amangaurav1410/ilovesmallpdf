@@ -7,9 +7,9 @@ import { ImageOptimizerTool } from "@/components/tools/image-optimizer/ImageOpti
 const tool = getToolById("image-optimizer")!;
 
 export const metadata = buildPageMetadata({
-  title: "Exam Photo & Signature Resizer (20KB, 50KB, SSC/UPSC) | iLoveSmallPDF",
+  title: "Exam Photo & Signature Resizer 20KB/50KB | iLoveSmallPDF",
   description:
-    "Resize passport photos (3.5×4.5 cm) and signatures (140×60 px) under 20KB, 50KB, or 100KB for SSC, UPSC, and government forms. privacy-focused.",
+    "Resize exam photos (3.5×4.5 cm) and signatures (140×60 px) under 20KB, 50KB or 100KB for SSC, UPSC and government application forms.",
   path: "/exam-photo-signature-resizer",
   keywords: [
     "exam photo resizer",

@@ -1,18 +1,37 @@
 import Link from "next/link";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export function LegalPage({
   eyebrow,
   title,
   intro,
+  path,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
+  /** Canonical path, e.g. "/privacy-policy" — enables breadcrumb schema. */
+  path?: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      {path && (
+        <>
+          <BreadcrumbJsonLd
+            items={[
+              { name: "Home", path: "/" },
+              { name: title, path },
+            ]}
+          />
+          <nav aria-label="Breadcrumb" className="mb-5 text-sm text-[#64748B]">
+            <Link href="/" className="hover:text-[#2563EB]">Home</Link>
+            <span aria-hidden="true"> / </span>
+            <span className="font-medium text-[#0F172A]">{title}</span>
+          </nav>
+        </>
+      )}
       <article className="space-y-7 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm shadow-slate-200/40 sm:p-10">
         <div className="space-y-3">
           <span className="inline-block rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#2563EB]">

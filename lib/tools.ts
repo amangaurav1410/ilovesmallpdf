@@ -116,9 +116,9 @@ export const TOOLS: ToolDefinition[] = [
       "Page rotation, highlights (4 colors), undo/redo & keyboard shortcuts",
     ],
     metaTitle:
-      "Free PDF Editor Online — Edit Existing Text in Matched Font | iLoveSmallPDF",
+      "Free PDF Editor Online — Edit Existing Text | iLoveSmallPDF",
     metaDescription:
-      "Upload any PDF and edit existing text inline with matched font style, bold/italic weight, size, and colors. Sign, highlight, redact, rotate & stamp images — designed to keep file processing in your browser.",
+      "Edit existing PDF text inline with a close font match, then sign, highlight, redact, rotate and stamp images — processing stays in your browser.",
     keywords: [
       "edit text in pdf online free",
       "edit pdf matched font",
@@ -191,7 +191,7 @@ export const TOOLS: ToolDefinition[] = [
     tagline:
       "Shrink MP4, MOV & WebM videos for WhatsApp, email & web — trim clips in your browser.",
     seoIntro:
-      "Compress large phone videos, screen recordings, and camera clips directly inside your browser in your browser. Choose WhatsApp (480p), Balanced (720p), HD (1080p), or custom bitrate/FPS, optionally trim start and end times, keep or mute audio, and compare original vs. compressed size before downloading.",
+      "Compress large phone videos, screen recordings, and camera clips directly in your browser. Choose WhatsApp (480p), Balanced (720p), HD (1080p), or custom bitrate/FPS, optionally trim start and end times, keep or mute audio, and compare original vs. compressed size before downloading.",
     highlights: [
       "browser-side hardware-accelerated compression — no upload wait",
       "WhatsApp (480p), Balanced (720p), HD (1080p) & custom bitrate presets",
@@ -199,9 +199,9 @@ export const TOOLS: ToolDefinition[] = [
       "Side-by-side before/after player with size and percentage saved",
     ],
     metaTitle:
-      "Free Video Compressor Online — Shrink MP4, WebM & MOV Privately | iLoveSmallPDF",
+      "Free Video Compressor for WhatsApp & Email | iLoveSmallPDF",
     metaDescription:
-      "Compress large MP4, MOV, and WebM videos directly in your browser in your browser. Presets for WhatsApp, Discord & email, custom bitrate, audio toggle & clip trimming.",
+      "Compress MP4, MOV and WebM videos in your browser with WhatsApp, Discord and email presets, custom bitrate, audio toggle and clip trimming.",
     keywords: [
       "video compressor online free",
       "compress mp4 no upload",
@@ -282,9 +282,9 @@ export const TOOLS: ToolDefinition[] = [
       "Optional Grayscale mode for extra 25–40% savings on scanned PDFs",
     ],
     metaTitle:
-      "Merge, Split & Compress PDF Online Free — Privacy-focused | iLoveSmallPDF",
+      "Merge, Split & Compress PDF Online Free | iLoveSmallPDF",
     metaDescription:
-      "Combine multiple PDFs with thumbnail previews, split pages or extract ranges to ZIP, and compress PDFs with custom quality & grayscale mode. Files processed in your browser, no watermarks.",
+      "Merge PDFs with thumbnail previews, split pages or extract ranges to ZIP, and compress PDFs with custom quality and grayscale — in your browser.",
     keywords: [
       "merge pdf online free",
       "split pdf pages",
@@ -364,9 +364,9 @@ export const TOOLS: ToolDefinition[] = [
       "Page range selector on PDF to JPG/PNG with up to 3× ultra-crisp scale",
     ],
     metaTitle:
-      "Images to PDF & PDF to JPG/PNG Converter Free | iLoveSmallPDF",
+      "Images to PDF & PDF to JPG Converter Free | iLoveSmallPDF",
     metaDescription:
-      "Convert JPG, PNG & WebP images into A4/Letter PDFs, or export selected PDF pages to sharp JPG/PNG images and ZIP archives. in your browser.",
+      "Convert JPG, PNG and WebP images into A4 or Letter PDFs, or export PDF pages as sharp JPG/PNG images and ZIP archives in your browser.",
     keywords: [
       "images to pdf",
       "jpg to pdf converter",
@@ -422,7 +422,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Do my scanned documents stay private?",
         answer:
-          "All rendering and PDF packaging happen inside your browser in your browser.",
+          "All rendering and PDF packaging happen inside your browser.",
       },
     ],
     relatedIds: ["merge-split-compress-pdf", "pdf-editor", "image-optimizer"],
@@ -446,9 +446,9 @@ export const TOOLS: ToolDefinition[] = [
       "Customizable bottom frame label (e.g. SCAN ME / PAY WITH UPI)",
     ],
     metaTitle:
-      "Free QR Code Generator — URL, Wi-Fi, UPI, WhatsApp & vCard | iLoveSmallPDF",
+      "Free UPI & WhatsApp QR Code Generator | iLoveSmallPDF",
     metaDescription:
-      "Generate static QR codes for URLs, Wi-Fi, vCard contacts, Indian UPI payments, WhatsApp & Email. Add logos, frames & colors — download crisp PNG or SVG.",
+      "Generate static QR codes for UPI payments, WhatsApp, URLs, Wi-Fi and vCards. Add a logo and frame, then download crisp PNG or SVG files.",
     keywords: [
       "free qr code generator",
       "upi qr code generator with logo",
@@ -467,7 +467,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         title: "Enter your content",
         description:
-          "Type your link, UPI ID, phone number, or Wi-Fi credentials. Your live QR preview updates right away with a live preview.",
+          "Type your link, UPI ID, phone number, or Wi-Fi credentials. Your QR preview updates right away as you type.",
       },
       {
         title: "Style with themes, logo & frame",
@@ -528,9 +528,9 @@ export const TOOLS: ToolDefinition[] = [
       "One-click Copy PNG to Clipboard & full-resolution download",
     ],
     metaTitle:
-      "Free AI Background Remover — Gradients, Studio Colors & No Upload | iLoveSmallPDF",
+      "Free AI Background Remover Online | iLoveSmallPDF",
     metaDescription:
-      "Remove image backgrounds privately in your browser using WASM/ONNX AI. Replace with solid colors or studio gradients, export Square or Passport ratios & download PNG free.",
+      "Remove image backgrounds in your browser with on-device AI. Add solid colours or studio gradients and export square or passport-size PNGs.",
     keywords: [
       "free background remover",
       "remove bg online free no upload",
@@ -566,7 +566,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Are my photos sent to an external AI API?",
         answer:
-          "No. Inference runs entirely inside your browser via WebAssembly/ONNX. Your portraits and product shots are designed to are processed on your device.",
+          "No. Inference runs entirely inside your browser via WebAssembly/ONNX. Your portraits and product shots are processed on your device.",
       },
       {
         question: "Can I add a gradient or solid white background for e-commerce and IDs?",
@@ -610,9 +610,9 @@ export const TOOLS: ToolDefinition[] = [
       "Built-in Name & Date of Photo (DOP) stamp strip for SSC/exam photos",
     ],
     metaTitle:
-      "Batch Image Optimizer & Exam Photo Resizer (20KB/50KB + Name/Date) | iLoveSmallPDF",
+      "Exam Photo Resizer 20KB/50KB for SSC & UPSC | iLoveSmallPDF",
     metaDescription:
-      "Batch compress & resize PNG/JPG/WebP images to ZIP, or resize SSC/UPSC passport photos & signatures under 20KB/50KB with optional Name & Date stamp. privacy-focused.",
+      "Resize SSC, UPSC and bank exam photos and signatures under 20KB/50KB, or batch-compress images to ZIP — with optional name and date strip.",
     keywords: [
       "image optimizer batch webp",
       "resize photo to 20kb",
@@ -693,9 +693,9 @@ export const TOOLS: ToolDefinition[] = [
       "Auto-save to localStorage, multi-currency & crisp A4 PDF / Print",
     ],
     metaTitle:
-      "Free GST Invoice Generator — HSN/SAC, Signature, Colors & PDF | iLoveSmallPDF",
+      "Free GST Invoice Generator for India | iLoveSmallPDF",
     metaDescription:
-      "Build professional A4 invoices with logo, authorized signature, accent colors, HSN/SAC codes, CGST/SGST split, multi-currency & PDF export. Auto-saves locally.",
+      "Create GST invoices with logo, signature, HSN/SAC codes and CGST/SGST or IGST split, then download a print-ready A4 PDF. Drafts save locally.",
     keywords: [
       "free invoice generator",
       "gst invoice generator with hsn code",

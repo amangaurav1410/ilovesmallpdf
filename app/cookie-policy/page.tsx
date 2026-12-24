@@ -5,13 +5,14 @@ import { LegalPage, LegalSection } from "@/components/layout/LegalPage";
 export const metadata = buildPageMetadata({
   title: "Cookie Policy — iLoveSmallPDF",
   description:
-    "How iLoveSmallPDF uses browser storage and cookies, including essential storage, invoice drafts, and future Google advertising cookies.",
+    "How iLoveSmallPDF uses browser storage and cookies: essential storage, invoice drafts, consent-gated Google Analytics, and future ad cookies.",
   path: "/cookie-policy",
 });
 
 export default function CookiePolicyPage() {
   return (
     <LegalPage
+      path="/cookie-policy"
       eyebrow="Last updated: 25 December 2026"
       title="Cookie Policy"
       intro="This page explains the cookies and similar browser storage used by iLoveSmallPDF, what they do, and how you can control them."
@@ -25,11 +26,14 @@ export default function CookiePolicyPage() {
           invoice contents to our server.
         </p>
       </LegalSection>
-      <LegalSection title="Analytics">
+      <LegalSection title="Analytics cookies">
         <p>
-          At the time of this update, the site code does not include a third-party
-          analytics service. If analytics is added later, this policy and the Privacy
-          Policy will be updated before it is used to measure visits.
+          Google Analytics 4 cookies (such as <code>_ga</code> and{" "}
+          <code>_ga_*</code>) are optional and consent-gated: they are set only after
+          you accept optional cookies in the cookie notice, and they help us measure
+          visits to tools and guides. If you reject optional cookies, Google Analytics
+          does not load. You can withdraw consent at any time by clearing cookies and
+          site data in your browser, then choosing Reject when the notice reappears.
         </p>
       </LegalSection>
       <LegalSection title="Advertising cookies">

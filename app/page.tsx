@@ -19,9 +19,9 @@ import { FaqSection } from "@/components/seo/SeoContent";
 
 export const metadata = buildPageMetadata({
   title:
-    "iLoveSmallPDF — Free PDF Editor (Close Font Match), Video Compressor, Image & Invoice Tools",
+    "Free PDF, Video, Image & Invoice Tools | iLoveSmallPDF",
   description:
-    "Edit existing text in PDFs with a close font match, compress MP4, MOV, or WebM videos where your browser supports the codec, merge/split/compress PDFs, remove backgrounds with AI, resize SSC/UPSC photos, generate UPI QR codes & build GST invoices — designed to keep file processing in your browser.",
+    "Edit PDF text, merge and compress PDFs, resize SSC/UPSC exam photos, compress WhatsApp videos, create UPI QR codes and GST invoices in your browser.",
   path: "/",
   keywords: [
     "ilovesmallpdf",

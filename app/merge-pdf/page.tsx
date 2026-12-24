@@ -7,9 +7,9 @@ import { PdfSuiteLoader } from "@/components/tools/pdf-suite/PdfSuiteLoader";
 const tool = getToolById("merge-split-compress-pdf")!;
 
 export const metadata = buildPageMetadata({
-  title: "Merge PDF Online Free — Combine Multiple PDFs Privately | iLoveSmallPDF",
+  title: "Merge PDF Online Free — Combine PDFs | iLoveSmallPDF",
   description:
-    "Combine multiple PDF files into one clean document directly in your browser. Drag to reorder pages, file processing in your browser, no watermarks, free to use.",
+    "Combine multiple PDF files into one document in your browser. Drag to reorder, download without watermarks, and keep files on your device.",
   path: "/merge-pdf",
   keywords: ["merge pdf", "combine pdf online free", "join pdf files privately"],
 });
@@ -23,7 +23,7 @@ export default function MergePdfAliasPage() {
       overridePath="/merge-pdf"
       overrideMetaName="Merge PDF — iLoveSmallPDF"
       content={ALIAS_CONTENT["merge-pdf"]}
-      overrideMetaDescription="Combine multiple PDF files directly in your browser in your browser."
+      overrideMetaDescription="Combine multiple PDF files into one document directly in your browser."
     >
       <PdfSuiteLoader defaultTab="merge" />
     </ToolPageLayout>

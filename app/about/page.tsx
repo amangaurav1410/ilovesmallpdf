@@ -12,6 +12,7 @@ export const metadata = buildPageMetadata({
 export default function AboutPage() {
   return (
     <LegalPage
+      path="/about"
       eyebrow="Independent project • Launched December 2026"
       title="About iLoveSmallPDF"
       intro="iLoveSmallPDF is an independent website for everyday document tasks: editing and organising PDFs, compressing videos, resizing exam photos, removing image backgrounds, creating QR codes, and preparing GST invoices. It launched in December 2026 with a simple aim — make common file tasks available in the browser without requiring an account."
@@ -63,7 +64,7 @@ export default function AboutPage() {
           <Link href="/contact" className="font-semibold text-[#2563EB] underline">
             Contact page
           </Link>{" "}
-          or support@ilovesmallpdf.in for corrections, bug reports, and business enquiries.
+          or ilovesmallpdfs@gmail.com for corrections, bug reports, and business enquiries.
           Please do not email sensitive personal documents when reporting a problem.
         </p>
       </LegalSection>
