@@ -50,7 +50,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+        <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation">
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
@@ -191,12 +191,32 @@ export function Navbar() {
               </Link>
             );
           })}
+            <Link
+              href="/qr-code-generator"
+              className={`rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                pathname === "/qr-code-generator"
+                  ? "bg-[#EFF6FF] text-[#2563EB] font-semibold"
+                  : "text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+              }`}
+            >
+              QR Codes
+            </Link>
+            <Link
+              href="/guides"
+              className={`rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                pathname.startsWith("/guides")
+                  ? "bg-[#EFF6FF] text-[#2563EB] font-semibold"
+                  : "text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+              }`}
+            >
+              Guides
+            </Link>
         </nav>
 
         {/* Right trust pill */}
         <div className="hidden xl:flex items-center gap-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-1 text-xs font-semibold text-[#047857]">
           <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" />
-          100% Private
+          Browser-based
         </div>
 
         {/* Mobile Drawer Button */}
@@ -205,7 +225,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="inline-flex lg:hidden items-center justify-center rounded-xl border border-[#E2E8F0] p-2 text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
+          className="inline-flex xl:hidden items-center justify-center min-h-12 min-w-12 rounded-xl border border-[#E2E8F0] p-2 text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -213,10 +233,10 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-4 shadow-xl max-h-[82vh] overflow-y-auto">
+        <div className="xl:hidden border-t border-[#E2E8F0] bg-white px-4 py-4 shadow-xl max-h-[82vh] overflow-y-auto">
           <div className="mb-3 flex items-center gap-1.5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-2 text-xs font-semibold text-[#047857]">
             <ShieldCheck className="h-4 w-4 text-[#10B981] shrink-0" />
-            <span>100% Private — Files stay in your browser</span>
+            <span>Files are processed in your browser</span>
           </div>
           <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
             All 8 Free Tools
@@ -252,16 +272,19 @@ export function Navbar() {
             })}
           </div>
           <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap gap-x-4 gap-y-2 px-2 text-xs font-medium text-[#64748B]">
-            <Link href="/about" onClick={closeMenus} className="hover:text-[#2563EB]">
+            <Link href="/guides" onClick={closeMenus} className="inline-flex min-h-10 items-center hover:text-[#2563EB]">
+              Guides
+            </Link>
+            <Link href="/about" onClick={closeMenus} className="inline-flex min-h-10 items-center hover:text-[#2563EB]">
               About
             </Link>
-            <Link href="/privacy-policy" onClick={closeMenus} className="hover:text-[#2563EB]">
+            <Link href="/privacy-policy" onClick={closeMenus} className="inline-flex min-h-10 items-center hover:text-[#2563EB]">
               Privacy Policy
             </Link>
-            <Link href="/terms" onClick={closeMenus} className="hover:text-[#2563EB]">
+            <Link href="/terms" onClick={closeMenus} className="inline-flex min-h-10 items-center hover:text-[#2563EB]">
               Terms
             </Link>
-            <Link href="/contact" onClick={closeMenus} className="hover:text-[#2563EB]">
+            <Link href="/contact" onClick={closeMenus} className="inline-flex min-h-10 items-center hover:text-[#2563EB]">
               Contact
             </Link>
           </div>

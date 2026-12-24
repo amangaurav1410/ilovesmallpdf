@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const inter = Inter({
@@ -20,11 +22,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "iLoveSmallPDF — Free, Fast & 100% Private PDF, Image & Invoice Tools",
+    default: "iLoveSmallPDF — Free Browser-Based PDF, Image & Invoice Tools",
     template: "%s",
   },
   description:
-    "Edit, merge, split, and compress PDFs, convert images, remove backgrounds with browser AI, generate static QR codes, resize exam photos, and create GST invoices — 100% private with zero uploads.",
+    "Edit, merge, split, and compress PDFs, convert images, remove backgrounds with browser AI, generate static QR codes, resize exam photos, and create GST invoices — privacy-focused in your browser.",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -34,18 +36,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "iLoveSmallPDF — Free & 100% Private PDF, Image & Invoice Tools",
+    title: "iLoveSmallPDF — Free Browser-Based PDF, Image & Invoice Tools",
     description:
-      "All your PDF, image, QR, AI background removal, exam photo, and invoice tools running directly in your browser. Zero uploads, zero login, no watermarks.",
+      "All your PDF, image, QR, AI background removal, exam photo, and invoice tools running directly in your browser. Files processed in your browser, no login, no watermarks.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "iLoveSmallPDF — Free & 100% Private Online Tools",
+    title: "iLoveSmallPDF — Free Browser-Based Online Tools",
     description:
-      "Process PDFs, images, QR codes, and GST invoices completely in your browser with zero file uploads.",
+      "Process PDFs, images, QR codes, and GST invoices in your browser in your browser.",
   },
   robots: {
     index: true,
@@ -66,11 +68,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en-IN" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans">
         <Navbar />
         <main className="flex-1 w-full">{children}</main>
         <Footer />
+        <MobileBottomNav />
+        <CookieConsent />
       </body>
     </html>
   );

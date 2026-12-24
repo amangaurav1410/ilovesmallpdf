@@ -1429,12 +1429,12 @@ export function PdfEditorTool() {
             <p className="mt-3 text-sm font-semibold text-[#0F172A]">
               Opening PDF &amp; detecting editable text lines…
             </p>
-            <p className="mt-1 text-xs text-[#64748B]">Runs 100% locally in your browser</p>
+            <p className="mt-1 text-xs text-[#64748B]">Runs locally in your browser</p>
           </div>
         ) : (
           <Dropzone
             accept="application/pdf,.pdf"
-            title="Drop your PDF here to edit text in the same font"
+            title="Drop your PDF here to edit text with a close font match"
             subtitle="Click any existing text line to edit inline (auto-matched font, bold/italic, size & colors), Find & Replace, sign, highlight, redact, rotate & export."
             buttonLabel="Upload PDF"
             onFiles={handleUploadPdf}

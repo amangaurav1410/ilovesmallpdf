@@ -25,7 +25,7 @@ export function ContactForm() {
         <CheckCircle2 className="h-8 w-8 text-[#10B981] mx-auto" />
         <h3 className="text-lg font-semibold text-[#0F172A]">Email client opened</h3>
         <p className="text-sm text-[#475569]">
-          Because iLoveSmallPDF runs with zero backend server, your message opens directly in
+          Because iLoveSmallPDF runs with no file-processing backend, your message opens directly in
           your email app addressed to <strong>support@ilovesmallpdf.in</strong>.
         </p>
         <button

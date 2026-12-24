@@ -1,115 +1,127 @@
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
-import { PrivacyBadge } from "@/components/layout/PrivacyBadge";
+import { LegalPage, LegalSection } from "@/components/layout/LegalPage";
 
 export const metadata = buildPageMetadata({
   title: "Privacy Policy — iLoveSmallPDF",
   description:
-    "Read the iLoveSmallPDF privacy policy. Learn how our 100% browser-based tools keep your files private and how cookies and advertising are handled.",
+    "How iLoveSmallPDF handles files, browser storage, AI model downloads, cookies, analytics, and future Google advertising.",
   path: "/privacy-policy",
 });
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
-      <article className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-10 shadow-sm shadow-slate-200/40 space-y-6">
-        <PrivacyBadge text="Last Updated: December 2026" />
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
-          Privacy Policy
-        </h1>
-        <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
-          At <strong className="text-[#0F172A]">iLoveSmallPDF</strong> (
-          <code>https://ilovesmallpdf.in</code>), privacy is built directly into our architecture.
-          This Privacy Policy explains what happens when you visit our site and use our browser
-          tools.
+    <LegalPage
+      eyebrow="Last updated: 25 December 2026"
+      title="Privacy Policy"
+      intro="iLoveSmallPDF is designed so the files you open in its tools are processed in your browser rather than uploaded to our server. This policy explains that design and the network requests and storage that can still occur."
+    >
+      <LegalSection title="1. Files you open in the tools">
+        <p>
+          PDF editing, merging, splitting, compression, PDF/image conversion, video
+          compression, image resizing, QR generation, background removal, and invoice
+          creation are designed to run on your device. We do not ask you to create an
+          account and we do not intentionally receive, store, inspect, or sell the files
+          you process.
         </p>
+        <p>
+          Your browser, operating system, extensions, and network provider may still
+          create their own logs or copies outside our control. Keep backups and use a
+          device you trust for sensitive documents.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">1. Zero File Uploads</h2>
-          <p>
-            All file processing—including PDF editing, merging, splitting, compressing, PDF/image
-            conversion, AI background removal, image resizing, QR code generation, and invoice PDF
-            creation—takes place strictly on your own device inside your web browser. We do not
-            upload, store, inspect, sell, or share any files you open in our tools.
-          </p>
-        </section>
+      <LegalSection title="2. Normal website requests">
+        <p>
+          Loading any website involves requests for pages, scripts, styles, and fonts.
+          Our hosting provider may process standard technical information such as IP
+          address, browser type, requested URL, and time in server logs for security and
+          reliability. The exact retention period depends on the hosting configuration
+          chosen by the site operator.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">2. Local Browser Storage</h2>
-          <p>
-            Certain convenience features—specifically the Invoice Generator draft auto-save—store
-            your form fields inside your browser&apos;s <code>localStorage</code> so your work
-            persists across page reloads. This data never leaves your browser and can be erased at
-            any time using the <em>Clear Draft</em> button or by clearing site data in your browser
-            settings.
-          </p>
-        </section>
+      <LegalSection title="3. AI model downloads">
+        <p>
+          The Background Remover uses the @imgly/background-removal library. On first use,
+          your browser may download WebAssembly and ONNX model files from the library or
+          content-delivery source configured by that package, then cache them locally.
+          The image you select is designed to be processed on your device and is not sent
+          to an external AI API by the tool.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">3. Cookies &amp; Advertising</h2>
-          <p>
-            We may use third-party advertising networks such as Google AdSense to keep
-            iLoveSmallPDF free. Third-party vendors, including Google, use cookies to serve ads
-            based on a user&apos;s prior visits to this website or other websites. You can opt out
-            of personalized advertising by visiting{" "}
-            <a
-              href="https://adssettings.google.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#2563EB] hover:underline"
-            >
-              Google Ads Settings
-            </a>{" "}
-            or{" "}
-            <a
-              href="https://www.aboutads.info/choices/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#2563EB] hover:underline"
-            >
-              www.aboutads.info
-            </a>
-            .
-          </p>
-        </section>
+      <LegalSection title="4. Browser storage">
+        <p>
+          The cookie notice stores your choice locally. The Invoice Generator can save a
+          draft, including business details you type, in local storage on your device.
+          Clear the draft in the tool or clear site data in your browser to remove it.
+          Anyone with access to your unlocked browser profile may be able to see a saved
+          draft.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">4. External Resources (AI Models)</h2>
-          <p>
-            When you use the AI Background Remover tool for the first time, your browser may fetch
-            WebAssembly runtime and ONNX model files from a public CDN so segmentation can execute
-            locally. Your uploaded image is never transmitted to that CDN or any external AI API.
-          </p>
-        </section>
+      <LegalSection title="5. Analytics">
+        <p>
+          At the time of this update, the site code does not include a third-party
+          analytics service. If analytics is introduced, this policy will be updated to
+          name the provider and explain the data involved.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">5. Children&apos;s Privacy</h2>
-          <p>
-            iLoveSmallPDF does not knowingly collect personal information from children under 13.
-            Because we do not require accounts or collect uploaded documents, no personal content
-            is gathered by our platform.
-          </p>
-        </section>
+      <LegalSection title="6. Cookies and advertising">
+        <p>
+          Advertising code is disabled by default and should only be enabled after
+          AdSense approval and configuration with a real publisher ID. If Google AdSense
+          is enabled, third-party vendors, including Google, may use cookies to serve ads
+          based on prior visits to this or other websites. Google&apos;s advertising
+          cookies enable Google and its partners to serve ads based on those visits.
+        </p>
+        <p>
+          You can opt out of personalised advertising through{" "}
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2563EB] underline">
+            Google Ads Settings
+          </a>{" "}
+          or{" "}
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2563EB] underline">
+            aboutads.info
+          </a>
+          . See our{" "}
+          <Link href="/cookie-policy" className="font-semibold text-[#2563EB] underline">
+            Cookie Policy
+          </Link>{" "}
+          for choices and regional consent notes.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#0F172A]">6. Contact Us</h2>
-          <p>
-            If you have any questions about this Privacy Policy, please reach out via our{" "}
-            <Link href="/contact" className="font-medium text-[#2563EB] hover:underline">
-              Contact page
-            </Link>{" "}
-            or email{" "}
-            <a
-              href="mailto:support@ilovesmallpdf.in"
-              className="font-medium text-[#2563EB] hover:underline"
-            >
-              support@ilovesmallpdf.in
-            </a>
-            .
-          </p>
-        </section>
-      </article>
-    </div>
+      <LegalSection title="7. Contact messages">
+        <p>
+          The contact form opens your own email app addressed to
+          support@ilovesmallpdf.in; it does not upload a message to a form database. If
+          you send an email, we receive the address and contents you choose to include.
+          Do not attach sensitive identity, financial, or password information to a bug
+          report.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="8. Children">
+        <p>
+          The site is a general utility and is not directed at children. We do not
+          knowingly collect personal information from children through accounts, because
+          the tools do not require accounts.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="9. Changes and contact">
+        <p>
+          We may update this policy when tools, hosting, analytics, or advertising change.
+          The date at the top will be revised. Questions can be sent through the{" "}
+          <Link href="/contact" className="font-semibold text-[#2563EB] underline">
+            Contact page
+          </Link>
+          .
+        </p>
+      </LegalSection>
+    </LegalPage>
   );
 }
-

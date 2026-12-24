@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "iLoveSmallPDF — Free & 100% Private PDF, Video, Image & Invoice Tools";
+export const alt = "iLoveSmallPDF — Free Browser-Based PDF, Video, Image & Invoice Tools";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -53,7 +53,7 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            100% Private • Zero Uploads
+            Browser-based file processing
           </div>
         </div>
 
@@ -69,13 +69,13 @@ export default function OpenGraphImage() {
             Free PDF, Video, Image &amp; Invoice Tools — In Your Browser
           </div>
           <div style={{ fontSize: "25px", color: "#CBD5E1", lineHeight: 1.4 }}>
-            Edit PDF text in matched font • Compress MP4 &amp; WebM • Remove Backgrounds with AI •
+            Edit PDF text with a close font match • Compress MP4, MOV &amp; WebM • Remove Backgrounds with AI •
             Exam 20KB/50KB Resizer • UPI QR &amp; GST Invoices
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "14px", fontSize: "20px" }}>
-          {["No Login", "No Watermarks", "Free Forever", "ilovesmallpdf.in"].map((tag) => (
+          {["No Login", "No Watermarks", "Free to use", "ilovesmallpdf.in"].map((tag) => (
             <div
               key={tag}
               style={{

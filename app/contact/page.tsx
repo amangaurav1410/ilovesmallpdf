@@ -55,7 +55,7 @@ export default function ContactPage() {
               <div>
                 <p className="text-sm font-semibold text-[#0F172A]">Response Time</p>
                 <p className="text-sm text-[#475569]">
-                  We typically reply within 1–2 business days.
+                  Please allow a few business days for a reply.
                 </p>
               </div>
             </div>

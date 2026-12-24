@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Script from "next/script";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { ADS_CONFIG, type AdFormat } from "@/lib/ads";
 
 declare global {
@@ -17,50 +18,54 @@ export function AdSlot({
   className?: string;
 }) {
   const pushedRef = useRef(false);
+  const consentAccepted = useSyncExternalStore(
+    (callback) => {
+      window.addEventListener("storage", callback);
+      return () => window.removeEventListener("storage", callback);
+    },
+    () => {
+      try {
+        return window.localStorage.getItem("ilovesmallpdf-cookie-choice-v1") === "accepted";
+      } catch {
+        return false;
+      }
+    },
+    () => false
+  );
   const slotMeta = ADS_CONFIG.slots[format];
+  const canRender = ADS_CONFIG.enabled && Boolean(slotMeta.slotId) && consentAccepted;
 
   useEffect(() => {
-    if (!ADS_CONFIG.enabled || pushedRef.current) return;
+    if (!canRender || pushedRef.current) return;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
       pushedRef.current = true;
     } catch {
-      // Ignore ad blocker or initialization errors safely
+      // Ad blockers and delayed script loading should never break a tool.
     }
-  }, []);
+  }, [canRender]);
 
-  if (ADS_CONFIG.enabled) {
-    return (
-      <div
-        className={`no-print w-full overflow-hidden flex items-center justify-center ${slotMeta.minHeightClass} ${className}`}
-        aria-label="Advertisement"
-      >
-        <ins
-          className="adsbygoogle block w-full text-center"
-          data-ad-client={ADS_CONFIG.clientId}
-          data-ad-slot={slotMeta.slotId}
-          data-ad-format={format === "sidebar" ? "vertical" : "auto"}
-          data-full-width-responsive="true"
-        />
-      </div>
-    );
-  }
-
-  if (!ADS_CONFIG.showPlaceholderInDev) {
-    return null;
-  }
+  if (!canRender) return null;
 
   return (
     <div
-      className={`no-print w-full rounded-2xl border border-dashed border-[#CBD5E1] bg-[#F1F5F9]/70 px-4 py-3 flex flex-col items-center justify-center text-center select-none ${slotMeta.minHeightClass} ${className}`}
-      data-ad-format={format}
-      aria-label="Advertisement placeholder"
+      className={`no-print flex w-full items-center justify-center overflow-hidden ${slotMeta.minHeightClass} ${className}`}
+      aria-label="Advertisement"
     >
-      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#94A3B8]">
-        Advertisement
-      </span>
-      <span className="mt-1 text-xs text-[#64748B]">{slotMeta.label}</span>
+      <Script
+        id="google-adsense"
+        async
+        strategy="afterInteractive"
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CONFIG.clientId}`}
+        crossOrigin="anonymous"
+      />
+      <ins
+        className="adsbygoogle block w-full text-center"
+        data-ad-client={ADS_CONFIG.clientId}
+        data-ad-slot={slotMeta.slotId}
+        data-ad-format={format === "sidebar" ? "vertical" : "auto"}
+        data-full-width-responsive="true"
+      />
     </div>
   );
 }
-

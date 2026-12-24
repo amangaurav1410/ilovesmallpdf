@@ -1,7 +1,7 @@
 import { ShieldCheck } from "lucide-react";
 
 export function PrivacyBadge({
-  text = "100% Private — Files stay in your browser",
+  text = "Files are processed in your browser",
   className = "",
 }: {
   text?: string;

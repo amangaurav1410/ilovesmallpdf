@@ -19,13 +19,13 @@ import { FaqSection } from "@/components/seo/SeoContent";
 
 export const metadata = buildPageMetadata({
   title:
-    "iLoveSmallPDF — Free PDF Editor (Same Font), Video Compressor, Image & Invoice Tools",
+    "iLoveSmallPDF — Free PDF Editor (Close Font Match), Video Compressor, Image & Invoice Tools",
   description:
-    "Edit existing text in PDFs in the same font, compress MP4/WebM videos, merge/split/compress PDFs, remove backgrounds with AI, resize SSC/UPSC photos, generate UPI QR codes & build GST invoices — 100% private in browser.",
+    "Edit existing text in PDFs with a close font match, compress MP4, MOV, or WebM videos where your browser supports the codec, merge/split/compress PDFs, remove backgrounds with AI, resize SSC/UPSC photos, generate UPI QR codes & build GST invoices — designed to keep file processing in your browser.",
   path: "/",
   keywords: [
     "ilovesmallpdf",
-    "edit text in pdf same font",
+    "edit text in pdf",
     "video compressor no upload",
     "free pdf editor online",
     "merge split compress pdf",
@@ -38,29 +38,29 @@ export const metadata = buildPageMetadata({
 
 const HOME_FAQS: ToolFaq[] = [
   {
-    question: "Can I edit existing text in a PDF in the same font on iLoveSmallPDF?",
+    question: "Can I edit existing text in a PDF with a close font match?",
     answer:
-      "Yes! Our upgraded PDF Editor detects existing text blocks on every page along with their font family (Sans/Serif/Mono), bold/italic style, font size, ink color, and background fill so you can click and replace words directly inside your browser with zero uploads.",
+      "The PDF Editor detects text blocks and tries to match font family, weight, italic style, size, and colour. Custom embedded fonts may fall back to the closest available family, so check spacing in the exported file.",
   },
   {
-    question: "Are my PDFs, videos, or photos ever uploaded to a server?",
+    question: "Are my files uploaded to your server?",
     answer:
-      "Never. All 8 tools—including Video Compressor, PDF Editor, AI Background Remover, Image Optimizer, QR Code Generator, and Invoice Generator—execute 100% locally in your browser using HTML5 Canvas, Web Audio, MediaRecorder, pdf-lib, PDF.js, and WebAssembly.",
+      "The tools are designed to process files in your browser rather than uploading them to our server. Normal page resources must load, and the background remover may download AI model files on first use; see the Privacy Policy for details.",
   },
   {
     question: "How fast is the client-side Video Compressor?",
     answer:
-      "Because there is zero file upload wait and zero server queue, compression starts instantaneously using your device's hardware-accelerated MediaRecorder engine with presets for WhatsApp (480p), Balanced (720p), HD (1080p), and optional clip trimming.",
+      "There is no upload queue, although encoding still takes time on your device. Compression uses the browser MediaRecorder engine where supported, with presets for WhatsApp (480p), Balanced (720p), HD (1080p), and optional clip trimming.",
   },
   {
     question: "Are there any watermarks, logins, or hidden paywalls?",
     answer:
-      "None. Every tool is 100% free with unlimited local processing, zero account signups, and clean watermark-free downloads.",
+      "No account is required and exports do not add a watermark. Practical file-size limits depend on your device and browser.",
   },
   {
     question: "Does iLoveSmallPDF work on Android, iPhone, Mac, and Windows?",
     answer:
-      "Yes. Every workspace is mobile-first and responsive across phones, tablets, laptops, and desktops with touch-friendly signature drawing and instant file downloads.",
+      "The site is responsive and includes a mobile bottom tools bar. Very large files and video encoding still work best on devices with enough memory.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function HomePage() {
         <div className="bg-grid-dots pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-12 sm:pt-16 sm:pb-16 text-center">
           <div className="flex justify-center mb-5">
-            <PrivacyBadge text="No login • Zero uploads • Runs 100% in your browser" />
+            <PrivacyBadge text="No login • Browser-based file processing" />
           </div>
 
           <h1 className="mx-auto max-w-4xl text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.1] text-[#0F172A]">
@@ -96,9 +96,9 @@ export default function HomePage() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#475569]">
-            Edit existing text inside PDFs in the same font, compress MP4/WebM videos for
+            Edit existing text inside PDFs with a close font match, compress MP4, MOV, or WebM videos where your browser supports the codec for
             WhatsApp, remove photo backgrounds with local AI, resize exam photos under 20KB/50KB,
-            generate static QR codes, and export GST invoices — all with zero server uploads.
+            generate static QR codes, and export GST invoices — in your browser.
           </p>
 
           <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -132,7 +132,7 @@ export default function HomePage() {
           </div>
 
           {/* Visual Highlight Showcase Cards */}
-          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 text-left">
+          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 lg:grid-cols-4 text-left">
             <Link
               href="/pdf-editor"
               className="group rounded-2xl border border-[#FECDD3] bg-white/95 p-4 shadow-md shadow-rose-100/60 hover:-translate-y-0.5 hover:shadow-lg transition-all"
@@ -145,7 +145,7 @@ export default function HomePage() {
                 Edit Existing Text
               </p>
               <p className="mt-0.5 text-xs text-[#64748B]">
-                Same font, bold/italic, ink &amp; bg color + Find &amp; Replace
+                Close font match, bold/italic, ink &amp; bg color + Find &amp; Replace
               </p>
             </Link>
             <Link
@@ -157,10 +157,10 @@ export default function HomePage() {
                 <span className="rounded-full bg-[#ECFEFF] px-2 py-0.5">New</span>
               </div>
               <p className="mt-1.5 text-sm font-bold text-[#0F172A] group-hover:text-[#0891B2]">
-                Shrink MP4 &amp; WebM
+                Shrink MP4, MOV &amp; WebM
               </p>
               <p className="mt-0.5 text-xs text-[#64748B]">
-                WhatsApp 480p, 720p, audio kept, clip trim — zero upload
+                WhatsApp 480p, 720p, audio kept, clip trim
               </p>
             </Link>
             <Link
@@ -172,7 +172,7 @@ export default function HomePage() {
                 <span className="rounded-full bg-[#F5F3FF] px-2 py-0.5">DOP</span>
               </div>
               <p className="mt-1.5 text-sm font-bold text-[#0F172A] group-hover:text-[#7C3AED]">
-                Exact 20KB / 50KB
+                Target 20KB / 50KB
               </p>
               <p className="mt-0.5 text-xs text-[#64748B]">
                 SSC/UPSC presets + Name &amp; Date stamp + Batch ZIP
@@ -205,7 +205,7 @@ export default function HomePage() {
               Choose a Tool &amp; Start Immediately
             </h2>
             <p className="mt-1 text-sm sm:text-base text-[#475569]">
-              Fast, ad-light, zero-upload utilities built for students, creators, and businesses.
+              Browser-based utilities built for students, creators, and businesses.
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#047857]">
@@ -214,7 +214,7 @@ export default function HomePage() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {TOOLS.map((tool) => {
             const style = CATEGORY_STYLES[tool.category];
             return (
@@ -224,7 +224,7 @@ export default function HomePage() {
                 className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm shadow-slate-200/50 ${style.hoverBorder} hover:shadow-xl hover:shadow-slate-200/70 hover:-translate-y-1 transition-all`}
               >
                 <div className={`h-1 w-full bg-gradient-to-r ${style.accentBar}`} />
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <span
@@ -249,10 +249,10 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <h3 className="mt-4 text-base sm:text-lg font-bold tracking-tight text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                    <h3 className="mt-3 text-sm sm:mt-4 sm:text-lg font-bold tracking-tight text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                       {tool.name}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                    <p className="mt-1.5 hidden text-sm leading-relaxed text-[#475569] sm:block">
                       {tool.tagline}
                     </p>
                   </div>
@@ -285,11 +285,11 @@ export default function HomePage() {
         <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 sm:p-10 shadow-sm shadow-slate-200/40">
           <div className="text-center max-w-2xl mx-auto mb-9">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
-              Why Thousands Switch to iLoveSmallPDF
+              Why use iLoveSmallPDF
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#475569]">
-              Built for privacy-conscious professionals, students, creators, and small businesses
-              who refuse to upload personal files to unknown cloud servers.
+              Built for students, creators, professionals, and small businesses who prefer
+              document tools that run on their own device.
             </p>
           </div>
 
@@ -298,10 +298,10 @@ export default function HomePage() {
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#4F46E5] text-white shadow-md shadow-[#2563EB]/20">
                 <Zap className="h-6 w-6" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-lg font-bold text-[#0F172A]">Blazing Fast &amp; Local</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
-                No upload progress bars or server queues. PDFs, images, videos, and invoices
-                process directly using your device&apos;s own CPU and hardware encoders.
+              <h3 className="mt-4 text-lg font-bold text-[#0F172A]">Local processing, no upload queue</h3>
+              <p className="mt-1.5 hidden text-sm leading-relaxed text-[#475569] sm:block">
+                No file-upload queue for the tools. Processing speed depends on your device,
+                browser, and file size.
               </p>
             </div>
 
@@ -310,11 +310,11 @@ export default function HomePage() {
                 <ShieldCheck className="h-6 w-6" aria-hidden="true" />
               </span>
               <h3 className="mt-4 text-lg font-bold text-[#0F172A]">
-                Zero Server File Uploads
+                Files stay on your device
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
-                Safe for contracts, Aadhaar/PAN scans, tax records, private videos, and passport
-                photos. Nothing is stored in any database or sent to an API.
+              <p className="mt-1.5 hidden text-sm leading-relaxed text-[#475569] sm:block">
+                Designed for sensitive documents and photos. See the Privacy Policy for normal
+                website requests, AI model downloads, storage, and future advertising.
               </p>
             </div>
 
@@ -323,57 +323,28 @@ export default function HomePage() {
                 <Sparkles className="h-6 w-6" aria-hidden="true" />
               </span>
               <h3 className="mt-4 text-lg font-bold text-[#0F172A]">
-                Free Forever, No Watermarks
+                Free to use, no watermarks added
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
-                No forced signups, credit limits, or watermarked outputs. Edit, compress, resize,
-                and export cleanly whenever you need.
+              <p className="mt-1.5 hidden text-sm leading-relaxed text-[#475569] sm:block">
+                No account is required and exports do not add a watermark. Device memory sets
+                the practical limit for very large files.
               </p>
             </div>
           </div>
 
-          {/* SEO Comparison Matrix */}
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#E2E8F0]">
-            <table className="w-full min-w-[540px] text-left text-sm">
-              <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0]">
-                <tr>
-                  <th className="px-5 py-3.5 font-bold text-[#0F172A]">Feature</th>
-                  <th className="px-5 py-3.5 font-bold text-[#2563EB]">iLoveSmallPDF</th>
-                  <th className="px-5 py-3.5 font-semibold text-[#64748B]">
-                    Traditional Upload Sites
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E2E8F0] bg-white">
-                <tr>
-                  <td className="px-5 py-3 font-medium text-[#0F172A] flex items-center gap-2">
-                    <Lock className="h-4 w-4 text-[#10B981]" /> File Privacy
-                  </td>
-                  <td className="px-5 py-3 font-semibold text-[#047857]">
-                    100% browser-side (never uploaded)
-                  </td>
-                  <td className="px-5 py-3 text-[#64748B]">Uploaded to remote servers</td>
-                </tr>
-                <tr>
-                  <td className="px-5 py-3 font-medium text-[#0F172A] flex items-center gap-2">
-                    <Layers className="h-4 w-4 text-[#2563EB]" /> Tools Included
-                  </td>
-                  <td className="px-5 py-3 font-semibold text-[#0F172A]">
-                    PDF Editor, Video Compressor, AI BG Remover, Exam Resizer, QR &amp; Invoices
-                  </td>
-                  <td className="px-5 py-3 text-[#64748B]">Split across paid subscriptions</td>
-                </tr>
-                <tr>
-                  <td className="px-5 py-3 font-medium text-[#0F172A] flex items-center gap-2">
-                    <Globe className="h-4 w-4 text-[#7C3AED]" /> Watermarks &amp; Login
-                  </td>
-                  <td className="px-5 py-3 font-semibold text-[#047857]">
-                    None — instant clean downloads
-                  </td>
-                  <td className="px-5 py-3 text-[#64748B]">Daily task limits &amp; paywalls</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="mt-10 grid gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 text-left sm:grid-cols-3">
+            <div>
+              <h3 className="flex items-center gap-2 font-bold text-[#0F172A]"><Lock className="h-4 w-4 text-[#10B981]" /> Privacy design</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">Tools are designed to process files in your browser. Model downloads and future advertising are disclosed in the Privacy Policy.</p>
+            </div>
+            <div>
+              <h3 className="flex items-center gap-2 font-bold text-[#0F172A]"><Layers className="h-4 w-4 text-[#2563EB]" /> Eight focused tools</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">PDF editing and organisation, video compression, image and exam resizing, QR codes, background removal, and GST invoices.</p>
+            </div>
+            <div>
+              <h3 className="flex items-center gap-2 font-bold text-[#0F172A]"><Globe className="h-4 w-4 text-[#7C3AED]" /> Honest limits</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">Each tool page explains format support, device-memory limits, and checks to make before submitting a file.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -386,7 +357,7 @@ export default function HomePage() {
           </h2>
           <p className="mt-1.5 text-sm text-[#475569]">
             Jump straight to the exact PDF, video, image, QR, or invoice workflow you need —
-            100% private with zero server uploads.
+            with browser-based processing.
           </p>
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
             <div>
@@ -394,7 +365,7 @@ export default function HomePage() {
                 PDF Editing &amp; Conversion
               </h3>
               <ul className="space-y-1.5 text-[#475569]">
-                <li><Link href="/pdf-editor" className="hover:text-[#2563EB]">Edit Existing Text in PDF (Same Font)</Link></li>
+                <li><Link href="/pdf-editor" className="hover:text-[#2563EB]">Edit Existing Text in PDF (Close Font Match)</Link></li>
                 <li><Link href="/merge-pdf" className="hover:text-[#2563EB]">Merge Multiple PDFs Online</Link></li>
                 <li><Link href="/split-pdf" className="hover:text-[#2563EB]">Split PDF Pages &amp; Export ZIP</Link></li>
                 <li><Link href="/compress-pdf" className="hover:text-[#2563EB]">Compress PDF File Size</Link></li>
@@ -417,7 +388,7 @@ export default function HomePage() {
                 Image &amp; AI Tools
               </h3>
               <ul className="space-y-1.5 text-[#475569]">
-                <li><Link href="/background-remover" className="hover:text-[#2563EB]">AI Background Remover (No Upload)</Link></li>
+                <li><Link href="/background-remover" className="hover:text-[#2563EB]">AI Background Remover (Browser-Based)</Link></li>
                 <li><Link href="/image-optimizer" className="hover:text-[#2563EB]">Batch Image Optimizer &amp; WebP ZIP</Link></li>
                 <li><Link href="/exam-photo-signature-resizer" className="hover:text-[#2563EB]">SSC / UPSC Exam Photo 20KB &amp; 50KB</Link></li>
                 <li><Link href="/exam-photo-signature-resizer" className="hover:text-[#2563EB]">Photo Name &amp; Date (DOP) Stamp</Link></li>
@@ -433,6 +404,29 @@ export default function HomePage() {
                 <li><Link href="/qr-code-generator" className="hover:text-[#2563EB]">Wi-Fi &amp; vCard QR Code (PNG / SVG)</Link></li>
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-12">
+        <div className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-6 sm:p-8">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">Guides before you upload</h2>
+          <p className="mt-2 max-w-3xl text-sm sm:text-base leading-relaxed text-[#475569]">
+            Check exam-photo rules, PDF size limits, GST invoice details, WhatsApp video
+            settings, and UPI QR safety in our dated, practical guides.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {[
+              ["SSC photo & signature", "/guides/ssc-photo-signature-size"],
+              ["Compress PDF for upload", "/guides/compress-pdf-for-upload"],
+              ["GST invoice basics", "/guides/gst-invoice-basics"],
+              ["UPI QR safety", "/guides/upi-qr-safety"],
+              ["All guides", "/guides"],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#1D4ED8] shadow-sm hover:underline">
+                {label}
+              </Link>
+            ))}
           </div>
         </div>
       </section>

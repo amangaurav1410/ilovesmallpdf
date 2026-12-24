@@ -1,18 +1,22 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { ALL_SITEMAP_ROUTES } from "@/lib/tools";
+import { GUIDES } from "@/lib/guides";
 
-const LAST_MODIFIED = new Date("2026-12-24T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-25T00:00:00.000Z");
+const LEGAL = ["/about", "/privacy-policy", "/terms", "/contact", "/disclaimer", "/cookie-policy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ALL_SITEMAP_ROUTES.map((route) => {
+  const routes = [...ALL_SITEMAP_ROUTES, "/guides", ...GUIDES.map((g) => `/guides/${g.slug}`)];
+  return [...new Set(routes)].map((route) => {
     const isHome = route === "/";
-    const isLegal = ["/about", "/privacy-policy", "/terms", "/contact"].includes(route);
+    const isLegal = LEGAL.includes(route);
+    const guide = GUIDES.find((g) => route === `/guides/${g.slug}`);
     return {
       url: `${SITE_URL}${route === "/" ? "" : route}`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: isHome ? "weekly" : isLegal ? "monthly" : "weekly",
-      priority: isHome ? 1.0 : isLegal ? 0.4 : 0.9,
+      lastModified: guide ? new Date(`${guide.updated}T00:00:00.000Z`) : LAST_MODIFIED,
+      changeFrequency: isLegal ? "monthly" : "weekly",
+      priority: isHome ? 1.0 : isLegal ? 0.4 : route.startsWith("/guides") ? 0.7 : 0.9,
     };
   });
 }

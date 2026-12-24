@@ -86,7 +86,7 @@ export function Dropzone({
         {buttonLabel}
       </span>
       <p className="mt-2.5 text-[11px] font-medium text-[#059669]">
-        Processed locally in your browser — zero server uploads
+        Processed in your browser on this device
       </p>
     </div>
   );

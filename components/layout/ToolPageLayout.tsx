@@ -4,12 +4,68 @@ import {
   CATEGORY_STYLES,
   getRelatedTools,
   type ToolDefinition,
+  type ToolFaq,
+  type ToolStep,
 } from "@/lib/tools";
 import { PrivacyBadge } from "@/components/layout/PrivacyBadge";
 import { AdSlot } from "@/components/layout/AdSlot";
 import { ToolIcon } from "@/components/layout/ToolIcon";
 import { ToolJsonLd } from "@/components/seo/JsonLd";
 import { HowToSection, FaqSection } from "@/components/seo/SeoContent";
+
+export interface ToolPageContent {
+  intro: string;
+  highlights: string[];
+  limitations: string[];
+  howToTitle: string;
+  steps: ToolStep[];
+  faqs: ToolFaq[];
+  guideHref?: string;
+  guideLabel?: string;
+}
+
+const DEFAULT_LIMITATIONS: Record<string, string[]> = {
+  "pdf-editor": [
+    "Scanned/image-only PDFs may not contain selectable text to edit.",
+    "Custom embedded fonts are matched to the closest available family, so spacing can differ.",
+    "Password-protected or heavily corrupted PDFs may not open. Keep a backup of the original.",
+  ],
+  "video-compressor": [
+    "Input support depends on your browser: MP4 and WebM are the safest choices; MOV/M4V may not decode everywhere.",
+    "Encoding happens on your device and can take roughly as long as the clip. Keep the tab open.",
+    "Very large or 4K files need substantial free memory, especially on phones.",
+  ],
+  "merge-split-compress-pdf": [
+    "Password-protected PDFs must be unlocked before merging, splitting, or compressing.",
+    "Compression re-renders pages, so selectable text and links may not be preserved in compressed output.",
+    "Large scans are limited by your device memory; compress in smaller batches if a file fails.",
+  ],
+  "pdf-image-converter": [
+    "Supported image inputs are JPG, PNG, and WebP. HEIC photos should be converted first.",
+    "High render scales create large images and ZIP files; 2x is enough for most uses.",
+    "Password-protected PDFs may not render.",
+  ],
+  "qr-code-generator": [
+    "Static QR codes cannot be edited after printing; test the destination before sharing.",
+    "A centre logo reduces scannability, so keep strong colour contrast and test at print size.",
+    "Never share a UPI QR without checking the payee name shown by the payment app.",
+  ],
+  "background-remover": [
+    "The first run downloads AI model files to your browser; later runs can reuse the cache.",
+    "Hair, glass, transparent objects, and busy backgrounds may need manual touch-up elsewhere.",
+    "Large images can be slow or run out of memory on low-end phones.",
+  ],
+  "image-optimizer": [
+    "Exam rules change: always confirm dimensions, file size, background, and name/date requirements in the official notification.",
+    "Very small KB targets can reduce sharpness; start from the clearest original photo available.",
+    "Supported inputs are JPG, PNG, and WebP.",
+  ],
+  "invoice-generator": [
+    "This is a formatting tool, not tax advice. Check GST rates, place-of-supply rules, and invoice requirements for your situation.",
+    "Drafts are stored only in this browser; clearing site data removes them.",
+    "Review totals, GSTINs, and bank details before sending an invoice.",
+  ],
+};
 
 export function ToolPageLayout({
   tool,
@@ -18,6 +74,7 @@ export function ToolPageLayout({
   overridePath,
   overrideMetaName,
   overrideMetaDescription,
+  content,
   children,
 }: {
   tool: ToolDefinition;
@@ -26,6 +83,7 @@ export function ToolPageLayout({
   overridePath?: string;
   overrideMetaName?: string;
   overrideMetaDescription?: string;
+  content?: ToolPageContent;
   children: React.ReactNode;
 }) {
   const style = CATEGORY_STYLES[tool.category];
@@ -39,6 +97,10 @@ export function ToolPageLayout({
         overridePath={overridePath}
         overrideName={overrideMetaName}
         overrideDescription={overrideMetaDescription}
+        overrideFaqs={content?.faqs}
+        overrideSteps={content?.steps}
+        overrideHighlights={content?.highlights}
+        overrideHowToTitle={content?.howToTitle}
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -87,14 +149,14 @@ export function ToolPageLayout({
         </div>
 
         {/* Rich Editorial On-Page SEO Overview + Features */}
-        <section className="no-print mt-10 rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-sm shadow-slate-200/40">
+        <section className="no-print mt-10 rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-8 shadow-sm shadow-slate-200/40">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-7 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
-                Why Use iLoveSmallPDF&apos;s Free {tool.shortName} Tool?
+                About this {tool.shortName} tool
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
-                {tool.seoIntro}
+                {content?.intro ?? tool.seoIntro}
               </p>
 
               <div className="pt-2">
@@ -103,7 +165,7 @@ export function ToolPageLayout({
                   Popular Use Cases
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {tool.highlights.map((item) => (
+                  {(content?.highlights ?? tool.highlights).map((item) => (
                     <span
                       key={`uc-${item}`}
                       className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-xs font-medium text-[#334155]"
@@ -121,10 +183,10 @@ export function ToolPageLayout({
               </h3>
               <ul className="space-y-2.5">
                 {[
-                  "100% browser-side — zero file uploads to any server",
-                  "No account registration, no email, no daily credit caps",
-                  "Clean watermark-free exports on desktop & mobile",
-                  "Works fast on Windows, macOS, Android, iOS & ChromeOS",
+                  "Designed to process files in your browser rather than uploading them to our server",
+                  "No account registration is required",
+                  "Exports do not add a watermark",
+                  "Works in modern desktop and mobile browsers; very large files depend on device memory",
                 ].map((adv) => (
                   <li key={adv} className="flex items-start gap-2.5 text-sm text-[#334155]">
                     <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#10B981]" />
@@ -136,13 +198,33 @@ export function ToolPageLayout({
           </div>
         </section>
 
+        <section className="no-print mt-10 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-4 sm:p-8">
+          <h2 className="text-xl font-bold tracking-tight text-[#0F172A]">
+            Limits and things to check
+          </h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#475569]">
+            {(content?.limitations ?? DEFAULT_LIMITATIONS[tool.id] ?? []).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          {content?.guideHref && (
+            <p className="mt-4 text-sm text-[#475569]">
+              Read the related guide:{" "}
+              <Link href={content.guideHref} className="font-semibold text-[#2563EB] underline">
+                {content.guideLabel ?? "Open guide"}
+              </Link>
+              .
+            </p>
+          )}
+        </section>
+
         {/* How-to Guide (paired with HowTo JSON-LD) */}
-        <HowToSection title={tool.howToTitle} steps={tool.howToSteps} />
+        <HowToSection title={content?.howToTitle ?? tool.howToTitle} steps={content?.steps ?? tool.howToSteps} />
 
         {/* FAQ (paired with FAQPage JSON-LD) */}
         <FaqSection
           title={`Frequently Asked Questions About ${tool.shortName}`}
-          faqs={tool.faqs}
+          faqs={content?.faqs ?? tool.faqs}
         />
 
         {/* Related Tools (Internal Linking with Descriptive Anchors) */}
@@ -151,7 +233,7 @@ export function ToolPageLayout({
             <h2 className="text-xl font-bold tracking-tight text-[#0F172A] mb-4">
               Related Free Browser Tools
             </h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((rel) => {
                 const relStyle = CATEGORY_STYLES[rel.category];
                 return (
