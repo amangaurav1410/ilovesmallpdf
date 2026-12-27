@@ -106,7 +106,7 @@ export default function HomePage() {
               href="#tools"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#4F46E5] px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg shadow-[#2563EB]/25 hover:from-[#1D4ED8] hover:to-[#4338CA] transition-all"
             >
-              Explore All 8 Free Tools
+              Explore All {TOOLS.length} Free Tools
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
@@ -197,7 +197,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* All 8 Tools Grid */}
+      {/* All Tools Grid */}
       <section id="tools" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-7">
           <div>

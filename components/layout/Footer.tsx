@@ -20,7 +20,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-[#475569]">
-              Eight free browser-based utilities for editing PDFs, compressing videos,
+              {TOOLS.length} free browser-based utilities for editing PDFs, compressing videos,
               removing backgrounds with AI, resizing exam photos, generating QR codes, and
               building GST invoices.
             </p>
@@ -30,9 +30,9 @@ export function Footer() {
             </div>
           </div>
 
-          {/* All 8 Tools */}
+          {/* All Tools */}
           <div>
-            <h3 className="text-sm font-bold text-[#0F172A] mb-3">All 8 Tools</h3>
+            <h3 className="text-sm font-bold text-[#0F172A] mb-3">All {TOOLS.length} Tools</h3>
             <ul className="space-y-2 text-sm text-[#475569]">
               {TOOLS.map((tool) => (
                 <li key={tool.id}>

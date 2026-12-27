@@ -2,7 +2,7 @@
 
 **iLoveSmallPDF** (`https://ilovesmallpdf.in`) is an independent, browser-based web utility suite built with Next.js (App Router), TypeScript, and Tailwind CSS. Tools are designed to process files in the browser rather than uploading them to the site server, with **no login** and **no added watermarks**. The background remover may download AI model files on first use.
 
-## Included Tools (8 Primary + SEO Aliases)
+## Included Tools (10 Primary + SEO Aliases)
 
 1. **PDF Editor (`/pdf-editor`)** — Edit existing PDF text inline with a close font-family match, bold/italic weight, size, ink color & sampled background cover color (`pdfjs-dist` + `pdf-lib`), plus Find & Replace, page thumbnails, signatures, whiteout/redact, highlights, image stamps, resize handles, and page rotation.
 2. **Video Compressor (`/video-compressor`)** — Hardware-accelerated browser compression for MP4/WebM/MOV via Canvas, Web Audio, and `MediaRecorder` with WhatsApp (480p), Balanced (720p), HD (1080p), Ultra Compact (360p), custom bitrate/FPS, audio toggle, and clip trimming.
@@ -12,6 +12,8 @@
 6. **AI Background Remover (`/background-remover`)** — Client-side WASM/ONNX segmentation (`@imgly/background-removal`) with before/after slider, solid colors, studio gradients, export aspect ratios, clipboard copy & PNG download.
 7. **Image Optimizer & Exam Photo/Signature Resizer (`/image-optimizer`, `/exam-photo-signature-resizer`)** — Batch multi-image optimization with ZIP export, social presets, binary-search target KB cap compressor (20KB, 50KB, 100KB, custom), and SSC/exam Name & Date of Photo (DOP) stamp strip.
 8. **Invoice Generator (`/invoice-generator`)** — GST-ready A4 invoices with 5 accent themes, logo & authorized signature upload, HSN/SAC column toggle, CGST/SGST split, status badges, `localStorage` auto-save, `html2canvas-pro` + `jspdf` export, and `@media print` styling.
+9. **PDF to Word (`/pdf-to-word`)** — Browser-side PDF text extraction to an editable DOCX (paragraph/heading reconstruction); scanned PDFs without a text layer need OCR and show an honest error.
+10. **UPI QR Code Generator (`/upi-qr-code-generator`)** — Dedicated shop page for UPI payment QR codes with PAY WITH UPI frame, fixed/open amount guidance, print/poster use, and safety FAQs.
 
 ## Development
 
