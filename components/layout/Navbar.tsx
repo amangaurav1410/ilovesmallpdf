@@ -58,7 +58,7 @@ export function Navbar() {
               aria-expanded={dropdownOpen}
               className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#EFF6FF] hover:text-[#2563EB] transition-colors cursor-pointer"
             >
-              All 8 Tools
+              All {TOOLS.length} Tools
               <ChevronDown
                 className={`h-4 w-4 text-[#64748B] transition-transform ${
                   dropdownOpen ? "rotate-180" : ""
@@ -239,7 +239,7 @@ export function Navbar() {
             <span>Files are processed in your browser</span>
           </div>
           <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-            All 8 Free Tools
+            All {TOOLS.length} Free Tools
           </p>
           <div className="space-y-1">
             {TOOLS.map((tool) => {
