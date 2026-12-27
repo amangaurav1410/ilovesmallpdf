@@ -37,8 +37,13 @@ function escapeVCard(val: string): string {
   return val.replace(/\r?\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,");
 }
 
-export function QrCodeGeneratorTool() {
-  const [tab, setTab] = useState<QrTab>("url");
+export function QrCodeGeneratorTool({
+  variant = "all",
+}: {
+  /** "upi" renders the dedicated shop payment page: UPI tab only, PAY WITH UPI frame. */
+  variant?: "all" | "upi";
+}) {
+  const [tab, setTab] = useState<QrTab>(variant === "upi" ? "upi" : "url");
 
   // URL / Text
   const [urlText, setUrlText] = useState("https://ilovesmallpdf.in");
@@ -75,7 +80,7 @@ export function QrCodeGeneratorTool() {
   const [bgColor, setBgColor] = useState("#FFFFFF");
   const [errorLevel, setErrorLevel] = useState<ErrorLevel>("M");
   const [logoDataUrl, setLogoDataUrl] = useState<string | null>(null);
-  const [frameLabel, setFrameLabel] = useState("");
+  const [frameLabel, setFrameLabel] = useState(variant === "upi" ? "PAY WITH UPI" : "");
   const [copied, setCopied] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -290,7 +295,8 @@ export function QrCodeGeneratorTool() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
       <div className="lg:col-span-7 space-y-6">
-        {/* 6 Tabs */}
+        {/* 6 Tabs (hidden on the dedicated UPI page) */}
+        {variant === "all" && (
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-1.5">
           {(
             [
@@ -321,6 +327,7 @@ export function QrCodeGeneratorTool() {
             );
           })}
         </div>
+        )}
 
         {/* Inputs */}
         <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-4">

@@ -7,19 +7,19 @@ import { PdfSuiteLoader } from "@/components/tools/pdf-suite/PdfSuiteLoader";
 const tool = getToolById("merge-split-compress-pdf")!;
 
 export const metadata = buildPageMetadata({
-  title: "Merge PDF Online Free — Combine PDFs | iLoveSmallPDF",
+  title: "Merge PDF Online Free — No Upload | iLoveSmallPDF",
   description:
-    "Combine multiple PDF files into one document in your browser. Drag to reorder, download without watermarks, and keep files on your device.",
+    "Merge PDF files into one document without uploading them. Reorder with thumbnails, merge on mobile, and download without watermarks.",
   path: "/merge-pdf",
-  keywords: ["merge pdf", "combine pdf online free", "join pdf files privately"],
+  keywords: ["merge pdf online free", "merge pdf without uploading", "merge pdf on mobile", "combine pdf files into one"],
 });
 
 export default function MergePdfAliasPage() {
   return (
     <ToolPageLayout
       tool={tool}
-      heading="Merge PDF Online Free"
-      subheading="Combine multiple PDF files in your chosen order — file processing in your browser, no watermarks."
+      heading="Merge PDF Online Free — Without Uploading"
+      subheading="Combine multiple PDF files in your chosen order on desktop or mobile — processing stays in your browser, no watermarks."
       overridePath="/merge-pdf"
       overrideMetaName="Merge PDF — iLoveSmallPDF"
       content={ALIAS_CONTENT["merge-pdf"]}

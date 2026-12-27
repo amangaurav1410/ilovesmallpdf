@@ -20,6 +20,18 @@ export interface ToolStep {
   description: string;
 }
 
+export interface ToolSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface ToolNextStep {
+  href: string;
+  label: string;
+  description: string;
+}
+
 export interface ToolDefinition {
   id: string;
   name: string;
@@ -38,6 +50,8 @@ export interface ToolDefinition {
   howToTitle: string;
   howToSteps: ToolStep[];
   faqs: ToolFaq[];
+  sections?: ToolSection[];
+  nextSteps?: ToolNextStep[];
   relatedIds: string[];
 }
 
@@ -178,7 +192,10 @@ export const TOOLS: ToolDefinition[] = [
           "Exports do not add a watermark and no account is required. Very large PDFs still depend on device memory.",
       },
     ],
-    relatedIds: ["merge-split-compress-pdf", "pdf-image-converter", "invoice-generator"],
+    nextSteps: [
+      { href: "/pdf-to-word", label: "Convert the PDF to editable Word", description: "when you need to rewrite the text rather than patch it." },
+    ],
+    relatedIds: ["pdf-to-word", "merge-split-compress-pdf", "pdf-image-converter"],
   },
   {
     id: "video-compressor",
@@ -502,12 +519,26 @@ export const TOOLS: ToolDefinition[] = [
           "Download SVG for print shops (posters, standees, packaging) because vector graphics scale cleanly to any size. PNG is ideal for WhatsApp, PDFs, and social media.",
       },
       {
+        question: "Is it safe to share a UPI QR code publicly?",
+        answer:
+          "A UPI QR only contains your UPI ID, payee name, and optional amount/note — anyone scanning it can pay you, not withdraw from you. Still, test the exported code and confirm the payee name shown in the payment app, check printed codes for replacement stickers, and never enter your UPI PIN to receive money: receiving never needs a PIN.",
+      },
+      {
+        question: "Should a shop UPI QR have a fixed amount?",
+        answer:
+          "Leave the amount blank for a counter code where every bill differs, so the payer enters the amount. Use a fixed amount for a single product, fee, or donation where the sum never changes, and label it clearly beside the code.",
+      },
+      {
         question: "Are my passwords, contacts, or UPI IDs stored?",
         answer:
           "No. Everything is generated purely inside your browser memory with no need to send the QR contents to our server.",
       },
     ],
-    relatedIds: ["invoice-generator", "image-optimizer", "pdf-editor"],
+    nextSteps: [
+      { href: "/upi-qr-code-generator", label: "Make a UPI QR code for your shop counter", description: "a dedicated page with poster and fixed-amount guidance." },
+      { href: "/invoice-generator", label: "Create a GST invoice to share with the QR", description: "so customers get a bill and a payment code together." },
+    ],
+    relatedIds: ["upi-qr-code-generator", "invoice-generator", "image-optimizer"],
   },
   {
     id: "background-remover",
@@ -610,10 +641,13 @@ export const TOOLS: ToolDefinition[] = [
       "Built-in Name & Date of Photo (DOP) stamp strip for SSC/exam photos",
     ],
     metaTitle:
-      "Exam Photo Resizer 20KB/50KB for SSC & UPSC | iLoveSmallPDF",
+      "Compress Image to 20KB/50KB/100KB Online | iLoveSmallPDF",
     metaDescription:
-      "Resize SSC, UPSC and bank exam photos and signatures under 20KB/50KB, or batch-compress images to ZIP — with optional name and date strip.",
+      "Compress a photo or signature to a 20KB, 50KB or 100KB target for exam and government forms, or batch-optimise images to ZIP in your browser.",
     keywords: [
+      "compress image to 20kb",
+      "compress image to 50kb",
+      "compress image to 100kb",
       "image optimizer batch webp",
       "resize photo to 20kb",
       "ssc photo with name and date maker",
@@ -671,6 +705,19 @@ export const TOOLS: ToolDefinition[] = [
         answer:
           "Resizing, stamping, and compression are designed to run inside your browser canvas rather than uploading the image to our server.",
       },
+    ],
+    sections: [
+      {
+        heading: "Compress an image to 20KB, 50KB or 100KB for a form upload",
+        paragraphs: [
+          "Government and exam portals usually state a maximum file size rather than asking for a vague 'smaller image'. In Exam Mode above, pick the exact KB cap from your notification — 20KB and 50KB are common for signatures and photos, 100KB for larger photo limits — or type a custom target. The compressor searches JPEG quality (and, for very tight caps, dimensions) to land at or below that target, then shows the final size so you can verify it before uploading.",
+          "If the form also states a minimum size or fixed pixel dimensions, check those too: a file can be under the maximum yet still be rejected for being too small or the wrong shape. Always confirm the numbers in the official notification for your exam and cycle.",
+        ],
+      },
+    ],
+    nextSteps: [
+      { href: "/images-to-pdf", label: "Convert the resized photo to PDF", description: "when the form asks for one PDF instead of loose images." },
+      { href: "/background-remover", label: "Change the photo background to white first", description: "if your exam requires a plain background." },
     ],
     relatedIds: ["background-remover", "video-compressor", "pdf-image-converter"],
   },
@@ -748,12 +795,241 @@ export const TOOLS: ToolDefinition[] = [
           "INR (₹), USD ($), EUR (€), GBP (£), CAD ($), and AUD ($) with localized number formatting.",
       },
       {
+        question: "What must a GST tax invoice contain under Rule 46?",
+        answer:
+          "Rule 46 of the CGST Rules lists the particulars of a tax invoice: supplier name, address and GSTIN; a consecutive serial number; date of issue; recipient name, address and GSTIN/UIN if registered; HSN/SAC code; description, quantity and unit; total value and taxable value; tax rate and amount (CGST/SGST or IGST); place of supply for inter-state supplies; and the supplier's signature or digital signature. This generator provides fields for these items — check the current rules for your supply before issuing.",
+      },
+      {
+        question: "CGST/SGST or IGST — which should my invoice show?",
+        answer:
+          "Broadly, intra-state supplies split GST into CGST plus SGST, while inter-state supplies use IGST. The deciding factor is the place of supply, which is not always simply the client's address, so confirm the treatment for your transaction before selecting the split in the generator.",
+      },
+      {
         question: "Can I customize the invoice color theme?",
         answer:
           "Yes. Choose Cobalt Blue, Royal Indigo, Emerald Mint, Crimson Rose, or Executive Slate to match your company branding.",
       },
     ],
-    relatedIds: ["qr-code-generator", "pdf-editor", "merge-split-compress-pdf"],
+    sections: [
+      {
+        heading: "GST invoice checklist (Rule 46 particulars)",
+        paragraphs: [
+          "Before downloading, run through the particulars Rule 46 of the CGST Rules expects on a tax invoice. The generator has a field for each of these; leaving one blank is the most common reason a customer asks for a re-issued invoice or cannot claim input tax credit cleanly.",
+        ],
+        bullets: [
+          "Your business name, address and GSTIN, and the recipient's name, address and GSTIN/UIN if registered",
+          "A consecutive invoice serial number and the date of issue",
+          "HSN code for goods or SAC code for services, with description, quantity and unit",
+          "Total value, taxable value after discount, and the GST rate",
+          "Tax amount split correctly: CGST + SGST for intra-state supplies, IGST for inter-state supplies",
+          "Place of supply (with state name) for inter-state supplies",
+          "Your signature or digital signature, and amount in words where your format includes it",
+        ],
+      },
+      {
+        heading: "Numbering and record-keeping",
+        paragraphs: [
+          "Keep invoice numbers consecutive within a financial year and avoid reusing a number after cancelling an invoice; issue a credit note instead of quietly editing a sent bill. Save the downloaded PDF with your sales records, and reconcile UPI or bank receipts against invoice numbers so month-end GST filing is a matching exercise rather than a search.",
+        ],
+      },
+    ],
+    nextSteps: [
+      { href: "/upi-qr-code-generator", label: "Add a UPI QR code for payment", description: "generate a scan-and-pay code to print or share with the invoice." },
+      { href: "/merge-pdf", label: "Merge invoice pages into one PDF", description: "combine the invoice with annexures or delivery documents." },
+    ],
+    relatedIds: ["upi-qr-code-generator", "qr-code-generator", "pdf-editor"],
+  },
+  {
+    id: "pdf-to-word",
+    name: "PDF to Word Converter",
+    shortName: "PDF to Word",
+    href: "/pdf-to-word",
+    category: "pdf",
+    categoryLabel: "PDF Tools",
+    icon: "file-pen",
+    tagline:
+      "Convert a PDF with selectable text into an editable Word (.docx) file in your browser — no upload.",
+    seoIntro:
+      "Turn a text-based PDF — a report, circular, resume, or notice — into an editable Microsoft Word .docx document without uploading it anywhere. The converter reads the selectable text layer page by page in your browser, rebuilds paragraphs and headings, keeps bold text bold, and saves a .docx you can open in Word, Google Docs, or LibreOffice. It is built for editing the words, not for cloning a designed layout.",
+    highlights: [
+      "Editable .docx output from PDFs with selectable text",
+      "Headings and bold text carried over where detectable",
+      "Page breaks preserved between PDF pages",
+      "Runs in your browser — the PDF is not uploaded",
+    ],
+    metaTitle: "PDF to Word Converter — Editable DOCX | iLoveSmallPDF",
+    metaDescription:
+      "Convert a PDF with selectable text to an editable Word .docx file in your browser. No upload, no sign-up; scanned PDFs need OCR first.",
+    keywords: [
+      "pdf to word converter",
+      "convert pdf to docx online free",
+      "pdf to editable word no upload",
+      "pdf to word without email",
+    ],
+    badge: "New",
+    howToTitle: "How to Convert a PDF to Word",
+    howToSteps: [
+      {
+        title: "Add your PDF",
+        description:
+          "Drop a PDF that contains selectable text. If you can highlight words in a PDF reader, this converter can read them.",
+      },
+      {
+        title: "Convert in your browser",
+        description:
+          "Text is extracted page by page on your device and rebuilt into paragraphs, headings, and bold runs.",
+      },
+      {
+        title: "Download the .docx",
+        description:
+          "Save the Word file and open it in Word, Google Docs, or LibreOffice to edit, restyle, or copy sections.",
+      },
+      {
+        title: "Check layout-sensitive parts",
+        description:
+          "Tables, columns, headers, and footers may need tidying. Compare against the original PDF before sharing.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Will the Word file look exactly like the PDF?",
+        answer:
+          "No — and be wary of any tool that promises that. This converter rebuilds the text flow (paragraphs, headings, bold, page breaks) so the document is easy to edit. Exact fonts, columns, table borders, headers, and image placement from a designed PDF will differ. If you only need small text changes in place, use the PDF Editor instead.",
+      },
+      {
+        question: "Can it convert a scanned PDF to Word?",
+        answer:
+          "Not directly. A scan is a picture of text with no selectable text layer, so conversion needs OCR (optical character recognition), which this tool does not run. It will tell you when a PDF has no extractable text instead of giving you an empty document.",
+      },
+      {
+        question: "Are images and tables kept?",
+        answer:
+          "Images embedded in the PDF are not carried into the .docx, and tables come across as lines of text that may need reformatting into a Word table. For image-heavy pages, the PDF to JPG converter preserves how a page looks.",
+      },
+      {
+        question: "Is my PDF uploaded to a server?",
+        answer:
+          "No. Extraction and .docx creation run in your browser using PDF.js. The file stays on your device, which suits contracts, circulars, and personal documents.",
+      },
+      {
+        question: "Which apps open the downloaded file?",
+        answer:
+          "The output is a standard .docx, so Microsoft Word, Google Docs, LibreOffice Writer, and WPS Office can all open and edit it.",
+      },
+    ],
+    sections: [
+      {
+        heading: "PDF to Word without uploading: when this is the right tool",
+        paragraphs: [
+          "Choose PDF to Word when you need to reuse or rewrite the text: updating an old circular, copying clauses into a new agreement draft, turning a notice into an editable announcement, or recovering the text of a resume. Because conversion happens on your device, you do not have to email a private document to a conversion website and wait for a download link.",
+          "Choose a different tool when the layout itself is the point. To change a few words while keeping the page design, edit the PDF directly. To share how a page looks, export it as JPG. To shrink a file for an upload portal, compress the PDF instead of converting it.",
+        ],
+      },
+    ],
+    nextSteps: [
+      { href: "/pdf-editor", label: "Edit PDF text in place instead", description: "when only a few words change and layout must stay put." },
+      { href: "/compress-pdf", label: "Compress the PDF to 100KB/200KB", description: "when the real problem is an upload size limit." },
+    ],
+    relatedIds: ["pdf-editor", "merge-split-compress-pdf", "pdf-image-converter"],
+  },
+  {
+    id: "upi-qr-code-generator",
+    name: "UPI QR Code Generator for Shops",
+    shortName: "UPI QR Generator",
+    href: "/upi-qr-code-generator",
+    category: "business",
+    categoryLabel: "Business & Utility Tools",
+    icon: "qr-code",
+    tagline:
+      "Create a scan-and-pay UPI QR for your shop counter, stall, or invoice — open amount or fixed amount, print-ready.",
+    seoIntro:
+      "Make a UPI payment QR code for a shop counter, market stall, home business, or printed invoice. Enter your UPI ID and the payee name customers should see, leave the amount open for variable bills or fix it for a single product or fee, add a PAY WITH UPI frame, and download a print-ready SVG or high-resolution PNG. The code is static — it encodes your payment details directly, with no redirect service and no expiry date set by us.",
+    highlights: [
+      "Open-amount counter QR or fixed-amount product QR",
+      "PAY WITH UPI frame label for printed posters",
+      "SVG for print shops, 1024px PNG for WhatsApp and invoices",
+      "Standard upi://pay format for major UPI apps",
+    ],
+    metaTitle: "UPI QR Code Generator for Shops Free | iLoveSmallPDF",
+    metaDescription:
+      "Create a UPI scan-and-pay QR code for your shop, stall or invoice. Open or fixed amount, PAY WITH UPI frame, print-ready SVG/PNG download.",
+    keywords: [
+      "upi qr code generator",
+      "qr code generator for shop",
+      "scan and pay qr code maker",
+      "upi payment qr with amount",
+      "print upi qr poster",
+    ],
+    badge: "New",
+    howToTitle: "How to Make a UPI QR Code for Your Shop",
+    howToSteps: [
+      {
+        title: "Copy your UPI ID",
+        description:
+          "Copy the UPI ID (VPA) from your banking or payment app instead of typing it from memory, and add the payee name exactly as customers should see it.",
+      },
+      {
+        title: "Choose open or fixed amount",
+        description:
+          "Leave the amount blank for a counter code where every bill differs. Enter an amount only for a fixed-price product, fee, or donation.",
+      },
+      {
+        title: "Style and frame it",
+        description:
+          "Keep high contrast, add the PAY WITH UPI frame, and be cautious with centre logos — test scannability at print size.",
+      },
+      {
+        title: "Download, print, and test",
+        description:
+          "Export SVG for a print shop or PNG for digital sharing, then scan the final print with UPI apps and confirm the payee name before displaying it.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Which UPI apps can scan this QR code?",
+        answer:
+          "The code uses the standard NPCI upi://pay format, which major UPI apps in India — such as Google Pay, PhonePe, Paytm, and BHIM — are built to read. Always test your exported code in the apps your customers use before printing in bulk.",
+      },
+      {
+        question: "Open amount or fixed amount for a shop counter?",
+        answer:
+          "Open amount suits a counter where each bill differs: the customer scans and types the total. Fixed amount suits one product, a class fee, or a donation jar. If you print both, label them clearly so customers scan the right one.",
+      },
+      {
+        question: "Does the QR code expire or charge a fee?",
+        answer:
+          "This is a static QR: your UPI ID is encoded directly in the pattern, with no redirect or expiry date set by us, and we charge nothing to generate it. It stops being useful only if your UPI ID or account changes — then generate and display a fresh code everywhere.",
+      },
+      {
+        question: "How do I print a shop poster that scans reliably?",
+        answer:
+          "Download the SVG, print it large with a clear white border (quiet zone) around the code, and avoid glossy lamination glare at counter height. Display your payee name in text beside the code, test the printed poster with a phone, and inspect it regularly for replacement stickers.",
+      },
+      {
+        question: "Do I ever enter my UPI PIN to receive a payment?",
+        answer:
+          "No. Receiving money never requires your PIN. If someone asks you to enter a PIN or approve an unexpected collect request to 'receive' a payment, stop and verify through your bank's official channels — that is a common fraud pattern.",
+      },
+      {
+        question: "Can I share the QR on WhatsApp or put it on an invoice?",
+        answer:
+          "Yes. Download the PNG and send it on WhatsApp, or place it on a bill so the customer can scan and pay the invoice amount. For a fixed invoice total, generate a fixed-amount code and still verify the payee name shown in the app.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Counter poster, invoice, or WhatsApp: pick the right format",
+        paragraphs: [
+          "For a printed counter poster, the SVG download scales cleanly to A5 or A4 at a print shop. For WhatsApp, a menu PDF, or an invoice, the 1024px PNG drops straight into chats and documents. In every case the payment details live inside the QR pattern itself, so the same code keeps working without a subscription or redirect page.",
+          "Pair the code with your business name in plain text. Customers compare that name with the payee name their app shows after scanning, which is the simplest protection against a swapped or mistyped code.",
+        ],
+      },
+    ],
+    nextSteps: [
+      { href: "/invoice-generator", label: "Create a GST invoice for the same customer", description: "bill first, then let them scan and pay." },
+      { href: "/qr-code-generator", label: "Make QR codes for Wi-Fi, WhatsApp, or your website", description: "the full QR generator with six code types." },
+    ],
+    relatedIds: ["invoice-generator", "qr-code-generator", "image-optimizer"],
   },
 ];
 
@@ -779,6 +1055,8 @@ export const ALL_SITEMAP_ROUTES: string[] = [
   "/images-to-pdf",
   "/pdf-to-jpg",
   "/qr-code-generator",
+  "/upi-qr-code-generator",
+  "/pdf-to-word",
   "/background-remover",
   "/image-optimizer",
   "/exam-photo-signature-resizer",

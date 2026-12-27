@@ -6,6 +6,8 @@ import {
   type ToolDefinition,
   type ToolFaq,
   type ToolStep,
+  type ToolSection,
+  type ToolNextStep,
 } from "@/lib/tools";
 import { PrivacyBadge } from "@/components/layout/PrivacyBadge";
 import { AdSlot } from "@/components/layout/AdSlot";
@@ -20,6 +22,8 @@ export interface ToolPageContent {
   howToTitle: string;
   steps: ToolStep[];
   faqs: ToolFaq[];
+  sections?: ToolSection[];
+  nextSteps?: ToolNextStep[];
   guideHref?: string;
   guideLabel?: string;
 }
@@ -60,6 +64,16 @@ const DEFAULT_LIMITATIONS: Record<string, string[]> = {
     "Very small KB targets can reduce sharpness; start from the clearest original photo available.",
     "Supported inputs are JPG, PNG, and WebP.",
   ],
+  "pdf-to-word": [
+    "Scanned or image-only PDFs have no selectable text and need OCR elsewhere; this tool does not run OCR.",
+    "Tables, columns, headers, and exact spacing may differ from the original layout. Check the DOCX before sharing.",
+    "Password-protected PDFs may not open. Keep the original PDF as the record copy.",
+  ],
+  "upi-qr-code-generator": [
+    "Static QR codes cannot be edited after printing; test the payee name and amount before displaying one.",
+    "Never enter a UPI PIN to receive money, and check printed codes regularly for replacement stickers.",
+    "A centre logo reduces scannability, so keep strong contrast and test at the final print size.",
+  ],
   "invoice-generator": [
     "This is a formatting tool, not tax advice. Check GST rates, place-of-supply rules, and invoice requirements for your situation.",
     "Drafts are stored only in this browser; clearing site data removes them.",
@@ -95,6 +109,12 @@ const DEFAULT_GUIDE_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
   "invoice-generator": [
     { href: "/guides/gst-invoice-basics", label: "GST invoice basics for freelancers and small businesses in India" },
+  ],
+  "pdf-to-word": [
+    { href: "/guides/merge-pdf-files", label: "How to merge PDF files in the right order for forms and email" },
+  ],
+  "upi-qr-code-generator": [
+    { href: "/guides/upi-qr-safety", label: "UPI QR codes for shops: create, test, and share them safely" },
   ],
 };
 
@@ -263,6 +283,45 @@ export function ToolPageLayout({
             )
           )}
         </section>
+
+        {(content?.sections ?? tool.sections ?? []).map((section) => (
+          <section
+            key={section.heading}
+            className="no-print mt-10 rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-8 shadow-sm shadow-slate-200/40"
+          >
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
+              {section.heading}
+            </h2>
+            {section.paragraphs.map((para) => (
+              <p key={para.slice(0, 60)} className="mt-3 text-sm sm:text-base leading-relaxed text-[#475569]">
+                {para}
+              </p>
+            ))}
+            {section.bullets && (
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#475569]">
+                {section.bullets.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        {(content?.nextSteps ?? tool.nextSteps ?? []).length > 0 && (
+          <section className="no-print mt-10 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-8">
+            <h2 className="text-xl font-bold tracking-tight text-[#0F172A]">Next step</h2>
+            <ul className="mt-4 space-y-3">
+              {(content?.nextSteps ?? tool.nextSteps ?? []).map((step) => (
+                <li key={step.href} className="text-sm leading-relaxed text-[#475569]">
+                  <Link href={step.href} className="font-semibold text-[#2563EB] underline">
+                    {step.label}
+                  </Link>{" "}
+                  — {step.description}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* How-to Guide (paired with HowTo JSON-LD) */}
         <HowToSection title={content?.howToTitle ?? tool.howToTitle} steps={content?.steps ?? tool.howToSteps} />

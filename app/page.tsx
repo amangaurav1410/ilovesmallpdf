@@ -338,7 +338,7 @@ export default function HomePage() {
               <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">Tools are designed to process files in your browser. Model downloads and future advertising are disclosed in the Privacy Policy.</p>
             </div>
             <div>
-              <h3 className="flex items-center gap-2 font-bold text-[#0F172A]"><Layers className="h-4 w-4 text-[#2563EB]" /> Eight focused tools</h3>
+              <h3 className="flex items-center gap-2 font-bold text-[#0F172A]"><Layers className="h-4 w-4 text-[#2563EB]" /> Ten focused tools</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">PDF editing and organisation, video compression, image and exam resizing, QR codes, background removal, and GST invoices.</p>
             </div>
             <div>
