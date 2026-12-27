@@ -22,8 +22,12 @@ function loadGtag(measurementId: string) {
   window.dataLayer = window.dataLayer ?? [];
   window.gtag =
     window.gtag ??
-    function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
+    // gtag.js only processes `arguments` objects pushed to dataLayer;
+    // plain arrays are silently ignored (no config, no collect hits),
+    // so this must match Google's official snippet exactly.
+    function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
     };
   // Consent Mode: analytics storage is granted only because the visitor
   // accepted optional cookies; ad storage stays denied (no ads configured).
