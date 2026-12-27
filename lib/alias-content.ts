@@ -27,6 +27,27 @@ export const ALIAS_CONTENT: Record<string, ToolPageContent> = {
       { question: "Can I merge a scanned PDF with a normal PDF?", answer: "Yes. Scanned pages are simply pages in the combined file. If the scan is very large, compress the merged result afterwards." },
       { question: "What if I added files in the wrong order?", answer: "Reorder them in the queue before merging. If you already downloaded the result, run the merge again with the corrected order rather than trying to edit the combined file page by page." },
       { question: "Is there a maximum number of PDFs?", answer: "There is no account-based cap, but your browser and device memory set the practical limit. Large scans on a phone may need to be merged in batches." },
+      { question: "Can I merge PDFs without uploading them to a server?", answer: "Yes. Merging runs in your browser, so the files you select are combined on your device rather than uploaded to our server. No account is required and the result has no watermark." },
+      { question: "How do I merge PDFs on my phone?", answer: "Open this page on your phone, tap Select PDFs, choose the files, reorder them with the arrow buttons, then merge and download. Open the result once to check page order before submitting it anywhere." },
+    ],
+    sections: [
+      {
+        heading: "Merge PDF without uploading your files",
+        paragraphs: [
+          "Many merge tools ask you to upload documents to their server and download the result from a link. Here the merging runs in your browser: the PDFs you select are read on your device, combined locally, and saved straight back to your downloads. That matters for bank statements, ID documents, signed agreements, and application forms you would rather not send to a third-party server.",
+          "No account or email is needed, and the merged file carries no watermark. The practical limit is your device memory, so very large scans may merge more reliably in smaller batches, especially on a phone.",
+        ],
+      },
+      {
+        heading: "Merge PDF on mobile",
+        paragraphs: [
+          "On a phone, tap Select PDFs and pick the files from your downloads or documents app, then use the arrow buttons to fix the order — drag-and-drop is fiddly on a small screen. Check each thumbnail before merging, download the combined PDF, and open it once to confirm the pages run in the right sequence before attaching it to a form or email.",
+        ],
+      },
+    ],
+    nextSteps: [
+      { href: "/compress-pdf", label: "Compress the merged PDF to 100KB/200KB", description: "if the combined file is too large for the upload portal." },
+      { href: "/split-pdf", label: "Split or extract pages instead", description: "when only part of a document should be shared." },
     ],
     guideHref: "/guides/merge-pdf-files",
     guideLabel: "How to merge PDF files without losing order",
@@ -63,7 +84,7 @@ export const ALIAS_CONTENT: Record<string, ToolPageContent> = {
   },
   "compress-pdf": {
     intro:
-      "Compress a PDF when an upload portal, email service, or application form rejects it for size. The biggest savings usually come from scanned pages and photo-heavy documents, because each page can be re-rendered at a lower scale and JPEG quality. Start with the recommended setting, compare the before and after sizes, and open the result to check that small text, stamps, signatures, and QR codes are still readable. Extreme settings are useful for a hard size limit, but they trade away sharpness; grayscale can help document scans where colour carries no meaning. Keep the original file until the smaller version has been accepted.",
+      "Compress a PDF to a target size — 100KB, 200KB, 500KB, or a custom KB limit — when an upload portal, email service, or application form rejects it for size. Use Target KB mode and the tool retries progressively stronger settings until the file fits your limit or reaches the smallest readable result it can produce. The biggest savings usually come from scanned pages and photo-heavy documents, because each page can be re-rendered at a lower scale and JPEG quality. Start with the recommended setting, compare the before and after sizes, and open the result to check that small text, stamps, signatures, and QR codes are still readable. Extreme settings are useful for a hard size limit, but they trade away sharpness; grayscale can help document scans where colour carries no meaning. Keep the original file until the smaller version has been accepted.",
     highlights: [
       "Prepare PDFs for upload limits and email attachments",
       "Compare original and compressed sizes before downloading",
@@ -87,6 +108,20 @@ export const ALIAS_CONTENT: Record<string, ToolPageContent> = {
       { question: "Will compressed text still be selectable?", answer: "It may not be. Page re-rendering can turn text into part of the page image, so keep the original if searchability or form fields matter." },
       { question: "When should I use grayscale?", answer: "Use it for black-and-white document scans. Avoid it when colour stamps, charts, photographs, or highlighted sections carry meaning." },
       { question: "Which setting is safest for official uploads?", answer: "Use the lightest setting that fits the limit, then verify every page is readable. Do not submit an extreme-compression file without checking it." },
+      { question: "How do I compress a PDF to exactly under 100KB or 200KB?", answer: "Choose Target KB mode, pick 100KB or 200KB (or enter a custom limit), and run the compression. The tool retries stronger settings until the file fits or reaches its smallest readable result, and reports the final size against your target. If a long scan still cannot fit, extract only the required pages first." },
+    ],
+    sections: [
+      {
+        heading: "Compress PDF to 100KB or 200KB for a form upload",
+        paragraphs: [
+          "Indian government, exam, and job portals commonly cap document uploads at 100KB, 200KB, or 500KB. In Target KB mode above, choose the exact limit from the form (or type a custom value) and the compressor works through scale and quality settings until the output is at or below that size. It then shows the final size next to your target so you can verify before uploading.",
+          "A hard limit on a long or photo-heavy PDF can force soft pages. If the result is unreadable, split out only the pages the form actually needs, or use grayscale for black-and-white scans, then compress again. Keep the original until the portal accepts the smaller file.",
+        ],
+      },
+    ],
+    nextSteps: [
+      { href: "/merge-pdf", label: "Merge PDFs first, then compress once", description: "so you judge the final combined size in one place." },
+      { href: "/image-optimizer", label: "Compress a photo to 20KB/50KB", description: "for the photograph and signature fields on the same form." },
     ],
     guideHref: "/guides/compress-pdf-for-upload",
     guideLabel: "Compress a PDF for upload limits",
@@ -153,8 +188,9 @@ export const ALIAS_CONTENT: Record<string, ToolPageContent> = {
   },
   "exam-photo-signature-resizer": {
     intro:
-      "Exam forms often reject a perfectly good photo for one small reason: the file is a few kilobytes too large, the signature is the wrong shape, or the name and date strip is missing. This page focuses on that job. Start with a clear, recent photo and a clean signature on plain paper, choose the target size stated in the official notification, and add a name/date strip only when the instructions ask for it. Download the result and check the face, signature strokes, and text at full size before uploading. Requirements differ between SSC, UPSC, banking, railway, and state exams and can change between cycles, so the notification for your exact post is the source of truth.",
+      "For SSC, start with your signature: recent SSC notices capture the candidate photograph live during application (webcam or the mySSC app), so the file you actually upload is usually the signature — commonly JPG, 10KB to 20KB. Older pages that tell you to resize an SSC photo to 20KB–50KB may be out of date. For UPSC, IBPS, NEET, JEE, and other exams, photo and signature uploads still apply, each with its own KB range. Whichever exam you are filling, read the current official notification first, then resize to its exact numbers and check the result at full size before uploading.",
     highlights: [
+      "SSC signature resize to the 10KB–20KB upload range",
       "Target common 20KB, 50KB, and 100KB upload limits",
       "Optional name and date-of-photo strip when instructions require it",
       "Resize both photograph and signature in one workflow",
@@ -173,12 +209,17 @@ export const ALIAS_CONTENT: Record<string, ToolPageContent> = {
       { title: "Verify before uploading", description: "Check file size, face visibility, signature clarity, and spelling of the name and date." },
     ],
     faqs: [
+      { question: "Do I need to upload a photo for SSC, or resize only my signature?", answer: "Recent SSC notices capture the photograph live during application, and the signature is the file you upload (commonly JPG, 10KB to 20KB). Confirm in the notification for your exact post and cycle — if it asks for a live capture, prepare your signature and skip photo resizing." },
       { question: "Should every SSC or UPSC photo include name and date?", answer: "Only when the current official instructions say so. Requirements vary by exam and cycle, so do not add a strip automatically." },
       { question: "Why does my signature look faint after resizing?", answer: "Thin pen strokes can disappear at small sizes. Rewrite it larger with a dark pen on plain white paper, photograph it straight-on, and try again." },
       { question: "What if the form still rejects the file?", answer: "Recheck the exact KB range, format, dimensions, and filename rules in the notification. A file can be under the maximum but below a stated minimum." },
       { question: "Can I use the same resized photo for every exam?", answer: "Not safely. Different exams set different sizes and photo rules, so prepare and verify a version for each application." },
     ],
+    nextSteps: [
+      { href: "/images-to-pdf", label: "Convert documents to one PDF", description: "for certificate or marksheet uploads on the same form." },
+      { href: "/compress-pdf", label: "Compress a document PDF to 100KB/200KB", description: "when the PDF upload field has its own size cap." },
+    ],
     guideHref: "/guides/ssc-photo-signature-size",
-    guideLabel: "SSC photo and signature preparation guide",
+    guideLabel: "SSC signature size 10KB–20KB: preparation guide",
   },
 };

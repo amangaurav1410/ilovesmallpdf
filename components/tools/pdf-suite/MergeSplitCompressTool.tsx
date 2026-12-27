@@ -48,10 +48,10 @@ interface SplitResultItem {
   name: string;
 }
 
-type CompressionLevel = "light" | "recommended" | "extreme" | "custom";
+type CompressionLevel = "light" | "recommended" | "extreme" | "custom" | "target";
 
 const COMPRESSION_PRESETS: Record<
-  Exclude<CompressionLevel, "custom">,
+  Exclude<CompressionLevel, "custom" | "target">,
   { label: string; desc: string; scale: number; quality: number }
 > = {
   light: {
@@ -114,6 +114,7 @@ export function MergeSplitCompressTool({
     bytes: Uint8Array;
   } | null>(null);
   const [compressionLevel, setCompressionLevel] = useState<CompressionLevel>("recommended");
+  const [targetKb, setTargetKb] = useState(200);
   const [customScale, setCustomScale] = useState(1.2);
   const [customQuality, setCustomQuality] = useState(60);
   const [grayscaleMode, setGrayscaleMode] = useState(false);
@@ -123,6 +124,8 @@ export function MergeSplitCompressTool({
     blob: Blob;
     size: number;
     name: string;
+    targetKb?: number;
+    metTarget?: boolean;
   } | null>(null);
 
   // ---------------- MERGE ----------------
@@ -338,12 +341,6 @@ export function MergeSplitCompressTool({
 
   const handleCompress = async () => {
     if (!compressFile) return;
-    const activeScale =
-      compressionLevel === "custom" ? customScale : COMPRESSION_PRESETS[compressionLevel].scale;
-    const activeQuality =
-      compressionLevel === "custom"
-        ? customQuality / 100
-        : COMPRESSION_PRESETS[compressionLevel].quality;
     setCompressing(true);
     setError(null);
     setCompressedResult(null);
@@ -351,66 +348,102 @@ export function MergeSplitCompressTool({
 
     try {
       const pdfjs = await loadPdfJs();
-      const srcTask = pdfjs.getDocument(buildPdfDocumentParams(compressFile.bytes));
-      const srcDoc = await srcTask.promise;
-      const outPdf = await PDFDocument.create();
 
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas context unavailable.");
+      const renderAttempt = async (scale: number, quality: number): Promise<Blob> => {
+        const srcTask = pdfjs.getDocument(buildPdfDocumentParams(compressFile.bytes));
+        try {
+          const srcDoc = await srcTask.promise;
+          const outPdf = await PDFDocument.create();
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          if (!ctx) throw new Error("Canvas context unavailable.");
 
-      for (let i = 1; i <= srcDoc.numPages; i++) {
-        setCompressProgress({ current: i, total: srcDoc.numPages });
-        const page = await srcDoc.getPage(i);
-        const baseViewport = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: activeScale });
+          for (let i = 1; i <= srcDoc.numPages; i++) {
+            setCompressProgress({ current: i, total: srcDoc.numPages });
+            const page = await srcDoc.getPage(i);
+            const baseViewport = page.getViewport({ scale: 1 });
+            const viewport = page.getViewport({ scale });
 
-        canvas.width = Math.ceil(viewport.width);
-        canvas.height = Math.ceil(viewport.height);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+            canvas.width = Math.ceil(viewport.width);
+            canvas.height = Math.ceil(viewport.height);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        await page.render({ canvas, viewport }).promise;
+            await page.render({ canvas, viewport }).promise;
 
-        if (grayscaleMode) {
-          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const d = imgData.data;
-          for (let p = 0; p < d.length; p += 4) {
-            const lum = Math.round(0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]);
-            d[p] = lum;
-            d[p + 1] = lum;
-            d[p + 2] = lum;
+            if (grayscaleMode) {
+              const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              const d = imgData.data;
+              for (let px = 0; px < d.length; px += 4) {
+                const lum = Math.round(0.299 * d[px] + 0.587 * d[px + 1] + 0.114 * d[px + 2]);
+                d[px] = lum;
+                d[px + 1] = lum;
+                d[px + 2] = lum;
+              }
+              ctx.putImageData(imgData, 0, 0);
+            }
+
+            const jpegBlob = await new Promise<Blob>((resolve, reject) => {
+              canvas.toBlob(
+                (b) => (b ? resolve(b) : reject(new Error("JPEG encoding failed."))),
+                "image/jpeg",
+                quality
+              );
+            });
+            const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
+            const embedded = await outPdf.embedJpg(jpegBytes);
+            const newPage = outPdf.addPage([baseViewport.width, baseViewport.height]);
+            newPage.drawImage(embedded, {
+              x: 0,
+              y: 0,
+              width: baseViewport.width,
+              height: baseViewport.height,
+            });
           }
-          ctx.putImageData(imgData, 0, 0);
+
+          const outBytes = await outPdf.save({ useObjectStreams: true });
+          return new Blob([outBytes.buffer as ArrayBuffer], { type: "application/pdf" });
+        } finally {
+          await srcTask.destroy().catch(() => {});
         }
+      };
 
-        const jpegBlob = await new Promise<Blob>((resolve, reject) => {
-          canvas.toBlob(
-            (b) => (b ? resolve(b) : reject(new Error("JPEG encoding failed."))),
-            "image/jpeg",
-            activeQuality
-          );
-        });
-        const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
-        const embedded = await outPdf.embedJpg(jpegBytes);
-
-        // Preserve original physical page size in PDF points
-        const newPage = outPdf.addPage([baseViewport.width, baseViewport.height]);
-        newPage.drawImage(embedded, {
-          x: 0,
-          y: 0,
-          width: baseViewport.width,
-          height: baseViewport.height,
-        });
+      let blob: Blob;
+      let metTarget: boolean | undefined;
+      if (compressionLevel === "target") {
+        const targetBytes = Math.max(10, targetKb) * 1024;
+        // Progressively stronger settings; stop at the first that fits so
+        // readability is preserved as much as the limit allows.
+        const ladder: Array<[number, number]> = [
+          [1.4, 0.75],
+          [1.25, 0.62],
+          [1.1, 0.52],
+          [0.95, 0.42],
+          [0.8, 0.34],
+          [0.65, 0.28],
+          [0.5, 0.22],
+        ];
+        blob = await renderAttempt(ladder[0][0], ladder[0][1]);
+        for (let i = 1; i < ladder.length && blob.size > targetBytes; i++) {
+          const next = await renderAttempt(ladder[i][0], ladder[i][1]);
+          if (next.size < blob.size) blob = next;
+        }
+        metTarget = blob.size <= targetBytes;
+      } else {
+        const activeScale =
+          compressionLevel === "custom" ? customScale : COMPRESSION_PRESETS[compressionLevel].scale;
+        const activeQuality =
+          compressionLevel === "custom"
+            ? customQuality / 100
+            : COMPRESSION_PRESETS[compressionLevel].quality;
+        blob = await renderAttempt(activeScale, activeQuality);
       }
 
-      const outBytes = await outPdf.save({ useObjectStreams: true });
-      await srcTask.destroy().catch(() => {});
-      const blob = new Blob([outBytes.buffer as ArrayBuffer], { type: "application/pdf" });
       setCompressedResult({
         blob,
         size: blob.size,
         name: `${sanitizeFilename(compressFile.name, "compressed")}-compressed.pdf`,
+        ...(compressionLevel === "target" ? { targetKb: Math.max(10, targetKb), metTarget } : {}),
       });
     } catch (err) {
       console.error(err);
@@ -801,7 +834,7 @@ export function MergeSplitCompressTool({
             <Dropzone
               accept="application/pdf,.pdf"
               title="Drop a PDF here to reduce file size"
-              subtitle="Choose Light, Recommended, or Extreme compression. Pages are re-encoded locally in your browser."
+              subtitle="Compress to a 100KB/200KB target for form uploads, or pick Light, Recommended, or Extreme. Pages are re-encoded locally in your browser."
               buttonLabel="Select PDF"
               onFiles={handleSelectCompressFile}
             />
@@ -836,7 +869,7 @@ export function MergeSplitCompressTool({
 
               <div className="space-y-4">
                 <p className="text-sm font-semibold text-[#0F172A]">Compression Level</p>
-                <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                   {(["light", "recommended", "extreme"] as const).map((lvl) => {
                     const p = COMPRESSION_PRESETS[lvl];
                     const active = compressionLevel === lvl;
@@ -865,6 +898,20 @@ export function MergeSplitCompressTool({
                   })}
                   <button
                     type="button"
+                    onClick={() => setCompressionLevel("target")}
+                    className={`rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                      compressionLevel === "target"
+                        ? "border-[#2563EB] bg-[#EFF6FF]/60 ring-1 ring-[#2563EB]"
+                        : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1]"
+                    }`}
+                  >
+                    <span className="text-sm font-bold text-[#0F172A]">Target KB</span>
+                    <p className="mt-1 text-xs text-[#64748B]">
+                      Fit a 100KB / 200KB / custom upload limit
+                    </p>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setCompressionLevel("custom")}
                     className={`rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                       compressionLevel === "custom"
@@ -878,6 +925,46 @@ export function MergeSplitCompressTool({
                     </p>
                   </button>
                 </div>
+
+                {compressionLevel === "target" && (
+                  <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-3">
+                    <p className="text-xs font-semibold text-[#475569]">
+                      Maximum size allowed by your form
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {[100, 200, 500, 1024].map((kb) => (
+                        <button
+                          key={kb}
+                          type="button"
+                          onClick={() => setTargetKb(kb)}
+                          className={`rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                            targetKb === kb
+                              ? "border-[#2563EB] bg-[#EFF6FF] text-[#2563EB]"
+                              : "border-[#E2E8F0] bg-white text-[#475569] hover:border-[#CBD5E1]"
+                          }`}
+                        >
+                          {kb >= 1024 ? "1 MB" : `${kb} KB`}
+                        </button>
+                      ))}
+                      <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+                        Custom
+                        <input
+                          type="number"
+                          min={10}
+                          value={targetKb}
+                          onChange={(e) => setTargetKb(Math.max(10, Number(e.target.value) || 10))}
+                          className="w-24 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
+                        />
+                        KB
+                      </label>
+                    </div>
+                    <p className="text-xs text-[#64748B]">
+                      The tool retries stronger settings until the PDF fits your limit, keeping
+                      the lightest readable result. Long or photo-heavy PDFs may still not fit a
+                      very small target — extract only the needed pages first if so.
+                    </p>
+                  </div>
+                )}
 
                 {compressionLevel === "custom" && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
@@ -977,9 +1064,13 @@ export function MergeSplitCompressTool({
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="text-xs text-[#065F46]">
-                      {compressedResult.size >= compressFile.size
-                        ? "This PDF was already tightly compressed. Try Extreme mode for further reduction."
-                        : "Ready to download — processed locally in your browser."}
+                      {compressedResult.targetKb
+                        ? compressedResult.metTarget
+                          ? `Fits your ${compressedResult.targetKb} KB limit — check readability before uploading.`
+                          : `Smallest readable result is still above ${compressedResult.targetKb} KB. Try grayscale, or extract only the pages the form needs and compress again.`
+                        : compressedResult.size >= compressFile.size
+                          ? "This PDF was already tightly compressed. Try Extreme mode for further reduction."
+                          : "Ready to download — processed locally in your browser."}
                     </p>
                     <button
                       type="button"

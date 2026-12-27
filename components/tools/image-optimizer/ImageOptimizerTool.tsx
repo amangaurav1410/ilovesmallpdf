@@ -29,12 +29,18 @@ const SOCIAL_PRESETS = [
 ];
 
 const EXAM_PRESETS = [
+  // SSC: recent notices capture the photo live; the signature is the upload.
+  { id: "ssc-sig", label: "SSC Signature (10–20 KB)", w: 140, h: 60, maxKb: 20 },
   { id: "passport", label: "Passport (3.5×4.5 cm)", w: 413, h: 531, maxKb: 50 },
   { id: "sig-140", label: "Signature (140×60 px)", w: 140, h: 60, maxKb: 20 },
-  { id: "ssc-photo", label: "SSC Photo (50 KB)", w: 350, h: 450, maxKb: 50 },
-  { id: "ssc-sig", label: "SSC Signature (20 KB)", w: 140, h: 60, maxKb: 20 },
+  { id: "ssc-photo", label: "SSC Photo if asked (50 KB)", w: 350, h: 450, maxKb: 50 },
   { id: "upsc-photo", label: "UPSC Photo (100 KB)", w: 550, h: 700, maxKb: 100 },
   { id: "upsc-sig", label: "UPSC Signature (50 KB)", w: 350, h: 150, maxKb: 50 },
+  { id: "ibps-photo", label: "IBPS Photo 200×230 (50 KB)", w: 200, h: 230, maxKb: 50 },
+  { id: "ibps-sig", label: "IBPS Signature 140×60 (20 KB)", w: 140, h: 60, maxKb: 20 },
+  // NTA (NEET/JEE): photo commonly 10–200 KB, signature 10–100 KB — verify in the current bulletin.
+  { id: "neet-jee-photo", label: "NEET/JEE Photo (200 KB)", w: 413, h: 531, maxKb: 200 },
+  { id: "neet-jee-sig", label: "NEET/JEE Signature (100 KB)", w: 413, h: 177, maxKb: 100 },
 ];
 
 interface BatchResult {

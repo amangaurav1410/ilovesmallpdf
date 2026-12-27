@@ -24,19 +24,34 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "ssc-photo-signature-size",
-    title: "SSC Photo and Signature: How to Prepare Files That Upload Cleanly",
+    title: "SSC Signature Size 10KB–20KB: Photo Is Captured Live",
     description:
-      "Prepare an SSC application photo and signature by checking the official notification, target KB size, name/date rules, clarity, and final upload preview.",
+      "Recent SSC notices capture your photo live, so the signature (JPG, 10KB–20KB) is the file you upload. Prepare it cleanly and verify the current notification.",
     category: "Exam forms",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-27",
     toolHref: "/exam-photo-signature-resizer",
-    toolLabel: "Exam Photo & Signature Resizer",
+    toolLabel: "SSC Signature Resizer (10KB–20KB)",
     intro: [
-      "SSC application forms are unforgiving about uploads. A candidate can have the right qualifications and still lose time because a photograph is a few kilobytes too large, a signature is too faint, or a name and date strip was added when the current instructions did not ask for one. The safest approach is to treat photo preparation as a small checklist rather than a last-minute resize.",
-      "Requirements can differ by examination and cycle, so this guide deliberately does not present one size as permanent SSC law. Start with the official notification and the instructions shown inside the application form, then use the resizer to meet those exact values.",
+      "The biggest SSC upload change in recent cycles: the photograph is captured live during application — through your webcam or the mySSC app — rather than uploaded as a file. The file you still prepare and upload is your signature, commonly JPG between 10KB and 20KB. Pages that tell you to resize an SSC photo to 20KB–50KB with a name-and-date strip are describing older cycles and can waste your time or, worse, send you into the form with the wrong preparation.",
+      "Requirements can still differ by examination and cycle, so treat the official notification for your exact post as the source of truth. This guide leads with the signature, then covers live photo capture so you are ready for both.",
     ],
     sections: [
+      {
+        heading: "Signature first: the file you actually upload",
+        paragraphs: [
+          "Sign with a dark pen on plain white paper, larger than you would sign a small form, then photograph or scan it straight-on in even light and crop closely without cutting strokes. Resize it into the range your notification states — commonly 10KB to 20KB in JPG format — and check it at full size: every main stroke should stay visible and the background should show no ruled lines, fingers, or desk edges.",
+          "If the resized signature looks faint, rewrite it bolder rather than sharpening a poor scan repeatedly. Thin blue lines are the first thing small-KB compression erases.",
+        ],
+        bullets: ["Format: JPG/JPEG (confirm in notification)", "Signature size: commonly 10KB–20KB", "Dark pen, plain white paper, straight-on scan", "Crop tight, keep every stroke"],
+      },
+      {
+        heading: "Live photo capture: be ready before you start the form",
+        paragraphs: [
+          "Because the photograph is captured during application, prepare your setup instead of a file: a plain, light background, even light on your face, and a working webcam or the mySSC app on your phone. Remove caps and sunglasses, keep your face straight and fully visible, and follow any instruction in the notice about glasses or head coverings.",
+          "Do not start the application in a dark room at the deadline. A rejected live capture costs more time than a rejected upload because you have to redo it inside the form session.",
+        ],
+      },
       {
         heading: "Read the notification before resizing anything",
         paragraphs: [
@@ -50,13 +65,6 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "Compression cannot repair a blurred face, harsh shadow, tilted head, or busy background. Use a recent, straight-on photograph with even light and the background specified in the instructions. Keep the original file untouched and resize a copy, so you can start again if the first attempt becomes soft.",
           "Crop before compressing. If the frame includes a large amount of wall or clothing, the face occupies fewer pixels and looks smaller after resizing. A sensible crop gives the compressor more of its limited file size to spend on facial detail.",
-        ],
-      },
-      {
-        heading: "Make the signature bold enough to survive resizing",
-        paragraphs: [
-          "Sign with a dark pen on plain white paper, larger than you would sign a small form. Photograph or scan it straight-on in even light, then crop closely around the signature without cutting off strokes. Thin blue lines and shadows from a phone camera often disappear when the file is reduced to a small KB target.",
-          "Check the resized signature at full size. Every main stroke should remain visible, and the background should not contain ruled lines, fingers, or the edge of the desk. If it looks faint, rewriting it is better than repeatedly sharpening a poor scan.",
         ],
       },
       {
@@ -74,7 +82,8 @@ export const GUIDES: Guide[] = [
       }
     ],
     steps: [
-      "Open the official SSC notification and note photo and signature requirements separately.",
+      "Open the official SSC notification and confirm: live photo capture, and the exact signature KB range.",
+      "Prepare a plain background and good light for the live photo capture.",
       "Choose a clear recent photo and rewrite the signature boldly if the scan is faint.",
       "Crop both images before setting the KB target in the resizer.",
       "Add name/date only if the current instructions require it, then download the resized files.",
@@ -83,6 +92,8 @@ export const GUIDES: Guide[] = [
     ],
     checklist: ["Official size and dimension rules checked", "Face clear and correctly cropped", "Signature strokes visible", "Name spelling and date verified if used", "Portal preview inspected"],
     faqs: [
+      { question: "Do I still need to upload a photograph for SSC?", answer: "Recent SSC notices capture the photograph live during application (webcam or mySSC app), and the signature is uploaded as a file. Confirm in the notification for your post and cycle before preparing anything." },
+      { question: "What size should my SSC signature file be?", answer: "Commonly JPG between 10KB and 20KB. Use the exact range in your notification, resize into it, and check the strokes at full size before uploading." },
       { question: "Can I use the same SSC photo for another exam?", answer: "Only if the other exam has identical rules and the photo is still recent enough. Prepare a separate copy whenever dimensions, KB limits, or name/date requirements differ." },
       { question: "What if my file is below the minimum KB size?", answer: "Some forms set both minimum and maximum sizes. Start from a higher-quality original or use a larger target so the final file falls inside the stated range." },
       { question: "Should I compress until the smallest possible size?", answer: "No. Aim inside the permitted range while preserving clarity. Excessive compression can make the face or signature hard to verify." },
@@ -91,12 +102,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "upsc-photo-size",
-    title: "UPSC Photo Preparation: Avoid Rejection for Size, Clarity, or Details",
+    title: "UPSC Photo & Signature Size: KB Targets and Clarity Checks",
     description:
-      "A practical UPSC photograph workflow covering official instructions, cropping, KB targets, signature clarity, and checking the application preview.",
+      "Prepare UPSC photo (commonly up to 100KB) and signature (commonly up to 50KB) uploads: official instructions first, then cropping, KB targets, and preview checks.",
     category: "Exam forms",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-27",
     toolHref: "/exam-photo-signature-resizer",
     toolLabel: "Exam Photo & Signature Resizer",
     intro: [
@@ -157,14 +168,14 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "ibps-bank-exam-photo",
-    title: "IBPS and Bank Exam Photo Uploads: A Calm Pre-Submission Checklist",
+    title: "IBPS Photo 20KB–50KB (200×230) & Signature 140×60 Checklist",
     description:
-      "Prepare bank exam photographs and signatures for IBPS-style portals by verifying current rules, dimensions, KB size, background, and preview quality.",
+      "IBPS-style uploads commonly ask for a 200×230 photo at 20KB–50KB and a 140×60 signature. Verify current rules, then prepare files that pass the preview.",
     category: "Exam forms",
     published: "2026-12-25",
-    updated: "2026-12-25",
+    updated: "2026-12-27",
     toolHref: "/exam-photo-signature-resizer",
-    toolLabel: "Exam Photo & Signature Resizer",
+    toolLabel: "IBPS Photo & Signature Resizer",
     intro: [
       "Bank examination portals often ask for a photograph, signature, and sometimes additional declarations or documents. Each upload can have its own dimensions and file-size range. Treating them as one generic 'exam photo' is where mistakes begin.",
       "IBPS and individual bank notifications should be read for the exact post and cycle. The workflow below helps you prepare clean files once those official values are known.",
@@ -437,7 +448,7 @@ export const GUIDES: Guide[] = [
     published: "2026-12-25",
     updated: "2026-12-25",
     toolHref: "/merge-pdf",
-    toolLabel: "Merge PDF",
+    toolLabel: "Merge PDF online free — without uploading",
     intro: [
       "Merging PDFs is simple until the combined document is opened by an admissions office, employer, or client. Then page order, missing certificates, duplicated scans, and an oversized final file become obvious. A short review before and after merging prevents most of those problems.",
       "Think of the merged PDF as a small publication. It should begin with the main form or cover page, follow a logical sequence, and contain only the documents the recipient asked for.",
@@ -500,14 +511,14 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "compress-pdf-for-upload",
-    title: "Compress a PDF for an Upload Limit Without Ruining Readability",
+    title: "Compress PDF to 100KB/200KB for Upload Without Ruining Readability",
     description:
       "Meet PDF KB and MB upload limits by choosing compression settings, checking scans and signatures, and preserving the original document.",
     category: "PDF",
     published: "2026-12-25",
     updated: "2026-12-25",
     toolHref: "/compress-pdf",
-    toolLabel: "Compress PDF",
+    toolLabel: "Compress PDF to 100KB/200KB",
     intro: [
       "Upload limits create a false sense of urgency: the form is ready, the deadline is close, and the PDF is rejected for being too large. The temptation is to choose maximum compression immediately. That can turn small print, stamps, and signatures into grey blocks.",
       "A better method is to work backwards from the limit, use the lightest setting that fits, and inspect the result as the reviewer will see it.",
@@ -646,8 +657,8 @@ export const GUIDES: Guide[] = [
     category: "Business",
     published: "2026-12-25",
     updated: "2026-12-25",
-    toolHref: "/qr-code-generator",
-    toolLabel: "QR Code Generator",
+    toolHref: "/upi-qr-code-generator",
+    toolLabel: "UPI QR Code Generator for Shops",
     intro: [
       "A UPI QR code is convenient because the payer does not need to type a virtual payment address. That convenience also means a wrong or replaced code can send money to the wrong person. Creating the code is only half the job; testing and protecting it are equally important.",
       "Static QR codes encode the payment details directly and do not expire through a redirect service. If your UPI ID or business name changes, create and replace the code everywhere it is displayed.",
@@ -773,6 +784,65 @@ export const GUIDES: Guide[] = [
       { question: "What is the safest KB target?", answer: "A value comfortably inside the official range that preserves clarity. Avoid both the maximum edge and unnecessary extreme compression." },
     ],
     related: ["ssc-photo-signature-size", "upsc-photo-size", "resize-signature-under-kb"],
+  },
+  {
+    slug: "neet-jee-photo-signature-size",
+    title: "NEET & JEE Photo and Signature Size (NTA): KB Limits Explained",
+    description:
+      "NTA applications commonly ask for a photo of 10KB–200KB and signature of 10KB–100KB with most of the face visible. Verify the current bulletin, then resize cleanly.",
+    category: "Exam forms",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    toolHref: "/exam-photo-signature-resizer",
+    toolLabel: "NEET/JEE Photo & Signature Resizer",
+    intro: [
+      "NEET and JEE (Main) applications run through the National Testing Agency, and their photo and signature uploads follow NTA's pattern rather than SSC's: you upload both files, and the size ranges are wider than banking exams. Recent NTA bulletins have commonly asked for a photograph between 10KB and 200KB and a signature between 10KB and 100KB, with the face covering most of the frame (often stated as about 80 percent).",
+      "Treat those numbers as a starting point, not a promise. The information bulletin for your exam and session is the authority — read its photograph and signature specifications before resizing, because NTA can and does adjust requirements between cycles.",
+    ],
+    sections: [
+      {
+        heading: "What NTA usually asks for",
+        paragraphs: [
+          "In recent cycles the pattern has been: a recent colour photograph on a plain light background, face clearly visible and occupying most of the frame, JPG format, roughly 10KB to 200KB; and a signature in dark ink on plain white paper, JPG, roughly 10KB to 100KB. NEET has additionally asked candidates to keep extra copies of the same photograph (including a postcard-size print) for later stages in some cycles.",
+          "Write down the exact values from your bulletin: format, minimum and maximum KB, dimensions if stated, background, whether name and date must appear on the photo, and how many prints to keep. Then resize to those values — the resizer's NEET/JEE presets start from the common 200KB photo and 100KB signature caps.",
+        ],
+        bullets: ["Photo: commonly JPG, 10KB–200KB, face about 80% of frame", "Signature: commonly JPG, 10KB–100KB, dark ink on white paper", "Plain light background, no cap or sunglasses", "Check name/date and print-copy instructions in your bulletin"],
+      },
+      {
+        heading: "Photograph: recognisable beats retouched",
+        paragraphs: [
+          "Use a recent, straight-on photograph with even light and no heavy filter. Crop so your face fills most of the frame without cutting the forehead or chin; a distant full-body crop wastes the file's detail and can fail the face-coverage expectation.",
+          "Keep the same photograph for the application, admit card, and any prints the bulletin asks you to carry. Changing hairstyle or appearance drastically between application and exam day creates avoidable questions at the centre.",
+        ],
+      },
+      {
+        heading: "Signature: sign it the way you will sign at the centre",
+        paragraphs: [
+          "Sign in dark ink on plain white paper, in the style you normally use, then scan or photograph it straight-on and crop closely. Resize into the bulletin's KB range and check every stroke at full size. Do not use all-capital block letters if your usual signature is cursive, and keep the signature consistent across the application and exam-day documents.",
+        ],
+      },
+      {
+        heading: "Final checks before submitting",
+        paragraphs: [
+          "Open the resized photo and signature at full size, confirm file sizes sit inside the stated ranges (above the minimum as well as below the maximum), and inspect the application preview for stretching or swapped files. Save the exact uploaded files with your application acknowledgement; correction windows, when offered, are limited and should not be your plan A.",
+        ],
+      },
+    ],
+    steps: [
+      "Read the photograph and signature specifications in the current NTA bulletin.",
+      "Choose a recent photo with your face filling most of the frame on a plain background.",
+      "Sign in dark ink on white paper and scan it straight-on.",
+      "Resize photo and signature to the bulletin's KB ranges using the NEET/JEE presets as a starting point.",
+      "Check both files at full size and in the application preview before submitting.",
+      "Keep prints and the exact uploaded files for admit card and exam day.",
+    ],
+    checklist: ["Current NTA bulletin checked", "Photo KB inside stated range", "Face fills most of the frame", "Signature strokes clear and consistent", "Preview inspected, files archived"],
+    faqs: [
+      { question: "What is the NEET/JEE photo size in KB?", answer: "Recent NTA bulletins have commonly specified JPG photographs between 10KB and 200KB and signatures between 10KB and 100KB. Confirm the exact range in the bulletin for your exam and session before resizing." },
+      { question: "Does my NEET photo need name and date printed on it?", answer: "Only if your session's bulletin says so. Requirements on name/date strips have varied, so follow the current instructions rather than an old studio template." },
+      { question: "Can I use my SSC or IBPS resized photo for NEET/JEE?", answer: "Not safely. NTA size ranges and framing expectations differ from SSC (live capture) and IBPS (200x230, 20KB-50KB). Prepare and verify a separate copy for NTA." },
+    ],
+    related: ["ssc-photo-signature-size", "ibps-bank-exam-photo", "exam-photo-mistakes"],
   },
 ];
 
