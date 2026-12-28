@@ -18,10 +18,9 @@ import { HomeFaqJsonLd } from "@/components/seo/JsonLd";
 import { FaqSection } from "@/components/seo/SeoContent";
 
 export const metadata = buildPageMetadata({
-  title:
-    "Free PDF, Video, Image & Invoice Tools | iLoveSmallPDF",
+  title: "iLoveSmallPDF — Free Online PDF & File Tools, No Upload",
   description:
-    "Edit PDF text, merge and compress PDFs, resize SSC/UPSC exam photos, compress WhatsApp videos, create UPI QR codes and GST invoices in your browser.",
+    "iLoveSmallPDF is a free online PDF tools website at ilovesmallpdf.in: merge, compress, edit and convert PDFs in your browser — no upload, no sign-up.",
   path: "/",
   keywords: [
     "ilovesmallpdf",
@@ -37,6 +36,21 @@ export const metadata = buildPageMetadata({
 });
 
 const HOME_FAQS: ToolFaq[] = [
+  {
+    question: "What is iLoveSmallPDF?",
+    answer:
+      "iLoveSmallPDF is a free online PDF and file tools website at ilovesmallpdf.in. It lets you merge, compress, edit, split, rotate, sign and convert PDFs, compress videos and images, resize exam photos and signatures to exact KB limits, remove image backgrounds, generate QR codes and create GST invoices — directly in your browser, without uploading your files or creating an account.",
+  },
+  {
+    question: "Is iLoveSmallPDF free?",
+    answer:
+      "Yes. The tools on ilovesmallpdf.in are free to use with no account and no watermark added to exports. Practical file-size limits depend on your device and browser memory.",
+  },
+  {
+    question: "Is iLoveSmallPDF affiliated with iLovePDF or Smallpdf?",
+    answer:
+      "No. iLoveSmallPDF is an independent website operated at ilovesmallpdf.in. It is not affiliated with, sponsored by, or endorsed by iLovePDF or Smallpdf; those names belong to their respective owners.",
+  },
   {
     question: "Can I edit existing text in a PDF with a close font match?",
     answer:
@@ -88,14 +102,21 @@ export default function HomePage() {
           </div>
 
           <h1 className="mx-auto max-w-4xl text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.1] text-[#0F172A]">
-            Smarter, Faster{" "}
+            iLoveSmallPDF: Free{" "}
             <span className="bg-gradient-to-r from-[#2563EB] via-[#6366F1] to-[#7C3AED] bg-clip-text text-transparent">
               PDF, Video, Image &amp; Invoice
             </span>{" "}
             Tools — Privately
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#475569]">
+          <p className="mx-auto mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-[#475569]">
+            <strong className="font-semibold text-[#0F172A]">iLoveSmallPDF</strong> is a free
+            online PDF and file tools website at ilovesmallpdf.in that lets you merge,
+            compress, edit and convert PDFs, compress videos and images, resize exam photos
+            to exact KB limits, generate QR codes and create GST invoices — directly in
+            your browser, without uploading your files or creating an account.
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#475569]">
             Edit existing text inside PDFs with a close font match, compress MP4, MOV, or WebM videos where your browser supports the codec for
             WhatsApp, remove photo backgrounds with local AI, resize exam photos under 20KB/50KB,
             generate static QR codes, and export GST invoices — in your browser.

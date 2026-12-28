@@ -1,4 +1,10 @@
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import {
+  SITE_ALTERNATE_NAMES,
+  SITE_DEFINITION,
+  SITE_GITHUB_URL,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 import { TOOLS, type ToolDefinition, type ToolFaq, type ToolStep } from "@/lib/tools";
 
@@ -126,6 +132,65 @@ export function ToolJsonLd({
   );
 }
 
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: SITE_NAME,
+  alternateName: SITE_ALTERNATE_NAMES,
+  url: SITE_URL,
+  description: SITE_DEFINITION,
+  inLanguage: "en-IN",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  alternateName: SITE_ALTERNATE_NAMES,
+  url: SITE_URL,
+  description: SITE_DEFINITION,
+  email: CONTACT_EMAIL,
+  foundingDate: "2026-12",
+  logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.svg` },
+  image: `${SITE_URL}/opengraph-image`,
+  sameAs: [SITE_GITHUB_URL],
+  knowsAbout: [
+    "PDF editing",
+    "PDF compression",
+    "PDF conversion",
+    "Video compression",
+    "Image resizing for exam forms",
+    "QR code generation",
+    "GST invoicing",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: CONTACT_EMAIL,
+    contactType: "customer support",
+    availableLanguage: ["en"],
+  },
+};
+
+/** WebSite + Organization entity schema, reused on the About page so the
+ * entity description is identical wherever it is declared. */
+export function SiteEntityJsonLd() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+    </>
+  );
+}
+
 export function HomeFaqJsonLd({ faqs }: { faqs: ToolFaq[] }) {
   const faqSchema = {
     "@context": "https://schema.org",
@@ -140,31 +205,6 @@ export function HomeFaqJsonLd({ faqs }: { faqs: ToolFaq[] }) {
     })),
   };
 
-  const webSiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE_NAME,
-    url: SITE_URL,
-    description:
-      "Free browser-based PDF editor, video compressor, image optimizer, AI background remover, QR code generator, exam photo resizer, and GST invoice generator.",
-    inLanguage: "en-IN",
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-  };
-
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE_NAME,
-    url: SITE_URL,
-    email: CONTACT_EMAIL,
-    logo: `${SITE_URL}/icon.svg`,
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: CONTACT_EMAIL,
-      contactType: "customer support",
-      availableLanguage: ["en"],
-    },
-  };
 
   const itemListSchema = {
     "@context": "https://schema.org",

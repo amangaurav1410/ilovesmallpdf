@@ -24,11 +24,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "iLoveSmallPDF — Free Browser-Based PDF, Image & Invoice Tools",
+    default: "iLoveSmallPDF — Free Online PDF & File Tools, No Upload",
     template: "%s",
   },
   description:
-    "Edit, merge, split, and compress PDFs, convert images, remove backgrounds with browser AI, generate static QR codes, resize exam photos, and create GST invoices — privacy-focused in your browser.",
+    "iLoveSmallPDF is a free online PDF tools website at ilovesmallpdf.in: merge, compress, edit and convert PDFs in your browser — no upload, no sign-up.",
   applicationName: SITE_NAME,
   category: "Utilities",
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -42,16 +42,16 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "iLoveSmallPDF — Free Browser-Based PDF, Image & Invoice Tools",
+    title: "iLoveSmallPDF — Free Online PDF & File Tools, No Upload",
     description:
-      "All your PDF, image, QR, AI background removal, exam photo, and invoice tools running directly in your browser. Files processed in your browser, no login, no watermarks.",
+      "iLoveSmallPDF is a free online PDF and file tools website at ilovesmallpdf.in. Merge, compress, edit and convert files directly in your browser — no upload, no login, no watermarks.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "iLoveSmallPDF — Free Browser-Based Online Tools",
+    title: "iLoveSmallPDF — Free Online PDF & File Tools, No Upload",
     description:
-      "Process PDFs, images, QR codes, and GST invoices directly in your browser — no login, no watermarks.",
+      "iLoveSmallPDF is a free online PDF and file tools website at ilovesmallpdf.in. Process PDFs, images, QR codes, and GST invoices directly in your browser — no login, no watermarks.",
     images: [OG_IMAGE.url],
   },
   ...(GOOGLE_SITE_VERIFICATION

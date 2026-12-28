@@ -7,7 +7,7 @@ const LAST_MODIFIED = new Date("2026-12-28T00:00:00.000Z");
 const LEGAL = ["/about", "/privacy-policy", "/terms", "/contact", "/disclaimer", "/cookie-policy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [...ALL_SITEMAP_ROUTES, "/guides", ...GUIDES.map((g) => `/guides/${g.slug}`)];
+  const routes = [...ALL_SITEMAP_ROUTES, "/guides", "/faq", ...GUIDES.map((g) => `/guides/${g.slug}`)];
   return [...new Set(routes)].map((route) => {
     const isHome = route === "/";
     const isLegal = LEGAL.includes(route);
