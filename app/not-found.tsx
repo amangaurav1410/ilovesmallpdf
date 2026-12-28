@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page Not Found | iLoveSmallPDF",
+  description: "This page could not be found. Browse free browser-based PDF, image, QR, and invoice tools instead.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   const links = [
@@ -6,6 +13,7 @@ export default function NotFound() {
     { href: "/pdf-editor", label: "PDF Editor" },
     { href: "/merge-pdf", label: "Merge PDF" },
     { href: "/exam-photo-signature-resizer", label: "Exam Photo Resizer" },
+    { href: "/sign-pdf", label: "Sign PDF" },
     { href: "/guides", label: "Guides" },
   ];
   return (

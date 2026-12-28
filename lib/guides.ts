@@ -844,6 +844,56 @@ export const GUIDES: Guide[] = [
     ],
     related: ["ssc-photo-signature-size", "ibps-bank-exam-photo", "exam-photo-mistakes"],
   },
+  {
+    slug: "rotate-pdf-pages",
+    title: "Rotate PDF Pages: Fix Sideways Scans Before Uploading",
+    description: "Sideways or upside-down PDF pages fail form checks and print wrong. Rotate all pages or only selected pages, then verify before submitting.",
+    category: "PDF tasks", published: "2026-12-28", updated: "2026-12-28",
+    toolHref: "/rotate-pdf", toolLabel: "Rotate PDF Pages Online Free",
+    intro: [
+      "Phone scans and photographed documents often save landscape pages into a portrait PDF. The file looks fine in a reader that auto-rotates, then a form portal, printer, or checker displays it sideways. Fixing orientation in the file itself — rather than tilting your head in every viewer — takes under a minute.",
+      "This guide covers which angle to choose, how to rotate only the affected pages, and the checks to run before the corrected file goes to a portal or printer.",
+    ],
+    sections: [
+      { heading: "Which angle do you need?", paragraphs: ["Look at where the top of the page points. If the top points to the right, the page must turn 90 degrees counter-clockwise. If the top points to the left, turn it 90 degrees clockwise. A page that is simply upside down needs 180 degrees. When a mixed bundle has pages facing different ways, rotate in two passes with different page ranges rather than turning everything at once."], bullets: ["Top points right: 90° counter-clockwise", "Top points left: 90° clockwise", "Upside down: 180°", "Mixed directions: separate passes by page range"] },
+      { heading: "Rotate only the pages that need it", paragraphs: ["Certificate bundles commonly mix portrait forms with landscape marksheets and ID copies. Enter a range such as 1-3, 5 so correctly oriented pages stay untouched. Page numbers refer to position in the file, counting from 1 — check them in a reader first, especially after merging several documents."] },
+      { heading: "Rotation is not straightening", paragraphs: ["Rotating changes the orientation stored for the page; it does not deskew a crooked scan, crop white borders, or sharpen faint text. A page photographed at a slight angle stays slightly angled. For that, re-scan straight-on, or crop the margins so the content at least fills the page. Text and image quality are unchanged by rotation because nothing is re-rendered."] },
+      { heading: "Order of operations for a submission bundle", paragraphs: ["Merge the documents first, delete blank or duplicate pages, rotate anything sideways, crop heavy scan borders, then compress to the portal size limit and add page numbers last. Doing size and numbering last means both reflect the final document the checker will see."] },
+    ],
+    steps: ["Open the PDF and note which pages are sideways and which way their tops point.", "Add the PDF to the rotate tool and choose the angle.", "Enter a page range if only some pages need turning; leave blank for all.", "Download the corrected copy and page through it fully.", "Compress or number the final version only after orientation is right."],
+    checklist: ["Every page upright in a plain reader", "No page rotated twice by mistake", "Original kept until submission is accepted"],
+    faqs: [
+      { question: "Will rotating a PDF change its text or quality?", answer: "No. Rotation changes the orientation stored for each page. Selectable text stays selectable and images keep their resolution." },
+      { question: "My reader shows the page upright but the portal shows it sideways. Why?", answer: "Some readers auto-rotate for display without changing the file. Portals and printers usually honour the stored orientation, so fix it in the file with the rotate tool." },
+      { question: "Can I rotate a password-protected PDF?", answer: "Unlock it first with the password you are authorised to use, then rotate the unlocked copy." },
+    ],
+    related: ["merge-pdf-files", "compress-pdf-for-upload", "pdf-to-jpg"],
+  },
+  {
+    slug: "add-page-numbers-to-pdf",
+    title: "Add Page Numbers to a PDF: Assignments and Bundles",
+    description: "Number a report, assignment, or application bundle with position, format, start number, and skip-cover options — then check the sequence.",
+    category: "PDF tasks", published: "2026-12-28", updated: "2026-12-28",
+    toolHref: "/add-page-numbers-to-pdf", toolLabel: "Add Page Numbers to PDF",
+    intro: [
+      "Page numbers turn a stack of pages into a document someone can reference: an examiner citing page 14, a checker asking for the annexure on page 9, a reviewer commenting on a draft. Adding them is the last step of preparing a file, after merging, deleting, and rotating — because any later change shifts the sequence.",
+      "This guide covers position and format choices, cover pages, continuing numbering across files, and the final sequence check.",
+    ],
+    sections: [
+      { heading: "Choose position and format", paragraphs: ["Bottom centre is the safest default for assignments and reports. Bottom right suits documents that will be bound or flipped quickly. Top positions work when footers already carry other information. For format, a plain number is cleanest; 'Page N' reads formally; 'N / total' helps a checker confirm no page is missing from a bundle. Numbers sit in the margin in small grey type, so check pages with very tight margins or full-bleed scans before printing."], bullets: ["Bottom centre: assignments and reports", "N / total: bundles where completeness matters", "Avoid positions that collide with stamps or signatures"] },
+      { heading: "Cover pages and start numbers", paragraphs: ["Tick skip-first-page when page one is a title or cover sheet, so numbering begins on the first content page. Use a custom start number when this file continues an earlier document — a second annexure volume, for example — so references stay consistent across the set. Decide whether the cover counts in the total before choosing the N / total format, and keep the convention consistent across every file in the submission."] },
+      { heading: "Number last, after every other edit", paragraphs: ["Merging adds pages, deleting removes them, and splitting changes what 'page 9' means. Finish all structural edits first: merge in order, delete blanks and duplicates, rotate sideways pages, sign where needed, and only then add numbers. If a page changes afterwards, re-number from the unnumbered original rather than stamping a second set of numbers over the first."] },
+      { heading: "Check the sequence before submitting", paragraphs: ["Open the numbered file and verify the first numbered page, one page after any annexure break, and the last page. Confirm the total matches the page count the portal reports, and that no number sits on top of a signature, stamp, or QR code. Keep the unnumbered original until the submission is accepted."] },
+    ],
+    steps: ["Finish merging, deleting, rotating, and signing first.", "Add the final PDF to the page-numbers tool.", "Pick position and format; set skip-cover and start number if needed.", "Download and check first, middle, and last numbered pages.", "Compress to the upload limit only after numbering is final."],
+    checklist: ["Sequence has no gaps or duplicates", "Cover page handled as intended", "Numbers clear of stamps and signatures", "Unnumbered original kept"],
+    faqs: [
+      { question: "Can numbering start from a number other than 1?", answer: "Yes. Set the start number when the file continues an earlier document or annexure volume." },
+      { question: "Should the cover page be numbered?", answer: "Usually not. Skip the first page so numbering starts on the first content page, unless your institution's format says otherwise." },
+      { question: "Can I remove page numbers later?", answer: "Numbers are drawn onto the pages, so keep the unnumbered original. Re-number from that copy if the document changes." },
+    ],
+    related: ["merge-pdf-files", "compress-pdf-for-upload", "pdf-to-jpg"],
+  },
 ];
 
 export function getGuideBySlug(slug: string): Guide | undefined {

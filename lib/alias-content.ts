@@ -153,6 +153,18 @@ export const ALIAS_CONTENT: Record<string, ToolPageContent> = {
       { question: "Will the PDF make my photos sharper?", answer: "No. It packages the images you provide. Use the clearest originals and avoid screenshots of documents when a direct scan is available." },
       { question: "Can I make the PDF smaller afterwards?", answer: "Yes. If the combined file exceeds an upload limit, run it through the Compress PDF page and check readability again." },
     ],
+    sections: [
+      {
+        heading: "Photo to PDF for form and document uploads",
+        paragraphs: [
+          "Job, admission, and government forms often accept one PDF per document type but reject loose JPG photos. Photograph each page straight-on in even light, add the photos here in reading order, choose A4 so the portal previews predictably, and download a single PDF. If the combined file exceeds the size cap, compress it to the stated KB limit afterwards and check that stamps, signatures, and small print remain readable.",
+        ],
+      },
+    ],
+    nextSteps: [
+      { href: "/compress-pdf", label: "Compress the photo PDF to 100KB/200KB", description: "to fit the form's upload limit." },
+      { href: "/rotate-pdf", label: "Rotate a sideways document photo page", description: "before submitting the bundle." },
+    ],
     guideHref: "/guides/pdf-to-jpg",
     guideLabel: "PDF and image conversion guide",
   },
@@ -182,6 +194,18 @@ export const ALIAS_CONTENT: Record<string, ToolPageContent> = {
       { question: "What render scale do I need?", answer: "Use 1x for quick sharing, 2x for slides and documents, and 3x only when you need print-level detail." },
       { question: "Can I convert only one page?", answer: "Yes. Enter that page number in the range field instead of converting the entire PDF." },
       { question: "Will links and selectable text remain?", answer: "No. The output is a picture of each page, so keep the original PDF if links or text selection matter." },
+    ],
+    sections: [
+      {
+        heading: "PDF to JPG without losing quality",
+        paragraphs: [
+          "Quality is set by render scale, not by the PDF itself: 1x matches screen size, 2x doubles each dimension for slides and documents, and 3x suits print or cropping into a diagram. Higher scale means larger files, so convert only the pages you need and use PNG when the page is mostly text or line art, JPG when it is a photograph or scan. The original PDF remains the sharper, selectable-text copy — keep it as your record.",
+        ],
+      },
+    ],
+    nextSteps: [
+      { href: "/image-optimizer", label: "Compress the JPG to 20KB/50KB/100KB", description: "when an image upload field has a size cap." },
+      { href: "/background-remover", label: "Remove the background from a page image", description: "for product or portrait cut-outs." },
     ],
     guideHref: "/guides/pdf-to-jpg",
     guideLabel: "How to convert PDF pages to JPG",

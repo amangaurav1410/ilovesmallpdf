@@ -2,7 +2,7 @@
 
 **iLoveSmallPDF** (`https://ilovesmallpdf.in`) is an independent, browser-based web utility suite built with Next.js (App Router), TypeScript, and Tailwind CSS. Tools are designed to process files in the browser rather than uploading them to the site server, with **no login** and **no added watermarks**. The background remover may download AI model files on first use.
 
-## Included Tools (10 Primary + SEO Aliases)
+## Included Tools (18 Primary + SEO Aliases)
 
 1. **PDF Editor (`/pdf-editor`)** — Edit existing PDF text inline with a close font-family match, bold/italic weight, size, ink color & sampled background cover color (`pdfjs-dist` + `pdf-lib`), plus Find & Replace, page thumbnails, signatures, whiteout/redact, highlights, image stamps, resize handles, and page rotation.
 2. **Video Compressor (`/video-compressor`)** — Hardware-accelerated browser compression for MP4/WebM/MOV via Canvas, Web Audio, and `MediaRecorder` with WhatsApp (480p), Balanced (720p), HD (1080p), Ultra Compact (360p), custom bitrate/FPS, audio toggle, and clip trimming.
@@ -14,6 +14,14 @@
 8. **Invoice Generator (`/invoice-generator`)** — GST-ready A4 invoices with 5 accent themes, logo & authorized signature upload, HSN/SAC column toggle, CGST/SGST split, status badges, `localStorage` auto-save, `html2canvas-pro` + `jspdf` export, and `@media print` styling.
 9. **PDF to Word (`/pdf-to-word`)** — Browser-side PDF text extraction to an editable DOCX (paragraph/heading reconstruction); scanned PDFs without a text layer need OCR and show an honest error.
 10. **UPI QR Code Generator (`/upi-qr-code-generator`)** — Dedicated shop page for UPI payment QR codes with PAY WITH UPI frame, fixed/open amount guidance, print/poster use, and safety FAQs.
+11. **Rotate PDF (`/rotate-pdf`)** — Rotate all or selected pages 90°/180° to fix sideways scans.
+12. **Add Page Numbers (`/add-page-numbers-to-pdf`)** — Position/format/start/skip-cover page numbering.
+13. **Watermark PDF (`/watermark-pdf`)** — Diagonal DRAFT/CONFIDENTIAL text watermark with opacity/size.
+14. **Delete PDF Pages (`/delete-pdf-pages`)** — Remove pages by number/range (keeps at least one page).
+15. **Crop PDF (`/crop-pdf`)** — Trim scan margins 5%–30% via crop box (hides, does not securely delete, cropped-out content).
+16. **PDF to Text (`/pdf-to-text`)** — Extract selectable text to editable preview, copy, or .txt download; scans need OCR.
+17. **Image Converter (`/image-converter`)** — JPG/PNG/WebP conversion, batch + ZIP.
+18. **Sign PDF (`/sign-pdf`)** — Dedicated signing page reusing the editor signature pen (visible signature, not a DSC digital signature).
 
 ## Development
 

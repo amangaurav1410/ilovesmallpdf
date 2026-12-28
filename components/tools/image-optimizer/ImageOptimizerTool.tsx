@@ -689,7 +689,7 @@ export function ImageOptimizerTool({
                         className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={r.url}
                             alt={r.name}
                             className="h-12 w-12 shrink-0 rounded-lg border border-[#E2E8F0] object-cover checkerboard-bg"
@@ -926,14 +926,14 @@ export function ImageOptimizerTool({
 
                 <div className="rounded-2xl border border-[#E2E8F0] checkerboard-bg p-6 flex flex-col items-center justify-center min-h-[280px]">
                   {outUrl ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={outUrl}
                       alt="Exam photo output"
                       className="max-h-[380px] max-w-full object-contain rounded-lg shadow-md bg-white"
                     />
                   ) : (
                     origUrl && (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={origUrl}
                         alt="Original preview"
                         className="max-h-[380px] max-w-full object-contain rounded-lg"

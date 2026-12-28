@@ -16,7 +16,7 @@ const PdfEditorTool = dynamic(
   }
 );
 
-export function PdfEditorLoader() {
-  return <PdfEditorTool />;
+export function PdfEditorLoader({ variant }: { variant?: "sign" } = {}) {
+  return <PdfEditorTool initialTool={variant === "sign" ? "draw" : "edit-text"} />;
 }
 

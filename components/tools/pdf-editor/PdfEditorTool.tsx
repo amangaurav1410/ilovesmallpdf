@@ -439,7 +439,7 @@ function hitTest(a: Annotation, px: number, py: number): boolean {
   return px >= b.x - pad && px <= b.x + b.w + pad && py >= b.y - pad && py <= b.y + b.h + pad;
 }
 
-export function PdfEditorTool() {
+export function PdfEditorTool({ initialTool = "edit-text" }: { initialTool?: EditorTool } = {}) {
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState(0);
   const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
@@ -453,7 +453,7 @@ export function PdfEditorTool() {
   const [showThumbs, setShowThumbs] = useState(true);
   const [showTextHints, setShowTextHints] = useState(true);
 
-  const [tool, setTool] = useState<EditorTool>("edit-text");
+  const [tool, setTool] = useState<EditorTool>(initialTool);
   const [textColor, setTextColor] = useState("#0F172A");
   const [fontSize, setFontSize] = useState(15);
   const [fontFamily, setFontFamily] = useState<FontFamilyKey>("sans");
@@ -1825,7 +1825,7 @@ export function PdfEditorTool() {
                   }`}
                 >
                   {thumbnails[pg] ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={thumbnails[pg]}
                       alt={`Page ${pg}`}
                       className="w-full rounded border border-[#E2E8F0] bg-white"
@@ -2154,7 +2154,7 @@ export function PdfEditorTool() {
                           height: `${ann.h * 100}%`,
                         }}
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={ann.dataUrl}
                           alt="Stamped signature or image"
                           draggable={false}

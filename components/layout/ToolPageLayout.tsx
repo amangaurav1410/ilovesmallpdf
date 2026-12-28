@@ -74,6 +74,23 @@ const DEFAULT_LIMITATIONS: Record<string, string[]> = {
     "Never enter a UPI PIN to receive money, and check printed codes regularly for replacement stickers.",
     "A centre logo reduces scannability, so keep strong contrast and test at the final print size.",
   ],
+  "rotate-pdf": [
+    "Password-protected PDFs must be unlocked before rotating.",
+    "Rotation changes page orientation, not content; a crooked scan stays crooked within the page.",
+  ],
+  "add-page-numbers-to-pdf": [
+    "Numbers sit in the page margin; pages with very tight margins should be checked before printing.",
+    "Password-protected PDFs must be unlocked first. Keep the unnumbered original.",
+  ],
+  "watermark-pdf": [
+    "A visible watermark marks status and discourages reuse; it is not copy protection and may be removable with PDF software.",
+    "Keep the unwatermarked original separately; this tool does not remove watermarks.",
+  ],
+  "delete-pdf-pages": ["Deleting removes whole pages; sensitive text on pages you keep is still in the file.", "Password-protected PDFs must be unlocked first. Keep the original as a backup."],
+  "crop-pdf": ["Cropping hides margins outside the visible page area; it does not securely delete that content.", "Check stamps, signatures, and page numbers near edges before submitting a cropped copy."],
+  "pdf-to-text": ["Scanned or image-only PDFs have no selectable text and need OCR elsewhere; this tool does not run OCR.", "Tables, columns, headers, and footers may arrive out of order. Check the preview before copying."],
+  "image-converter": ["Supported inputs are JPG, PNG, and WebP. HEIC photos should be converted on the phone first.", "PNG to JPG removes transparency (it becomes white) and JPG quality settings are lossy."],
+  "sign-pdf": ["This places a visible signature drawing on the page; it is not a certificate-based digital signature (DSC).", "Confirm the counterparty accepts a drawn signature for regulated or high-value documents.", "Password-protected PDFs may not open. Keep the unsigned original."],
   "invoice-generator": [
     "This is a formatting tool, not tax advice. Check GST rates, place-of-supply rules, and invoice requirements for your situation.",
     "Drafts are stored only in this browser; clearing site data removes them.",
@@ -116,6 +133,23 @@ const DEFAULT_GUIDE_LINKS: Record<string, { href: string; label: string }[]> = {
   "upi-qr-code-generator": [
     { href: "/guides/upi-qr-safety", label: "UPI QR codes for shops: create, test, and share them safely" },
   ],
+  "rotate-pdf": [
+    { href: "/guides/merge-pdf-files", label: "Merge PDF files in the right order for forms and email" },
+  ],
+  "add-page-numbers-to-pdf": [
+    { href: "/guides/merge-pdf-files", label: "Merge first, then number the bundle in sequence" },
+  ],
+  "watermark-pdf": [
+    { href: "/guides/compress-pdf-for-upload", label: "Compress the stamped PDF for an upload limit" },
+  ],
+  "delete-pdf-pages": [{ href: "/guides/merge-pdf-files", label: "Merge the cleaned pages into one bundle in order" }],
+  "crop-pdf": [{ href: "/guides/compress-pdf-for-upload", label: "Crop first, then compress for an upload limit" }],
+  "pdf-to-text": [{ href: "/guides/merge-pdf-files", label: "Combine source PDFs before extracting their text" }],
+  "image-converter": [
+    { href: "/guides/exam-photo-mistakes", label: "Exam photo mistakes: wrong format and wrong KB size" },
+    { href: "/guides/resize-signature-under-kb", label: "Resize a signature under a KB limit after converting to JPG" },
+  ],
+  "sign-pdf": [{ href: "/guides/compress-pdf-for-upload", label: "Compress the signed PDF for a portal size limit" }],
 };
 
 export function ToolPageLayout({
