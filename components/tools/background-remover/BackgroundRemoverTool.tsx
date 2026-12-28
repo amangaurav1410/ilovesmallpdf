@@ -281,7 +281,7 @@ export function BackgroundRemoverTool() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               <div className="lg:col-span-7 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 flex items-center justify-center min-h-[280px]">
                 {originalUrl && (
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={originalUrl}
                     alt="Uploaded preview"
                     className="max-h-[420px] max-w-full object-contain rounded-xl shadow-sm"
@@ -374,7 +374,7 @@ export function BackgroundRemoverTool() {
                   }`}
                   style={{ background: previewBgCss, minHeight: 300 }}
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={resultUrl}
                     alt="Background removed result"
                     className="block w-full max-h-[520px] object-contain mx-auto pointer-events-none"
@@ -384,7 +384,7 @@ export function BackgroundRemoverTool() {
                     style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                   >
                     <div className="h-full w-full bg-[#F8FAFC] flex items-center justify-center">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={originalUrl}
                         alt="Original before removal"
                         className="block w-full max-h-[520px] object-contain mx-auto"

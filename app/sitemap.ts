@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/seo";
 import { ALL_SITEMAP_ROUTES } from "@/lib/tools";
 import { GUIDES } from "@/lib/guides";
 
-const LAST_MODIFIED = new Date("2026-12-27T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-28T00:00:00.000Z");
 const LEGAL = ["/about", "/privacy-policy", "/terms", "/contact", "/disclaimer", "/cookie-policy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {

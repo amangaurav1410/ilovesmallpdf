@@ -455,7 +455,7 @@ export function PdfImageConverterTool({
                     className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden flex flex-col"
                   >
                     <div className="relative aspect-[3/4] bg-[#F1F5F9] flex items-center justify-center p-2">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={item.previewUrl}
                         alt={item.name}
                         className="max-h-full max-w-full object-contain rounded"
@@ -666,7 +666,7 @@ export function PdfImageConverterTool({
                         className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden"
                       >
                         <div className="aspect-[3/4] bg-[#F1F5F9] flex items-center justify-center p-2">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={p.url}
                             alt={`Page ${p.pageNumber}`}
                             className="max-h-full max-w-full object-contain rounded shadow-sm bg-white"

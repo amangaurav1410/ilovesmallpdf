@@ -554,7 +554,7 @@ export function MergeSplitCompressTool({
                     <div className="flex items-center gap-3 min-w-0">
                       <GripVertical className="h-4 w-4 text-[#94A3B8] shrink-0 cursor-grab" />
                       {item.thumbnailUrl ? (
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={item.thumbnailUrl}
                           alt={`Preview of ${item.name}`}
                           className="h-12 w-9 shrink-0 rounded-md border border-[#CBD5E1] object-cover bg-white shadow-sm"
