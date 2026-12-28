@@ -211,6 +211,16 @@ export function Navbar() {
             >
               Guides
             </Link>
+            <Link
+              href="/faq"
+              className={`rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                pathname === "/faq"
+                  ? "bg-[#EFF6FF] text-[#2563EB] font-semibold"
+                  : "text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+              }`}
+            >
+              FAQ
+            </Link>
         </nav>
 
         {/* Right trust pill */}
@@ -277,6 +287,9 @@ export function Navbar() {
             </Link>
             <Link href="/about" onClick={closeMenus} className="inline-flex min-h-10 items-center hover:text-[#2563EB]">
               About
+            </Link>
+            <Link href="/faq" onClick={closeMenus} className="inline-flex min-h-10 items-center hover:text-[#2563EB]">
+              FAQ
             </Link>
             <Link href="/privacy-policy" onClick={closeMenus} className="inline-flex min-h-10 items-center hover:text-[#2563EB]">
               Privacy Policy

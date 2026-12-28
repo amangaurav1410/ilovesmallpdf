@@ -1,0 +1,69 @@
+# iLoveSmallPDF
+
+> iLoveSmallPDF is a free online PDF and file tools website at ilovesmallpdf.in that lets you merge, compress, edit, split, rotate, sign and convert PDFs, compress videos and images, resize exam photos and signatures to exact KB limits, remove image backgrounds, generate QR codes and create GST invoices — directly in your browser, without uploading your files or creating an account.
+
+iLoveSmallPDF is an independent website launched in December 2026. It is not affiliated with, sponsored by, or endorsed by iLovePDF or Smallpdf. Tools are designed to process files in the user's browser rather than uploading them to a server; the AI background remover may download model files on first use, and analytics loads only with optional-cookie consent. Contact: ilovesmallpdfs@gmail.com
+
+## About and help
+
+- [About iLoveSmallPDF](https://ilovesmallpdf.in/about): What the service is, who it is for, how browser-based processing works, and operator/contact details.
+- [FAQ](https://ilovesmallpdf.in/faq): Answers about free use, privacy and file handling, formats, limits, exam photo sizes, GST invoices, and UPI QR codes.
+- [Guides](https://ilovesmallpdf.in/guides): Dated practical guides for exam photos, PDF size limits, GST invoices, WhatsApp video, and UPI QR safety.
+- [Contact](https://ilovesmallpdf.in/contact): Corrections, bug reports, and business enquiries.
+
+## PDF tools
+
+- [PDF Editor](https://ilovesmallpdf.in/pdf-editor): Edit existing text in a PDF with a close font match.
+- [Merge PDF](https://ilovesmallpdf.in/merge-pdf): Combine multiple PDFs into one, in your browser.
+- [Split PDF](https://ilovesmallpdf.in/split-pdf): Split PDF pages and export them.
+- [Compress PDF](https://ilovesmallpdf.in/compress-pdf): Compress a PDF to a 100KB/200KB or custom target size.
+- [Merge, Split & Compress PDF](https://ilovesmallpdf.in/merge-split-compress-pdf): Combined PDF workspace.
+- [Rotate PDF](https://ilovesmallpdf.in/rotate-pdf): Rotate sideways PDF pages upright.
+- [Crop PDF](https://ilovesmallpdf.in/crop-pdf): Crop PDF page margins.
+- [Delete PDF Pages](https://ilovesmallpdf.in/delete-pdf-pages): Remove unwanted pages from a PDF.
+- [Add Page Numbers](https://ilovesmallpdf.in/add-page-numbers-to-pdf): Number PDF pages for assignments and bundles.
+- [Watermark PDF](https://ilovesmallpdf.in/watermark-pdf): Add a text watermark such as DRAFT or CONFIDENTIAL.
+- [Sign PDF](https://ilovesmallpdf.in/sign-pdf): Draw a signature and place it on a PDF.
+- [PDF to Word](https://ilovesmallpdf.in/pdf-to-word): Convert a text-based PDF to an editable DOCX in the browser (no OCR for scanned PDFs).
+- [PDF to Text](https://ilovesmallpdf.in/pdf-to-text): Extract the text layer from a PDF.
+- [PDF to JPG](https://ilovesmallpdf.in/pdf-to-jpg): Convert PDF pages to JPG/PNG images.
+- [Images to PDF](https://ilovesmallpdf.in/images-to-pdf): Combine JPG/PNG/WebP images into one PDF.
+- [PDF ↔ Image Converter](https://ilovesmallpdf.in/pdf-image-converter): Convert between PDF and images.
+
+## Image, video and exam tools
+
+- [Exam Photo & Signature Resizer](https://ilovesmallpdf.in/exam-photo-signature-resizer): Resize exam photos and signatures to exact KB limits for SSC, UPSC, IBPS, NEET, and JEE forms, with name/date stamp.
+- [Image Optimizer](https://ilovesmallpdf.in/image-optimizer): Compress images to 20KB/50KB/100KB targets.
+- [Image Converter](https://ilovesmallpdf.in/image-converter): Convert between JPG, PNG, and WebP.
+- [AI Background Remover](https://ilovesmallpdf.in/background-remover): Remove a photo background in the browser.
+- [Video Compressor](https://ilovesmallpdf.in/video-compressor): Compress MP4/MOV/WebM video, including a WhatsApp-friendly preset, on your device.
+
+## Business tools
+
+- [UPI QR Code Generator](https://ilovesmallpdf.in/upi-qr-code-generator): Create a static scan-and-pay UPI QR code for a shop counter, with fixed or open amount.
+- [QR Code Generator](https://ilovesmallpdf.in/qr-code-generator): Create static QR codes for UPI, WhatsApp, Wi-Fi, websites, and contact cards.
+- [GST Invoice Generator](https://ilovesmallpdf.in/invoice-generator): Create GST invoices with HSN/SAC and CGST/SGST or IGST, exported as A4 PDF.
+
+## Guides
+
+- [SSC Signature Size 10KB–20KB](https://ilovesmallpdf.in/guides/ssc-photo-signature-size)
+- [UPSC Photo & Signature Size](https://ilovesmallpdf.in/guides/upsc-photo-size)
+- [IBPS Photo & Signature Checklist](https://ilovesmallpdf.in/guides/ibps-bank-exam-photo)
+- [NEET & JEE Photo and Signature Size](https://ilovesmallpdf.in/guides/neet-jee-photo-signature-size)
+- [Resize a Signature Under a KB Limit](https://ilovesmallpdf.in/guides/resize-signature-under-kb)
+- [Exam Photo Mistakes](https://ilovesmallpdf.in/guides/exam-photo-mistakes)
+- [Compress PDF to 100KB/200KB for Upload](https://ilovesmallpdf.in/guides/compress-pdf-for-upload)
+- [Merge PDF Files in the Right Order](https://ilovesmallpdf.in/guides/merge-pdf-files)
+- [PDF to JPG Guide](https://ilovesmallpdf.in/guides/pdf-to-jpg)
+- [Rotate PDF Pages Guide](https://ilovesmallpdf.in/guides/rotate-pdf-pages)
+- [Add Page Numbers Guide](https://ilovesmallpdf.in/guides/add-page-numbers-to-pdf)
+- [Compress Video for WhatsApp](https://ilovesmallpdf.in/guides/compress-video-for-whatsapp)
+- [GST Invoice Basics](https://ilovesmallpdf.in/guides/gst-invoice-basics)
+- [UPI QR Safety](https://ilovesmallpdf.in/guides/upi-qr-safety)
+
+## Legal
+
+- [Privacy Policy](https://ilovesmallpdf.in/privacy-policy)
+- [Terms](https://ilovesmallpdf.in/terms)
+- [Disclaimer](https://ilovesmallpdf.in/disclaimer): Non-affiliation with iLovePDF and Smallpdf.
+- [Cookie Policy](https://ilovesmallpdf.in/cookie-policy)

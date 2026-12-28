@@ -1,22 +1,53 @@
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
 import { LegalPage, LegalSection } from "@/components/layout/LegalPage";
+import { SiteEntityJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
   title: "About iLoveSmallPDF — Independent Browser-Based Tools",
   description:
-    "About iLoveSmallPDF, an independent website offering browser-based PDF, video, image, QR code, exam photo, and GST invoice tools.",
+    "What iLoveSmallPDF is: a free online PDF tools website at ilovesmallpdf.in for merging, compressing and editing files in your browser, no upload.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
-    <LegalPage
+    <>
+      <SiteEntityJsonLd />
+      <LegalPage
       path="/about"
       eyebrow="Independent project • Launched December 2026"
       title="About iLoveSmallPDF"
-      intro="iLoveSmallPDF is an independent website for everyday document tasks: editing and organising PDFs, compressing videos, resizing exam photos, removing image backgrounds, creating QR codes, and preparing GST invoices. It launched in December 2026 with a simple aim — make common file tasks available in the browser without requiring an account."
+      intro="iLoveSmallPDF is a free online PDF and file tools website at ilovesmallpdf.in that lets you merge, compress, edit, split, rotate, sign and convert PDFs, compress videos and images, resize exam photos and signatures to exact KB limits, remove image backgrounds, generate QR codes and create GST invoices — directly in your browser, without uploading your files or creating an account. It launched in December 2026."
     >
+      <LegalSection title="What iLoveSmallPDF is">
+        <p>
+          iLoveSmallPDF (ilovesmallpdf.in) is one combined service: a single website
+          offering free browser-based tools for PDFs, videos, images, QR codes and GST
+          invoices, plus dated guides that explain the surrounding tasks. Its PDF tools
+          cover editing existing text, merging, splitting, compressing to exact KB
+          targets, rotating, cropping, deleting pages, page numbers, watermarks,
+          signing, and converting between PDF, Word, text and images. Its other tools
+          compress videos for WhatsApp, resize exam photos and signatures for SSC, UPSC,
+          IBPS, NEET and JEE forms, remove photo backgrounds, convert and compress
+          images, generate UPI and other QR codes, and create GST invoices.
+        </p>
+        <p>
+          The tools are free, need no account, and add no watermark to exports. They are
+          designed to process files on the user&apos;s own device rather than uploading
+          them to our server.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="What iLoveSmallPDF is not">
+        <p>
+          iLoveSmallPDF is an independent website. It is not affiliated with, sponsored
+          by, or endorsed by iLovePDF or Smallpdf, and it is not a copy of either
+          service; those names and services belong to their respective owners. See the{" "}
+          <Link href="/disclaimer" className="font-semibold text-[#2563EB] underline">Disclaimer</Link>{" "}
+          for the full non-affiliation statement.
+        </p>
+      </LegalSection>
       <LegalSection title="Why browser-based tools?">
         <p>
           Many online utilities ask users to upload identity documents, contracts, bank
@@ -76,6 +107,7 @@ export default function AboutPage() {
           spot an error, tell us which page and what changed so it can be corrected.
         </p>
       </LegalSection>
-    </LegalPage>
+      </LegalPage>
+    </>
   );
 }

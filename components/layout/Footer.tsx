@@ -109,6 +109,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/faq" className="inline-flex min-h-8 items-center hover:text-[#2563EB] transition-colors">
+                  FAQ
+                </Link>
+              </li>
+              <li>
                 <Link href="/disclaimer" className="inline-flex min-h-8 items-center hover:text-[#2563EB] transition-colors">
                   Disclaimer
                 </Link>

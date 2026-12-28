@@ -4,6 +4,13 @@ export const SITE_URL = "https://ilovesmallpdf.in";
 export const SITE_NAME = "iLoveSmallPDF";
 export const SITE_TAGLINE = "Free Browser-Based PDF, Image & Invoice Tools";
 export const SITE_LOCALE = "en_IN";
+/** Canonical one-sentence definition of the service, reused in visible copy,
+ * metadata, structured data, and llms.txt so search/AI systems get one
+ * consistent entity description. */
+export const SITE_DEFINITION =
+  "iLoveSmallPDF is a free online PDF and file tools website at ilovesmallpdf.in that lets you merge, compress, edit, split, rotate, sign and convert PDFs, compress videos and images, resize exam photos and signatures to exact KB limits, remove image backgrounds, generate QR codes and create GST invoices — directly in your browser, without uploading your files or creating an account.";
+export const SITE_ALTERNATE_NAMES = ["ilovesmallpdf.in", "ilovesmallpdf"];
+export const SITE_GITHUB_URL = "https://github.com/amangaurav1410/ilovesmallpdf";
 export const OG_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
