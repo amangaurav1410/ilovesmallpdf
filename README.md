@@ -2,7 +2,7 @@
 
 **iLoveSmallPDF** (`https://ilovesmallpdf.in`) is an independent, browser-based web utility suite built with Next.js (App Router), TypeScript, and Tailwind CSS. Tools are designed to process files in the browser rather than uploading them to the site server, with **no login** and **no added watermarks**. The background remover may download AI model files on first use.
 
-## Included Tools (18 Primary + SEO Aliases)
+## Included Tools (21 Primary + SEO Aliases)
 
 1. **PDF Editor (`/pdf-editor`)** — Edit existing PDF text inline with a close font-family match, bold/italic weight, size, ink color & sampled background cover color (`pdfjs-dist` + `pdf-lib`), plus Find & Replace, page thumbnails, signatures, whiteout/redact, highlights, image stamps, resize handles, and page rotation.
 2. **Video Compressor (`/video-compressor`)** — Hardware-accelerated browser compression for MP4/WebM/MOV via Canvas, Web Audio, and `MediaRecorder` with WhatsApp (480p), Balanced (720p), HD (1080p), Ultra Compact (360p), custom bitrate/FPS, audio toggle, and clip trimming.
@@ -22,6 +22,9 @@
 16. **PDF to Text (`/pdf-to-text`)** — Extract selectable text to editable preview, copy, or .txt download; scans need OCR.
 17. **Image Converter (`/image-converter`)** — JPG/PNG/WebP conversion, batch + ZIP.
 18. **Sign PDF (`/sign-pdf`)** — Dedicated signing page reusing the editor signature pen (visible signature, not a DSC digital signature).
+19. **Protect PDF (`/protect-pdf`)** — AES-256 password encryption in the browser (`@cantoo/pdf-lib`, dynamically imported).
+20. **Unlock PDF (`/unlock-pdf`)** — Remove a known PDF password; not a password cracker/recovery tool.
+21. **Fill PDF Form (`/fill-pdf-form`)** — Fill AcroForm fields (text/checkbox/radio/dropdown) with flatten option.
 
 ## Development
 

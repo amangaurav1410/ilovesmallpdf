@@ -24,6 +24,9 @@ iLoveSmallPDF is an independent website launched in December 2026. It is not aff
 - [Add Page Numbers](https://ilovesmallpdf.in/add-page-numbers-to-pdf): Number PDF pages for assignments and bundles.
 - [Watermark PDF](https://ilovesmallpdf.in/watermark-pdf): Add a text watermark such as DRAFT or CONFIDENTIAL.
 - [Sign PDF](https://ilovesmallpdf.in/sign-pdf): Draw a signature and place it on a PDF.
+- [Protect PDF](https://ilovesmallpdf.in/protect-pdf): Add an AES-256 password to a PDF in the browser.
+- [Unlock PDF](https://ilovesmallpdf.in/unlock-pdf): Remove a PDF password the user knows (not a password cracker).
+- [Fill PDF Form](https://ilovesmallpdf.in/fill-pdf-form): Fill fillable PDF form fields and flatten for submission.
 - [PDF to Word](https://ilovesmallpdf.in/pdf-to-word): Convert a text-based PDF to an editable DOCX in the browser (no OCR for scanned PDFs).
 - [PDF to Text](https://ilovesmallpdf.in/pdf-to-text): Extract the text layer from a PDF.
 - [PDF to JPG](https://ilovesmallpdf.in/pdf-to-jpg): Convert PDF pages to JPG/PNG images.
