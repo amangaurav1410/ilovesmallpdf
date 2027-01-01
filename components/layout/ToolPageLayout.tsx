@@ -65,7 +65,7 @@ const DEFAULT_LIMITATIONS: Record<string, string[]> = {
     "Supported inputs are JPG, PNG, and WebP.",
   ],
   "pdf-to-word": [
-    "Scanned or image-only PDFs have no selectable text and need OCR elsewhere; this tool does not run OCR.",
+    "Scanned or image-only PDFs have no selectable text; run them through OCR PDF first and proofread the recognised text.",
     "Tables, columns, headers, and exact spacing may differ from the original layout. Check the DOCX before sharing.",
     "Password-protected PDFs may not open. Keep the original PDF as the record copy.",
   ],
@@ -88,7 +88,14 @@ const DEFAULT_LIMITATIONS: Record<string, string[]> = {
   ],
   "delete-pdf-pages": ["Deleting removes whole pages; sensitive text on pages you keep is still in the file.", "Password-protected PDFs must be unlocked first. Keep the original as a backup."],
   "crop-pdf": ["Cropping hides margins outside the visible page area; it does not securely delete that content.", "Check stamps, signatures, and page numbers near edges before submitting a cropped copy."],
-  "pdf-to-text": ["Scanned or image-only PDFs have no selectable text and need OCR elsewhere; this tool does not run OCR.", "Tables, columns, headers, and footers may arrive out of order. Check the preview before copying."],
+  "pdf-to-text": ["Scanned or image-only PDFs have no selectable text; run them through OCR PDF first and proofread the recognised text.", "Tables, columns, headers, and footers may arrive out of order. Check the preview before copying."],
+  "ocr-pdf": [
+    "OCR is best-effort: clear printed pages recognise well, but handwriting, faint or skewed scans, tables, stamps, and small print often contain errors. Proofread names, numbers, and dates against the original.",
+    "Hindi (Devanagari) recognition is more error-prone than English, especially conjunct characters and low-resolution scans.",
+    "Output is editable plain text (.txt), not a searchable PDF, and layout/formatting is not preserved.",
+    "First use downloads the OCR engine and language data (a few MB) to your browser; your document is not uploaded. Runs are limited to 20 pages and 50 MB because recognition uses your device.",
+    "Password-protected PDFs must be unlocked first. Keep the original scan as the record copy.",
+  ],
   "image-converter": ["Supported inputs are JPG, PNG, and WebP. HEIC photos should be converted on the phone first.", "PNG to JPG removes transparency (it becomes white) and JPG quality settings are lossy."],
   "sign-pdf": ["This places a visible signature drawing on the page; it is not a certificate-based digital signature (DSC).", "Confirm the counterparty accepts a drawn signature for regulated or high-value documents.", "Password-protected PDFs may not open. Keep the unsigned original."],
   "invoice-generator": [
@@ -145,6 +152,7 @@ const DEFAULT_GUIDE_LINKS: Record<string, { href: string; label: string }[]> = {
   "delete-pdf-pages": [{ href: "/guides/merge-pdf-files", label: "Merge the cleaned pages into one bundle in order" }],
   "crop-pdf": [{ href: "/guides/compress-pdf-for-upload", label: "Crop first, then compress for an upload limit" }],
   "pdf-to-text": [{ href: "/guides/merge-pdf-files", label: "Combine source PDFs before extracting their text" }],
+  "ocr-pdf": [{ href: "/guides/compress-pdf-for-upload", label: "Compress the original scan for an upload limit after OCR" }],
   "image-converter": [
     { href: "/guides/exam-photo-mistakes", label: "Exam photo mistakes: wrong format and wrong KB size" },
     { href: "/guides/resize-signature-under-kb", label: "Resize a signature under a KB limit after converting to JPG" },

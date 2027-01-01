@@ -197,7 +197,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Can I edit a scanned PDF?",
         answer:
-          "A scan has no selectable text, so existing words cannot be edited in place. You can still whiteout an area and add corrected text over it, sign, and stamp. Turning the scan into editable text needs OCR, which this editor does not run.",
+          "A scan has no selectable text, so existing words cannot be edited in place. You can still whiteout an area and add corrected text over it, sign, and stamp. To turn the scan's words into editable text, use the OCR PDF tool (English and Hindi) and proofread the result.",
       },
       {
         question: "Are exported PDFs watermark-free?",
@@ -978,7 +978,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Can it convert a scanned PDF to Word?",
         answer:
-          "Not directly. A scan is a picture of text with no selectable text layer, so conversion needs OCR (optical character recognition), which this tool does not run. It will tell you when a PDF has no extractable text instead of giving you an empty document.",
+          "Not directly. A scan is a picture of text with no selectable text layer, so it needs OCR (optical character recognition) first — use the OCR PDF tool to get editable English or Hindi text, then paste it into a document. This converter tells you when a PDF has no extractable text instead of giving you an empty document.",
       },
       {
         question: "Are images and tables kept?",
@@ -1300,17 +1300,18 @@ export const TOOLS: ToolDefinition[] = [
       { title: "Copy or download", description: "Copy the text to paste elsewhere, or download it as a .txt file for notes and records." },
     ],
     faqs: [
-      { question: "Can it extract text from a scanned PDF?", answer: "No. A scan is a picture of a page with no text layer, so extraction needs OCR, which this tool does not run. It tells you clearly instead of returning an empty file." },
+      { question: "Can it extract text from a scanned PDF?", answer: "Not directly. A scan is a picture of a page with no text layer, so it needs OCR first — use the OCR PDF tool, which recognises English and Hindi text from scans in your browser. This extractor tells you clearly instead of returning an empty file." },
       { question: "Will tables and columns keep their layout?", answer: "Plain text has no columns or table borders. Rows usually arrive as lines of text in reading order, but complex layouts need checking. For an editable document with headings and bold, use PDF to Word instead." },
       { question: "Why is some text out of order?", answer: "PDFs store text in drawing order, not always reading order — headers, footers, and side notes can land in unexpected places. The editable preview lets you fix the order before copying." },
       { question: "Is my PDF uploaded?", answer: "No. Extraction runs in your browser, which suits circulars, contracts, and personal documents." },
     ],
-    sections: [{ heading: "PDF to text vs PDF to Word: which do you need?", paragraphs: ["Choose plain text when you want the words for a message, notes, a spreadsheet paste, or searching across documents — it is the lightest, most portable output. Choose PDF to Word when the result must remain a document with headings, bold text, and page breaks that someone will edit and send back. Both need a selectable text layer; neither reads scans without OCR."] }],
+    sections: [{ heading: "PDF to text vs PDF to Word: which do you need?", paragraphs: ["Choose plain text when you want the words for a message, notes, a spreadsheet paste, or searching across documents — it is the lightest, most portable output. Choose PDF to Word when the result must remain a document with headings, bold text, and page breaks that someone will edit and send back. Both need a selectable text layer; for a scan with no text layer, run OCR PDF first and proofread the recognised text."] }],
     nextSteps: [
+      { href: "/ocr-pdf", label: "OCR a scanned PDF instead", description: "English and Hindi recognition for scans and page photos." },
       { href: "/pdf-to-word", label: "Convert to editable Word instead", description: "when headings and formatting should carry over." },
       { href: "/pdf-editor", label: "Edit the PDF text in place", description: "for small corrections without converting." },
     ],
-    relatedIds: ["pdf-to-word", "pdf-editor", "pdf-image-converter"],
+    relatedIds: ["ocr-pdf", "pdf-to-word", "pdf-editor"],
   },
   {
     id: "image-converter",
@@ -1481,6 +1482,42 @@ export const TOOLS: ToolDefinition[] = [
     ],
     relatedIds: ["sign-pdf", "pdf-editor", "protect-pdf"],
   },
+  {
+    id: "ocr-pdf",
+    name: "OCR PDF — Scanned PDF to Text",
+    shortName: "OCR PDF",
+    href: "/ocr-pdf",
+    category: "pdf", categoryLabel: "PDF Tools", icon: "file-pen",
+    tagline: "Turn a scanned PDF or photo of a page into editable text — English and Hindi OCR in your browser, no upload.",
+    seoIntro: "Convert a scanned PDF, a photo of a printed page, or a JPG/PNG image into editable text with OCR (optical character recognition) that runs in your browser. Choose English, Hindi (Devanagari), or both for mixed pages, pick the pages you need, and copy the recognised text or download it as a .txt file. Your document is never uploaded: on first use your browser downloads the OCR engine and language data (a few MB) and caches the language data, then recognition happens on your device. OCR is a best-effort reading of a picture, not an exact copy — clear, straight, printed pages recognise well, while faint scans, handwriting, tables, and stamps often contain errors, so proofread the result before using it.",
+    highlights: ["English, Hindi, or mixed English + Hindi OCR", "Scanned PDFs and JPG/PNG/WebP images", "Page-range selection, editable result, .txt download", "No upload — document stays on your device"],
+    metaTitle: "OCR PDF Online Free — Scanned PDF to Text | iLoveSmallPDF",
+    metaDescription: "OCR a scanned PDF or image to editable text in English or Hindi, free in your browser. No upload; proofread the result.",
+    keywords: ["ocr pdf online free","scanned pdf to text","ocr hindi pdf to text","image to text hindi english","convert scanned pdf to text no upload"],
+    badge: "New",
+    howToTitle: "How to OCR a Scanned PDF or Image",
+    howToSteps: [
+      { title: "Add the scan or image", description: "Drop a scanned PDF, a photo of a printed page, or a JPG/PNG/WebP image. Clear, straight, well-lit pages recognise far better than tilted or faint ones." },
+      { title: "Choose the language and pages", description: "Pick English, Hindi, or English + Hindi for mixed pages. For a long PDF, enter a page range such as 1-5 — each run covers up to 20 pages." },
+      { title: "Run OCR and proofread", description: "Press Run OCR and keep the tab open; each page can take a few seconds to a minute on a phone. Read the result against the original and fix recognition errors in the editable preview." },
+      { title: "Copy or download", description: "Copy the corrected text or download it as a .txt file. Paste it into Word or Google Docs if you need a formatted document." },
+    ],
+    faqs: [
+      { question: "How accurate is this OCR?", answer: "It depends mostly on the scan. Clear, straight, printed English pages usually recognise with few errors; Hindi (Devanagari) printed text also works but is more error-prone, especially with conjunct characters, small print, or low resolution. Handwriting, faint photocopies, skewed photos, tables, stamps, and signatures often come out wrong or missing. The tool shows an average recognition confidence, but that is not a guarantee — always proofread names, numbers, and dates against the original." },
+      { question: "Is my document uploaded for OCR?", answer: "No. Pages are rendered and recognised in your browser, so scanned ID proofs, certificates, and agreements stay on your device. On first use your browser downloads the OCR engine and the language data you selected (a few MB) from a content-delivery network and caches the language data for next time; those downloads are program code, not your file." },
+      { question: "Can it OCR Hindi text?", answer: "Yes — choose Hindi for Devanagari-only pages or English + Hindi for mixed pages such as Hindi notices with English names and numbers. Printed Hindi works best; handwritten Hindi is usually not recognised reliably. Mixed mode is slower and downloads more language data the first time." },
+      { question: "Does it create a searchable PDF?", answer: "No. This tool outputs editable plain text you can copy or download as .txt. It does not add an invisible text layer back into the PDF, and it does not preserve layout, tables, or formatting. If your PDF already has selectable text, PDF to Text or PDF to Word will be faster and exact." },
+      { question: "How many pages can I OCR at once?", answer: "Up to 20 pages per run, and files up to 50 MB, because recognition uses your device's processor and memory. For a longer document, run it in page-range batches (1-20, 21-40, and so on). A computer browser is usually much faster than a phone for multi-page scans." },
+      { question: "Why is some text missing or garbled?", answer: "Common causes are a tilted or shadowed photo, low resolution, very small print, decorative fonts, text over stamps or watermarks, or the wrong language option. Straighten and brighten the scan, rescan at higher resolution if you can, choose the matching language, and try again." },
+    ],
+    sections: [{ heading: "Scanned certificate, notice, or notes: getting usable text", paragraphs: ["OCR is most useful when the words matter more than the layout: copying a scanned circular into a message, quoting a printed notice, turning photographed class notes into searchable text, or extracting the text of a Hindi document to translate or retype. Scan flat and straight in good light, fill the frame with the page, and choose the language that matches the page. Then proofread — especially roll numbers, dates, amounts, and names, where one wrong character changes the meaning. Keep the original scan as the record copy; the OCR text is a working copy, not a replacement document."] }],
+    nextSteps: [
+      { href: "/pdf-to-text", label: "Extract text from a text-based PDF instead", description: "faster and exact when text is selectable." },
+      { href: "/pdf-to-word", label: "Convert a text-based PDF to Word", description: "when headings and formatting should carry over." },
+      { href: "/compress-pdf", label: "Compress the scan for an upload limit", description: "shrink the original PDF to 100KB/200KB." },
+    ],
+    relatedIds: ["pdf-to-text", "pdf-to-word", "pdf-editor"],
+  },
 ];
 
 export function getToolById(id: string): ToolDefinition | undefined {
@@ -1522,6 +1559,7 @@ export const ALL_SITEMAP_ROUTES: string[] = [
   "/protect-pdf",
   "/unlock-pdf",
   "/fill-pdf-form",
+  "/ocr-pdf",
   "/about",
   "/privacy-policy",
   "/terms",

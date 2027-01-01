@@ -59,7 +59,7 @@ export function PdfToTextTool() {
       }
       const joined = parts.join("\n\n");
       if (joined.replace(/--- Page \d+ ---/g, "").trim().length < 20) {
-        setError("No selectable text found. This PDF is probably a scan or photo of pages, which needs OCR before text can be extracted. This tool does not run OCR.");
+        setError("No selectable text found. This PDF is probably a scan or photo of pages — use the OCR PDF tool (/ocr-pdf) to recognise English or Hindi text from it, then proofread the result.");
         return;
       }
       setText(joined); setPages(doc.numPages);

@@ -13,15 +13,15 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       path="/privacy-policy"
-      eyebrow="Last updated: 25 December 2026"
+      eyebrow="Last updated: 1 January 2027"
       title="Privacy Policy"
       intro="iLoveSmallPDF is designed so the files you open in its tools are processed in your browser rather than uploaded to our server. This policy explains that design and the network requests and storage that can still occur."
     >
       <LegalSection title="1. Files you open in the tools">
         <p>
-          PDF editing, merging, splitting, compression, PDF/image conversion, video
-          compression, image resizing, QR generation, background removal, and invoice
-          creation are designed to run on your device. We do not ask you to create an
+          PDF editing, merging, splitting, compression, PDF/image conversion, OCR of
+          scanned PDFs and images, video compression, image resizing, QR generation,
+          background removal, and invoice creation are designed to run on your device. We do not ask you to create an
           account and we do not intentionally receive, store, inspect, or sell the files
           you process.
         </p>
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="3. AI model downloads">
+      <LegalSection title="3. AI model and OCR engine downloads">
         <p>
           The Background Remover uses the @imgly/background-removal library. On first use,
           your browser may download WebAssembly and ONNX model files from the library or
@@ -50,12 +50,23 @@ export default function PrivacyPolicyPage() {
           The image you select is designed to be processed on your device and is not sent
           to an external AI API by the tool.
         </p>
+        <p>
+          The OCR PDF tool uses the tesseract.js library. When you press Run OCR, your
+          browser downloads the OCR worker script and WebAssembly core, plus the English
+          and/or Hindi language data you selected, from the jsDelivr content-delivery
+          network, and caches the language data in your browser for later runs. The
+          scanned PDF or image you select is rendered and recognised on your device and
+          is not uploaded to us or to the content-delivery network; as with any download,
+          that network can see standard request information such as your IP address.
+        </p>
       </LegalSection>
 
       <LegalSection title="4. Browser storage">
         <p>
           The cookie notice stores your choice locally. The Invoice Generator can save a
           draft, including business details you type, in local storage on your device.
+          The OCR tool caches downloaded language data, and the Background Remover may
+          cache model files, in your browser storage.
           Clear the draft in the tool or clear site data in your browser to remove it.
           Anyone with access to your unlocked browser profile may be able to see a saved
           draft.

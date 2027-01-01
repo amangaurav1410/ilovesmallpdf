@@ -2,7 +2,7 @@
 
 **iLoveSmallPDF** (`https://ilovesmallpdf.in`) is an independent, browser-based web utility suite built with Next.js (App Router), TypeScript, and Tailwind CSS. Tools are designed to process files in the browser rather than uploading them to the site server, with **no login** and **no added watermarks**. The background remover may download AI model files on first use.
 
-## Included Tools (21 Primary + SEO Aliases)
+## Included Tools (22 Primary + SEO Aliases)
 
 1. **PDF Editor (`/pdf-editor`)** — Edit existing PDF text inline with a close font-family match, bold/italic weight, size, ink color & sampled background cover color (`pdfjs-dist` + `pdf-lib`), plus Find & Replace, page thumbnails, signatures, whiteout/redact, highlights, image stamps, resize handles, and page rotation.
 2. **Video Compressor (`/video-compressor`)** — Hardware-accelerated browser compression for MP4/WebM/MOV via Canvas, Web Audio, and `MediaRecorder` with WhatsApp (480p), Balanced (720p), HD (1080p), Ultra Compact (360p), custom bitrate/FPS, audio toggle, and clip trimming.
@@ -25,6 +25,7 @@
 19. **Protect PDF (`/protect-pdf`)** — AES-256 password encryption in the browser (`@cantoo/pdf-lib`, dynamically imported).
 20. **Unlock PDF (`/unlock-pdf`)** — Remove a known PDF password; not a password cracker/recovery tool.
 21. **Fill PDF Form (`/fill-pdf-form`)** — Fill AcroForm fields (text/checkbox/radio/dropdown) with flatten option.
+22. **OCR PDF (`/ocr-pdf`)** — English/Hindi OCR of scanned PDFs and images to editable text (`tesseract.js`, dynamically imported only on this route; engine + language data download from jsDelivr on first use, document never uploaded). Plain-text output only — not a searchable PDF; accuracy limits stated on-page.
 
 ## Development
 
