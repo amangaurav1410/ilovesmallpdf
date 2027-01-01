@@ -81,7 +81,7 @@ const FAQ_GROUPS: FaqGroup[] = [
       {
         question: "If files are not uploaded, why does the site make network requests?",
         answer:
-          "The page itself, fonts, and scripts must load from the web host, like any website. The AI background remover may also download model files on first use, and analytics only loads if you accept optional cookies. Those requests load program code; they are not uploads of the file you are processing.",
+          "The page itself, fonts, and scripts must load from the web host, like any website. The AI background remover may download model files on first use, the OCR tool downloads its engine and English/Hindi language data when you run it, and analytics only loads if you accept optional cookies. Those requests load program code; they are not uploads of the file you are processing.",
       },
       {
         question: "Does the background remover send my photo to an AI service?",
@@ -111,7 +111,7 @@ const FAQ_GROUPS: FaqGroup[] = [
       {
         question: "What PDF tools does iLoveSmallPDF offer?",
         answer:
-          "You can edit existing PDF text, merge, split, and compress PDFs, rotate and crop pages, delete pages, add page numbers and watermarks, sign PDFs, and convert between PDF, Word, text, JPG, and PNG — all from the tools listed on the homepage.",
+          "You can edit existing PDF text, merge, split, and compress PDFs, rotate and crop pages, delete pages, add page numbers and watermarks, sign, protect, unlock, and fill PDF forms, run OCR on scanned PDFs and images in English or Hindi, and convert between PDF, Word, text, JPG, and PNG — all from the tools listed on the homepage.",
         links: [
           { label: "PDF Editor", href: "/pdf-editor" },
           { label: "Merge PDF", href: "/merge-pdf" },
@@ -133,8 +133,14 @@ const FAQ_GROUPS: FaqGroup[] = [
       {
         question: "Can I convert a PDF to Word?",
         answer:
-          "Yes. The PDF to Word converter extracts the text layer in your browser and builds an editable DOCX file with paragraphs and headings. Scanned PDFs without selectable text need OCR first, which this tool does not do, and complex layouts may differ from the original.",
+          "Yes. The PDF to Word converter extracts the text layer in your browser and builds an editable DOCX file with paragraphs and headings. Scanned PDFs without selectable text need OCR first (see the next question), and complex layouts may differ from the original.",
         links: [{ label: "PDF to Word", href: "/pdf-to-word" }],
+      },
+      {
+        question: "Can I convert a scanned PDF or photo of a page to text?",
+        answer:
+          "Yes. The OCR PDF tool recognises printed English and Hindi (Devanagari) text from scanned PDFs and JPG/PNG images in your browser, up to 20 pages per run, and gives editable text to copy or download as .txt. It does not create a searchable PDF or preserve layout, and accuracy depends on scan quality — clear printed pages work best, handwriting and faint scans often contain errors, so proofread the result. On first use it downloads the OCR engine and language data; your document is not uploaded.",
+        links: [{ label: "OCR PDF", href: "/ocr-pdf" }],
       },
       {
         question: "Which image formats are supported?",

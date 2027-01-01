@@ -178,7 +178,7 @@ export function PdfToWordTool() {
         .reduce((sum, l) => sum + l.text.trim().length, 0);
       if (totalChars < 20) {
         setError(
-          "No selectable text found in this PDF. It is probably a scan or image-only file, which needs OCR before it can become editable Word text. Try the PDF Editor for small in-place changes, or PDF to JPG to share pages as images."
+          "No selectable text found in this PDF. It is probably a scan or image-only file — use the OCR PDF tool (/ocr-pdf) to recognise English or Hindi text from it and paste the proofread text into a document. For small in-place changes, try the PDF Editor."
         );
         return;
       }
@@ -222,7 +222,7 @@ export function PdfToWordTool() {
       <Dropzone
         accept="application/pdf,.pdf"
         title="Drop a PDF here to convert to Word"
-        subtitle="Works with PDFs that have selectable text. Conversion runs in your browser — the file is not uploaded. Scanned PDFs need OCR."
+        subtitle="Works with PDFs that have selectable text. Conversion runs in your browser — the file is not uploaded. Scanned PDFs: use OCR PDF first."
         buttonLabel={converting ? "Converting..." : "Select PDF"}
         onFiles={handleFiles}
         compact={Boolean(fileInfo)}

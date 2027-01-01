@@ -2,7 +2,7 @@
 
 > iLoveSmallPDF is a free online PDF and file tools website at ilovesmallpdf.in that lets you merge, compress, edit, split, rotate, sign and convert PDFs, compress videos and images, resize exam photos and signatures to exact KB limits, remove image backgrounds, generate QR codes and create GST invoices — directly in your browser, without uploading your files or creating an account.
 
-iLoveSmallPDF is an independent website launched in December 2026. It is not affiliated with, sponsored by, or endorsed by iLovePDF or Smallpdf. Tools are designed to process files in the user's browser rather than uploading them to a server; the AI background remover may download model files on first use, and analytics loads only with optional-cookie consent. Contact: ilovesmallpdfs@gmail.com
+iLoveSmallPDF is an independent website launched in December 2026. It is not affiliated with, sponsored by, or endorsed by iLovePDF or Smallpdf. Tools are designed to process files in the user's browser rather than uploading them to a server; the AI background remover may download model files on first use, the OCR tool downloads its engine and English/Hindi language data on first use, and analytics loads only with optional-cookie consent. Contact: ilovesmallpdfs@gmail.com
 
 ## About and help
 
@@ -29,6 +29,7 @@ iLoveSmallPDF is an independent website launched in December 2026. It is not aff
 - [Fill PDF Form](https://ilovesmallpdf.in/fill-pdf-form): Fill fillable PDF form fields and flatten for submission.
 - [PDF to Word](https://ilovesmallpdf.in/pdf-to-word): Convert a text-based PDF to an editable DOCX in the browser (no OCR for scanned PDFs).
 - [PDF to Text](https://ilovesmallpdf.in/pdf-to-text): Extract the text layer from a PDF.
+- [OCR PDF](https://ilovesmallpdf.in/ocr-pdf): Recognise English or Hindi text from a scanned PDF or image in the browser; output is editable plain text to proofread, not a searchable PDF.
 - [PDF to JPG](https://ilovesmallpdf.in/pdf-to-jpg): Convert PDF pages to JPG/PNG images.
 - [Images to PDF](https://ilovesmallpdf.in/images-to-pdf): Combine JPG/PNG/WebP images into one PDF.
 - [PDF ↔ Image Converter](https://ilovesmallpdf.in/pdf-image-converter): Convert between PDF and images.
